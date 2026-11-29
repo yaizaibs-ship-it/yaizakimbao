@@ -100,7 +100,3 @@ El calendario de la semana es el recurso principal, con el día 14 destacado, y 
 - **Color:** la paleta de Tierra Bobal (granate, verde, naranja, mostaza y negro) sobre blanco roto.
 - **Tipografía:** el logotipo de Tierra Bobal con una serif cursiva para el «Día de» y una sans geométrica para la información.
 - **Piezas:** cuatro carteles A3, dos carruseles, posts, banners web e invitación institucional.
-
-## Resultados e impacto
-
-[PENDIENTE] Asistentes a la jornada, reservas de las experiencias, alcance de los carruseles…

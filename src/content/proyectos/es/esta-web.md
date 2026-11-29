@@ -115,7 +115,3 @@ Pocas piezas y muy bien escogidas: una tipografía, un color de acento y un ritm
 - **Técnica:** Astro, GSAP con ScrollTrigger y Lenis para el scroll suave. Publicada en GitHub Pages.
 
 ¿Quieres una web así para tu marca, tu bodega o tu proyecto? [Escríbeme](mailto:yaizakimbao@gmail.com?subject=Quiero%20una%20web%20como%20la%20tuya).
-
-## Resultados e impacto
-
-[PENDIENTE]

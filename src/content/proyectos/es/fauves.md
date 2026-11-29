@@ -1,6 +1,4 @@
 ---
-# Work in progress: borra la línea de abajo cuando el caso esté terminado
-enProceso: true
 # Textos en español + datos compartidos (el inglés hereda los datos de aquí)
 titulo: "FAUVES"
 descripcion: "Identidad y brandbook de una marca de moda sobre la amistad, con un logotipo inspirado en «La danza» de Matisse y dirección de arte."
@@ -86,7 +84,3 @@ Tras analizar la competencia, el símbolo toma como referencia «La danza» de H
 - **Aplicaciones:** Instagram, carteles y web.
 
 Todo queda recogido en un brandbook con zona de exclusión, composición, test de reducción y usos de marca.
-
-## Resultados e impacto
-
-[PENDIENTE]
