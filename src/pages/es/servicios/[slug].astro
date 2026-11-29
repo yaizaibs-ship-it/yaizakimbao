@@ -1,0 +1,11 @@
+---
+// Páginas de servicio (es). El contenido está en src/i18n/servicios.ts
+import Vista from '../../../views/Servicio.astro';
+import { SERVICIOS } from '../../../i18n/servicios';
+
+export function getStaticPaths() {
+  return SERVICIOS.es.map((servicio) => ({ params: { slug: servicio.slug }, props: { servicio } }));
+}
+---
+
+<Vista lang="es" servicio={Astro.props.servicio} />

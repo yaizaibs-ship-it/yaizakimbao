@@ -1,0 +1,63 @@
+---
+/** Página de un servicio. Los textos están en src/i18n/servicios.ts */
+import Base from '../layouts/Base.astro';
+import BotonProyecto from '../components/BotonProyecto.astro';
+import { url, otroIdioma, type Idioma } from '../i18n';
+import { SERVICIOS, TEXTOS_SERVICIO, type Servicio } from '../i18n/servicios';
+
+interface Props { lang: Idioma; servicio: Servicio }
+const { lang, servicio: s } = Astro.props;
+const otro = otroIdioma(lang);
+const gemelo = SERVICIOS[otro].find((x) => x.clave === s.clave)!;
+const tx = TEXTOS_SERVICIO[lang];
+---
+
+<Base lang={lang} actual="servicio" urlOtroIdioma={url(otro, 'servicio', gemelo.slug)} titulo={s.titulo} descripcion={s.descripcion}>
+  <section class="cab margen">
+    <p class="mini gris">{tx.etiqueta}</p>
+    <h1 class="titular cab-h">{s.h1}</h1>
+    <p class="entradilla">{s.entradilla}</p>
+    <div><BotonProyecto lang={lang} perfil="local" /></div>
+  </section>
+
+  <div class="secciones margen">
+    {
+      s.secciones.map((sec, i) => (
+        <section class="sec">
+          <div class="sec-cab">
+            <span class="mini gris">({String(i + 1).padStart(2, '0')})</span>
+            <h2 class="sec-h">{sec.titulo}</h2>
+          </div>
+          <div class="sec-txt">
+            {sec.parrafos?.map((x) => <p set:html={x} />)}
+            {sec.lista && <ul>{sec.lista.map((x) => <li>{x}</li>)}</ul>}
+          </div>
+        </section>
+      ))
+    }
+  </div>
+
+  <nav class="otros margen" aria-label={tx.otros}>
+    <p class="mini gris">{tx.otros}</p>
+    <ul>
+      {SERVICIOS[lang].filter((x) => x.clave !== s.clave).map((x) => <li><a href={url(lang, 'servicio', x.slug)}>{x.h1} ↗</a></li>)}
+    </ul>
+    <BotonProyecto lang={lang} perfil="local" />
+  </nav>
+</Base>
+
+<style>
+  .cab { padding-top: calc(var(--cabecera) + 6vh); padding-bottom: var(--seccion); display: grid; gap: 1.6rem; }
+  .cab-h { font-size: var(--t-grande); line-height: 0.95; max-width: 14ch; }
+  .entradilla { font-size: var(--t-medio); font-weight: 500; line-height: 1.12; letter-spacing: -0.025em; max-width: 32ch; }
+  .sec { display: grid; grid-template-columns: 1fr 2fr; gap: 1rem 2rem; padding-block: 2.5rem; border-top: 1px solid var(--color-linea); }
+  .sec-cab { display: grid; gap: 0.5rem; align-content: start; }
+  .sec-h { font-size: var(--t-medio); font-weight: 500; letter-spacing: -0.03em; line-height: 1.05; }
+  .sec-txt { display: grid; gap: 1rem; font-size: var(--t-cuerpo); line-height: 1.35; max-width: 52ch; }
+  .sec-txt ul { display: grid; gap: 0.6rem; padding-left: 1.1rem; list-style: disc; }
+  .sec-txt :global(strong) { display: block; font-weight: 600; }
+  .otros { display: grid; gap: 1.2rem; justify-items: start; padding-block: var(--seccion); border-top: 1px solid var(--color-linea); }
+  .otros ul { display: grid; gap: 0.5rem; font-size: var(--t-medio); font-weight: 500; letter-spacing: -0.03em; line-height: 1.15; }
+  .otros a:hover { color: var(--color-firma); }
+  @media (max-width: 760px) { .sec { grid-template-columns: 1fr; } }
+</style>

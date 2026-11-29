@@ -102,6 +102,17 @@ if (actual === 'proyecto' && titulo) {
     ],
   });
 }
+if (actual === 'servicio' && titulo) {
+  fichasExtra.push({
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: titulo,
+    description: descFinal,
+    url: canonica,
+    provider: { '@id': `${site.origin}/#persona` },
+    areaServed: ['Utiel-Requena', 'Valencia', lang === 'es' ? 'España' : 'Spain'],
+  });
+}
 const estiloAcento = acento ? `--accent:${acento};--accent-texto:${acentoTexto ?? '#fff'}` : undefined;
 ---
 

@@ -1,6 +1,7 @@
 ---
 import { t, url, type Idioma } from '../i18n';
 import { CONTACTO } from '../i18n/comun';
+import { SERVICIOS, TEXTOS_SERVICIO } from '../i18n/servicios';
 import BotonProyecto from './BotonProyecto.astro';
 import { getProyectos } from '../lib/proyectos';
 
@@ -50,6 +51,12 @@ const estaWebLista = (await getProyectos(lang)).some((x) => x.slug === 'esta-web
       </li>
       <li class="gris">{tx.pie.lugar}</li>
     </ul>
+    <nav class="pie-servicios" aria-label={TEXTOS_SERVICIO[lang].etiqueta}>
+      <p class="mini gris">{TEXTOS_SERVICIO[lang].etiqueta}</p>
+      <ul>
+        {SERVICIOS[lang].map((s) => <li><a href={url(lang, 'servicio', s.slug)}>{s.h1}</a></li>)}
+      </ul>
+    </nav>
   </div>
 
   <div class="pie-web margen">
@@ -130,6 +137,10 @@ const estaWebLista = (await getProyectos(lang)).some((x) => x.slug === 'esta-web
     .pie-lista a:hover { color: var(--color-firma); }
   }
   .pie-lista .enlace-color { padding-bottom: 0.25em; }
+
+  .pie-servicios { display: grid; gap: 0.8rem; margin-top: clamp(2rem, 5vh, 3rem); }
+  .pie-servicios ul { display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; font-size: var(--t-cuerpo); letter-spacing: -0.02em; }
+  @media (hover: hover) { .pie-servicios a:hover { color: var(--color-firma); } }
 
   /* ---- «Esta web la he hecho yo» ----
      Al pasar el ratón, la pregunta sube y entra «Escríbeme…» en magenta.

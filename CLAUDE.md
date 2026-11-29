@@ -31,6 +31,8 @@ Este archivo resume el proyecto para que cualquier conversación nueva con Claud
 - **Analytics y cookies** (nov 2026): Google Analytics `G-PX1ETBTNFC` (`comun.ts` → `ANALYTICS`), que solo se carga si la visita pulsa «Aceptar» en el aviso (`Cookies.astro`; la elección se guarda en el navegador). En el pie: Aviso legal · Privacidad · Cookies · Configurar cookies (este último vuelve a abrir el aviso).
 - **Páginas legales** (`views/Legal.astro`, textos en `src/i18n/legal.ts`): `/es/cookies`, `/es/privacidad`, `/es/aviso-legal` y `/en/cookies`, `/en/privacy`, `/en/legal-notice`. Yaiza no es autónoma: portfolio personal, solo nombre y email. **No publicar su NIF ni su domicilio**; cuando facture (autónoma o cooperativa), se rellenan en `comun.ts` → `LEGAL` y salen solo en el aviso legal.
 
+- **Páginas de servicio** (nov 2026): `/es/servicios/<slug>/` y `/en/services/<slug>/`, textos en `src/i18n/servicios.ts`, vista `views/Servicio.astro`, enlazadas desde el pie. Sin precios.
+
 ## Proyectos (casos)
 Un `.md` por idioma en `src/content/proyectos/es|en/<slug>.md`; los datos compartidos (color, orden, galería, vídeos, bloques) solo en el español; el inglés lleva textos y `galeriaAlt` / `videosTitulo` / `bloquesTexto`. Imágenes en `src/assets/proyectos/<slug>/`; si falta una, sale un placeholder.
 

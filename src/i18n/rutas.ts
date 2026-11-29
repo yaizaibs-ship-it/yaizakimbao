@@ -12,6 +12,7 @@ export const RUTAS = {
   sobre: { es: 'sobre-mi', en: 'about' },
   contacto: { es: 'contacto', en: 'contact' },
   proyecto: { es: 'proyectos', en: 'projects' },
+  servicio: { es: 'servicios', en: 'services' },
   cookies: { es: 'cookies', en: 'cookies' },
   privacidad: { es: 'privacidad', en: 'privacy' },
   avisoLegal: { es: 'aviso-legal', en: 'legal-notice' },
