@@ -73,7 +73,3 @@ A few carefully chosen pieces: one typeface, one accent colour and a scroll rhyt
 - **Tech:** Astro, GSAP with ScrollTrigger, and Lenis for smooth scrolling. Hosted on GitHub Pages.
 
 Want a site like this for your brand, your winery or your project? [Drop me a line](mailto:yaizakimbao@gmail.com?subject=I%20want%20a%20website%20like%20yours).
-
-## Results & impact
-
-[PENDIENTE]

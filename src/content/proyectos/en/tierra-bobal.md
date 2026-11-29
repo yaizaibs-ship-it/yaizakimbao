@@ -57,7 +57,3 @@ The week’s calendar is the main device, with the 14th highlighted, and each ex
 - **Colour:** the Tierra Bobal palette (burgundy, green, orange, mustard and black) on off-white.
 - **Typography:** the Tierra Bobal logotype with an italic serif for “Día de” and a geometric sans for the information.
 - **Pieces:** four A3 posters, two carousels, posts, web banners and an official invitation.
-
-## Results & impact
-
-[PENDIENTE] Event attendance, experience bookings, carousel reach…

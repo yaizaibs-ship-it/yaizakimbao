@@ -45,7 +45,3 @@ After a competitor analysis, the symbol takes Henri Matisse’s “Dance” as i
 - **Applications:** Instagram, posters and website.
 
 It all comes together in a brand book covering clear space, composition, reduction tests and brand usage.
-
-## Results & impact
-
-[PENDIENTE]

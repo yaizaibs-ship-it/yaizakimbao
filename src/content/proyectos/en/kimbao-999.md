@@ -57,9 +57,6 @@ bloquesTexto:
       - "The stand, 2025"
       - "A stand made from rubbish"
       - "Custom series: bags"
-  - etiqueta: "Closing"
-    titulo: "Results & impact"
-    texto: "[PENDIENTE] Workshop attendees, pieces sold or transformed, social reach…"
 ---
 
 ## The challenge
