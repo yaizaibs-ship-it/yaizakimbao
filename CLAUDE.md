@@ -43,7 +43,7 @@ Recursos disponibles en un caso:
 - `portadaPosicion`: encuadre de la portada al recortarla.
 - `enProceso: true` (solo en el .md español, arriba del todo): modo «Work in progress». Portada desenfocada con etiqueta (`Wip.astro`) en tarjetas y lista, sin enlace al caso; la página del caso muestra `CasoEnProceso.astro` (noindex y fuera del sitemap). «Cómo la hice» del pie se oculta mientras `esta-web` esté en proceso. Para publicar un caso terminado: borrar esa línea.
 
-Estado (nov 2026: **los 5 casos están en `enProceso: true`** mientras Yaiza los termina):
+Estado (29 nov 2026: **publicados HEAD BUTT, FAUVES y KIMBAO 999**; siguen en `enProceso: true` Tierra Bobal, hasta tener permiso por escrito de la Mancomunidad, y `esta-web`):
 | Caso | Estado |
 |---|---|
 | HEAD BUTT BARCELONA | Rediseñado como relato en 4 actos (concepto en negro, marca en verde, sistema en azul noche, calle en crema) + cierre con reseñas. Falta: fotos reales de tienda/aplicaciones y lookbook, animación del logo |
