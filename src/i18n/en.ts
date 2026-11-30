@@ -6,7 +6,7 @@ import type { Textos } from './es';
 
 const en: Textos = {
   meta: {
-    tituloSitio: 'Yaiza Kimbao — Visual identity and brand strategy',
+    tituloSitio: 'Yaiza Kimbao — Branding designer',
     descripcion:
       'Yaiza Kimbao, designer in Spain: visual identities, communication strategy and creative projects for wineries, brands and local businesses.',
     locale: 'en_US',

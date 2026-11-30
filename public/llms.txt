@@ -8,8 +8,14 @@ Trabaja con experiencia de agencia (VML The Cocktail, Versión Digital, Alegre D
 
 - [Inicio](https://yaizakimbao.com/es/): quién es, servicios por tipo de cliente y marcas con las que ha trabajado
 - [Trabajo](https://yaizakimbao.com/es/trabajo/): proyectos de branding, campañas y motion
-- [Sobre mí](https://yaizakimbao.com/es/sobre-mi/): trayectoria, herramientas, idiomas y CV
+- [Sobre mí](https://yaizakimbao.com/es/sobre-mi/): trayectoria, herramientas e idiomas
 - [Contacto](https://yaizakimbao.com/es/contacto/): formulario para contar un proyecto
+
+## Proyectos publicados
+
+- [HEAD BUTT BARCELONA](https://yaizakimbao.com/es/proyectos/head-butt-barcelona/): marca propia de camisetas de fútbol vintage; identidad, brandbook, tienda Shopify y tienda física en el Barri Gòtic
+- [FAUVES](https://yaizakimbao.com/es/proyectos/fauves/): proyecto académico; identidad, brandbook y dirección de arte para una marca de moda sobre la amistad
+- [KIMBAO 999](https://yaizakimbao.com/es/proyectos/kimbao-999/): marca propia de moda y upcycling; dirección creativa, workshops e instalación
 
 ## Servicios para bodegas y negocios (Utiel-Requena, Valencia y fuera)
 
@@ -23,6 +29,12 @@ Trabaja con experiencia de agencia (VML The Cocktail, Versión Digital, Alegre D
 - [Work](https://yaizakimbao.com/en/work/)
 - [About](https://yaizakimbao.com/en/about/)
 - [Contact](https://yaizakimbao.com/en/contact/)
+- [HEAD BUTT BARCELONA](https://yaizakimbao.com/en/projects/head-butt-barcelona/)
+- [FAUVES](https://yaizakimbao.com/en/projects/fauves/)
+- [KIMBAO 999](https://yaizakimbao.com/en/projects/kimbao-999/)
+- [Winery branding and wine labels](https://yaizakimbao.com/en/services/winery-branding-wine-labels/)
+- [Social media for wineries and wine tourism](https://yaizakimbao.com/en/services/social-media-wineries-wine-tourism/)
+- [Ads, SEO and AI visibility](https://yaizakimbao.com/en/services/advertising-seo-ai-visibility/)
 
 ## Contacto
 

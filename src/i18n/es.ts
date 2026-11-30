@@ -5,7 +5,7 @@
  */
 const es = {
   meta: {
-    tituloSitio: 'Yaiza Kimbao — Identidad visual y estrategia de marca',
+    tituloSitio: 'Yaiza Kimbao — Diseñadora de branding',
     descripcion:
       'Yaiza Kimbao, diseñadora en España: identidades visuales, estrategia de comunicación y proyectos creativos para bodegas, marcas y negocios locales.',
     locale: 'es_ES',
