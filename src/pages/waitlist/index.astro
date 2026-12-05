@@ -51,6 +51,8 @@ const productos = [
 ];
 
 const privacidad = url('es', 'privacidad');
+// Vídeo del prototipo que se muestra bajo la cabecera
+const VIDEO_INSTAGRAM = 'https://www.instagram.com/p/DghVVprMjuP/';
 ---
 
 <Base
@@ -69,10 +71,20 @@ const privacidad = url('es', 'privacidad');
         <p class="wl-entradilla" data-split="palabras">Lo que empezó siendo un pequeño experimento creativo se está convirtiendo en algo mucho más grande. Estoy diseñando accesorios tecnológicos con pequeños universos digitales que puedes llevar puestos.</p>
         <p class="wl-invitacion mini">Descubre las tres formas de formar parte de este proyecto.</p>
       </header>
-      <!-- Espacio para fotos y vídeos reales del prototipo. [PENDIENTE] material de Yaiza -->
-      <div class="wl-media" data-wl-media aria-label="Fotos y vídeo del prototipo">
-        <p class="mini gris">[PENDIENTE] fotografías y vídeos reales del prototipo</p>
-      </div>
+      <!-- Vídeo del prototipo (publicación de Instagram). Para cambiarlo, cambia VIDEO_INSTAGRAM arriba -->
+      <figure class="wl-media" data-wl-media>
+        <div class="wl-media-marco">
+          <iframe
+            src={`${VIDEO_INSTAGRAM}embed/`}
+            title="Vídeo del prototipo en Instagram"
+            loading="lazy"
+            allowfullscreen
+            scrolling="no"
+            data-wl-instagram
+          ></iframe>
+        </div>
+        <figcaption class="mini"><a href={VIDEO_INSTAGRAM} target="_blank" rel="noopener">Ver en Instagram ↗</a></figcaption>
+      </figure>
     </section>
 
     <form class="wl-form" data-wl-form novalidate>
@@ -180,7 +192,11 @@ const privacidad = url('es', 'privacidad');
   .wl-etiqueta { letter-spacing: 0.08em; color: var(--color-firma-texto); }
   .wl-entradilla { font-size: var(--t-cuerpo); max-width: 44rem; }
   .wl-invitacion { margin-top: 1rem; }
-  .wl-media { margin-top: 2rem; aspect-ratio: 16 / 9; border-radius: var(--r-grande); background: var(--wl-superficie); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); display: grid; place-items: center; text-align: center; padding: 1rem; color: var(--color-gris); }
+  .wl-media { margin: 2rem auto 0; width: min(100%, 26rem); display: grid; gap: 0.7rem; justify-items: center; }
+  .wl-media-marco { width: 100%; border-radius: var(--r-grande); overflow: hidden; background: var(--wl-superficie); box-shadow: 0 0 0 0.5px var(--wl-separador), 0 10px 30px -18px rgba(0, 0, 0, 0.25); }
+  /* Instagram avisa de la altura que necesita y el script la ajusta; 640px mientras carga */
+  .wl-media-marco iframe { display: block; width: 100%; height: 640px; border: 0; background: #fff; }
+  .wl-media a { color: var(--color-firma-texto); text-decoration: underline; text-underline-offset: 3px; }
 
   /* Cabecera de grupo, como en Ajustes */
   .wl-cabecera-grupo { color: var(--color-gris); padding: 0 1.1rem; margin: 0 0 0.5rem; }
@@ -307,6 +323,19 @@ const privacidad = url('es', 'privacidad');
     const pagina = document.querySelector<HTMLElement>('[data-wl-pagina]');
     if (!pagina || pagina.dataset.listo) return;
     pagina.dataset.listo = '1';
+
+    // ---- Vídeo de Instagram: ajusta la altura del reproductor a la que pide Instagram ----
+    const marcoIg = pagina.querySelector<HTMLIFrameElement>('[data-wl-instagram]');
+    const alMedir = (e: MessageEvent) => {
+      if (!marcoIg || !/^https:\/\/www\.instagram\.com$/.test(e.origin) || e.source !== marcoIg.contentWindow) return;
+      try {
+        const datos = typeof e.data === 'string' ? JSON.parse(e.data) : e.data;
+        const alto = Number(datos?.details?.height);
+        if (datos?.type === 'MEASURE' && alto > 200 && alto < 3000) marcoIg.style.height = `${Math.round(alto)}px`;
+      } catch { /* mensaje que no es de medida */ }
+    };
+    window.addEventListener('message', alMedir);
+    document.addEventListener('astro:before-swap', () => window.removeEventListener('message', alMedir), { once: true });
 
     // ---- Fondo por secciones: manda la sección que cruza la mitad de la pantalla ----
     pintaFondo('crema');
