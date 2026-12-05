@@ -1,0 +1,299 @@
+---
+// Lista de espera (yaizakimbao.com/waitlist). Página sin enlace en el menú:
+// se comparte desde Instagram y TikTok. No se indexa en Google.
+import Base from '../../layouts/Base.astro';
+import { url } from '../../i18n';
+import { CONTACTO } from '../../i18n/comun';
+
+const productos = [
+  {
+    valor: 'fisico', numero: '01', nombre: 'THE FIRST DROP', tipo: 'Accesorio físico · Edición limitada',
+    texto: 'Mi primera colección de pinzas tecnológicas interactivas. Una pequeña pantalla que alberga diferentes universos digitales, con animaciones y funcionalidades que puedes controlar desde tu móvil.',
+    incluye: [
+      'Accesorio físico montado y programado.',
+      'Universos digitales originales.',
+      'Aplicación de control desde el móvil.',
+      'Primera edición de tres unidades numeradas.',
+    ],
+    precio: 'Precio orientativo: 99–119 €.',
+    etiqueta: 'ONLY 3 UNITS.',
+    nota: 'Las personas inscritas tendrán acceso prioritario cuando el producto esté disponible.',
+  },
+  {
+    valor: 'codigo', numero: '02', nombre: 'THE CODE', tipo: 'Código descargable',
+    texto: '¿Prefieres fabricar tu propio accesorio? Descarga el código y los archivos digitales necesarios para recrear mi invento utilizando una pantalla compatible.',
+    incluye: [
+      'Código del proyecto.',
+      'Animaciones y recursos gráficos originales.',
+      'Instrucciones básicas de instalación.',
+      'Información sobre el hardware compatible.',
+    ],
+    precio: 'Precio orientativo: 14,99 €.',
+    etiqueta: '',
+    nota: 'No incluye materiales físicos ni el curso completo.',
+  },
+  {
+    valor: 'curso', numero: '03', nombre: 'MAKE IT YOURSELF', tipo: 'Curso online + código',
+    texto: 'Aprende a crear tus propios accesorios tecnológicos desde cero, sin necesidad de conocimientos previos de programación.',
+    incluye: [
+      'Lista de materiales con enlaces de compra.',
+      'Introducción a la electrónica.',
+      'Diseño de personajes y universos digitales.',
+      'Programación asistida por inteligencia artificial.',
+      'Conexión y control desde el móvil.',
+      'Tutorial de montaje seguro del prototipo.',
+      'Código y recursos digitales del proyecto.',
+    ],
+    precio: 'Precio orientativo: 34,99 €.',
+    etiqueta: 'NO CODING EXPERIENCE NEEDED.',
+    nota: 'Los materiales físicos se compran por separado.',
+  },
+];
+
+const privacidad = url('es', 'privacidad');
+---
+
+<Base
+  lang="es"
+  actual="contacto"
+  urlOtroIdioma="/waitlist/"
+  titulo="Lista de espera · Drop 001"
+  descripcion="Lista de espera del primer drop de accesorios tecnológicos interactivos de Yaiza Kimbao."
+  noindex
+>
+  <section class="wl margen" data-wl-pagina>
+    <header class="wl-cabecera">
+      <p class="wl-etiqueta mini">CREATIVE LAB — DROP 001</p>
+      <h1 class="wl-titulo titular"><span data-split="letras">Accesorios que tienen vida propia.</span></h1>
+      <p class="wl-entradilla" data-split="palabras">Lo que empezó siendo un pequeño experimento creativo se está convirtiendo en algo mucho más grande. Estoy diseñando accesorios tecnológicos con pequeños universos digitales que puedes llevar puestos.</p>
+      <p class="wl-invitacion mini">Descubre las tres formas de formar parte de este proyecto.</p>
+    </header>
+
+    <!-- Espacio para fotos y vídeos reales del prototipo. [PENDIENTE] material de Yaiza -->
+    <div class="wl-media" data-wl-media aria-label="Fotos y vídeo del prototipo">
+      <p class="mini gris">[PENDIENTE] fotografías y vídeos reales del prototipo</p>
+    </div>
+
+    <form class="wl-form" data-wl-form novalidate>
+      <fieldset class="wl-productos">
+        <legend class="mini gris">¿Qué te interesa? Puedes elegir varias opciones.</legend>
+        <div class="wl-tarjetas">
+          {productos.map((p) => (
+            <label class="wl-tarjeta" data-wl-tarjeta>
+              <input type="checkbox" name="productos" value={p.valor} class="wl-check" />
+              <span class="wl-tarjeta-cabeza">
+                <span class="wl-numero">{p.numero}.</span>
+                <span class="wl-tarjeta-marca">
+                  <span class="wl-tarjeta-nombre">{p.nombre}</span>
+                  <span class="mini gris">{p.tipo}</span>
+                </span>
+                <span class="wl-marca" aria-hidden="true">♡</span>
+              </span>
+              <span class="wl-tarjeta-texto">{p.texto}</span>
+              <ul class="wl-incluye mini">
+                {p.incluye.map((i) => <li>{i}</li>)}
+              </ul>
+              <span class="wl-precio mini">{p.precio}</span>
+              {p.etiqueta && <span class="wl-destacado mini">{p.etiqueta}</span>}
+              <span class="wl-nota mini gris">{p.nota}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <div class="wl-campos">
+        <label class="wl-campo">
+          <span class="mini gris">Nombre (opcional)</span>
+          <input type="text" name="nombre" maxlength="100" autocomplete="given-name" />
+        </label>
+        <label class="wl-campo">
+          <span class="mini gris">Correo electrónico (obligatorio)</span>
+          <input type="email" name="email" maxlength="254" autocomplete="email" required />
+        </label>
+        <label class="wl-campo wl-campo-ancho">
+          <span class="mini gris">¿Qué te gustaría que incluyera? ¿Tienes alguna idea de accesorio, personaje o universo digital que te encantaría llevar puesto? ¡Te leo!</span>
+          <textarea name="comentarios" rows="4" maxlength="1000"></textarea>
+        </label>
+      </div>
+
+      <label class="wl-consentimiento">
+        <input type="checkbox" name="consentimiento" />
+        <span class="mini">Acepto recibir comunicaciones relacionadas con el lanzamiento de este proyecto. Puedo darme de baja en cualquier momento. Lee la <a href={privacidad}>política de privacidad</a>.</span>
+      </label>
+
+      <!-- Campo trampa para robots: los humanos no lo ven -->
+      <div class="wl-trampa" aria-hidden="true">
+        <label>Web <input type="text" name="web" tabindex="-1" autocomplete="off" /></label>
+      </div>
+
+      <button type="submit" class="wl-boton" data-wl-boton>JOIN THE WAITLIST ♡</button>
+      <p class="wl-sin-compromiso mini gris">Sin compromiso de compra. Recibirás noticias y acceso prioritario al lanzamiento.</p>
+      <p class="wl-error mini" data-wl-error role="alert"></p>
+    </form>
+
+    <div class="wl-ok" data-wl-ok hidden role="status">
+      <h2 class="wl-ok-titulo">You're on the list! ♡</h2>
+      <p>Ya formas parte de mi pequeño laboratorio creativo. Te avisaré por correo cuando esté preparado el lanzamiento.</p>
+      <p>Gracias por formar parte de esta aventura.</p>
+      <a class="wl-ig" href={CONTACTO.instagram} target="_blank" rel="noopener">Sígueme en Instagram ↗</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .wl { padding-top: calc(var(--cabecera) + var(--seccion) * 0.4); padding-bottom: var(--seccion); max-width: 1100px; margin-inline: auto; }
+  .wl-titulo { font-size: var(--t-grande); line-height: 0.95; letter-spacing: -0.03em; margin: 0.4rem 0 1rem; }
+  .wl-etiqueta { letter-spacing: 0.08em; color: var(--color-firma-texto); }
+  .wl-entradilla { font-size: var(--t-cuerpo); max-width: 44rem; }
+  .wl-invitacion { margin-top: 1rem; }
+  .wl-media { margin: 2.5rem 0; aspect-ratio: 16 / 9; border: 1px dashed var(--color-linea); display: grid; place-items: center; text-align: center; padding: 1rem; }
+  .wl-productos { border: 0; padding: 0; margin: 0 0 2rem; min-width: 0; }
+  .wl-productos legend { margin-bottom: 1rem; padding: 0; }
+  .wl-tarjetas { display: grid; gap: var(--hueco); grid-template-columns: 1fr; }
+  @media (min-width: 861px) { .wl-tarjetas { grid-template-columns: repeat(3, 1fr); } }
+  .wl-tarjeta { position: relative; display: flex; flex-direction: column; gap: 0.75rem; padding: 1.25rem; border: 1px solid var(--color-linea); border-radius: 14px; cursor: pointer; transition: border-color 0.3s var(--ease), transform 0.4s var(--ease), background-color 0.3s var(--ease); }
+  .wl-tarjeta:hover { transform: translateY(-2px); }
+  .wl-tarjeta:has(.wl-check:checked) { border-color: var(--color-firma); background: #fff; box-shadow: 0 0 0 1px var(--color-firma) inset; }
+  .wl-check { position: absolute; opacity: 0; pointer-events: none; }
+  .wl-check:focus-visible + .wl-tarjeta-cabeza { outline: 2px solid var(--color-firma); outline-offset: 4px; }
+  .wl-tarjeta-cabeza { display: flex; align-items: flex-start; gap: 0.6rem; }
+  .wl-numero { color: var(--color-firma-texto); }
+  .wl-tarjeta-marca { display: grid; gap: 0.15rem; flex: 1; }
+  .wl-tarjeta-nombre { font-weight: 500; letter-spacing: -0.01em; font-size: var(--t-medio); line-height: 1.05; }
+  .wl-marca { color: var(--color-firma); transition: transform 0.4s var(--ease-muelle); }
+  .wl-tarjeta:has(.wl-check:checked) .wl-marca { transform: scale(1.25); }
+  .wl-tarjeta-texto { font-size: var(--t-peque); line-height: 1.5; }
+  .wl-incluye { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.2rem; }
+  .wl-precio { color: var(--color-tinta); }
+  .wl-destacado { color: var(--color-firma-texto); letter-spacing: 0.06em; }
+  .wl-nota { margin-top: auto; }
+  .wl-campos { display: grid; gap: 1rem; grid-template-columns: 1fr; margin-bottom: 1.5rem; }
+  @media (min-width: 640px) { .wl-campos { grid-template-columns: 1fr 1fr; } .wl-campo-ancho { grid-column: 1 / -1; } }
+  .wl-campo { display: grid; gap: 0.4rem; }
+  .wl-campo input, .wl-campo textarea { font: inherit; font-size: 1rem; padding: 0.8rem 0.9rem; border: 1px solid var(--color-linea); border-radius: 10px; background: #fff; color: var(--color-tinta); }
+  .wl-campo input:focus, .wl-campo textarea:focus { outline: 2px solid var(--color-firma); outline-offset: 1px; }
+  .wl-campo.error input, .wl-campo.error textarea { border-color: var(--color-firma-texto); }
+  .wl-consentimiento { display: flex; gap: 0.7rem; align-items: flex-start; margin: 0.5rem 0 1.5rem; cursor: pointer; }
+  .wl-consentimiento input { margin-top: 0.2rem; width: 1.1rem; height: 1.1rem; accent-color: var(--color-firma); }
+  .wl-consentimiento a { text-decoration: underline; text-underline-offset: 3px; }
+  .wl-trampa { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .wl-boton { font: inherit; font-size: 1rem; letter-spacing: 0.04em; padding: 1rem 1.6rem; border: 0; border-radius: 999px; background: var(--color-tinta); color: #fff; cursor: pointer; transition: transform 0.3s var(--ease-muelle), background-color 0.3s var(--ease); }
+  .wl-boton:hover { background: var(--color-firma-texto); transform: scale(1.03); }
+  .wl-boton:disabled { opacity: 0.6; cursor: progress; transform: none; }
+  .wl-sin-compromiso { margin-top: 0.8rem; }
+  .wl-error { color: var(--color-firma-texto); min-height: 1.2em; margin-top: 0.6rem; }
+  .wl-ok { padding: 2rem 0; max-width: 40rem; }
+  .wl-ok-titulo { font-size: var(--t-grande); font-weight: 500; letter-spacing: -0.03em; line-height: 1; margin-bottom: 1rem; color: var(--color-firma-texto); }
+  .wl-ok p { margin-bottom: 0.8rem; font-size: var(--t-cuerpo); }
+  .wl-ig { display: inline-block; margin-top: 1rem; text-decoration: underline; text-underline-offset: 4px; }
+  @media (prefers-reduced-motion: reduce) { .wl-tarjeta, .wl-marca, .wl-boton { transition: none; } }
+</style>
+
+<script>
+  import { WAITLIST } from '../../lib/waitlist';
+
+  const form = document.querySelector<HTMLFormElement>('[data-wl-form]');
+  const ok = document.querySelector<HTMLElement>('[data-wl-ok]');
+  const errorEl = document.querySelector<HTMLElement>('[data-wl-error]');
+  const boton = document.querySelector<HTMLButtonElement>('[data-wl-boton]');
+
+  if (form && ok && errorEl && boton) {
+    // Eventos de GA4. Solo se envían si la visita aceptó las cookies (gtag existe).
+    const evento = (nombre: string, parametros: Record<string, string | number> = {}) => {
+      const g = (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag;
+      if (typeof g === 'function') g('event', nombre, parametros);
+    };
+    evento('waitlist_view');
+
+    const params = new URLSearchParams(location.search);
+    const origen = {
+      utm_source: params.get('utm_source'),
+      utm_medium: params.get('utm_medium'),
+      utm_campaign: params.get('utm_campaign'),
+      utm_content: params.get('utm_content'),
+      referrer: document.referrer || null,
+      pagina: location.pathname,
+    };
+
+    const mensajes: Record<string, string> = {
+      email_invalido: 'Revisa el correo: parece que falta algo.',
+      producto_requerido: 'Elige al menos una opción.',
+      producto_invalido: 'Hay una opción que no es válida. Recarga la página e inténtalo de nuevo.',
+      consentimiento_requerido: 'Marca la casilla de consentimiento para inscribirte.',
+      nombre_largo: 'El nombre es demasiado largo.',
+      comentario_largo: 'El comentario es demasiado largo (máximo 1000 caracteres).',
+      demasiadas_peticiones: 'Hay mucha actividad ahora mismo. Inténtalo en unos minutos.',
+    };
+
+    let iniciado = false;
+    form.addEventListener('input', () => {
+      if (!iniciado) { iniciado = true; evento('waitlist_form_start'); }
+    });
+    form.addEventListener('change', (e) => {
+      const t = e.target as HTMLInputElement;
+      if (t.name === 'productos' && t.checked) evento('select_product', { producto: t.value });
+    });
+
+    const mostrarError = (texto: string) => {
+      errorEl.textContent = texto;
+      evento('waitlist_error', { motivo: texto.slice(0, 60) });
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errorEl.textContent = '';
+      const datos = new FormData(form);
+      const email = String(datos.get('email') ?? '').trim();
+      const productos = datos.getAll('productos').map(String);
+      const consentimiento = datos.get('consentimiento') === 'on';
+
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) {
+        form.querySelector<HTMLElement>('input[name="email"]')?.closest('.wl-campo')?.classList.add('error');
+        return mostrarError(mensajes.email_invalido);
+      }
+      if (productos.length === 0) return mostrarError(mensajes.producto_requerido);
+      if (!consentimiento) return mostrarError(mensajes.consentimiento_requerido);
+
+      boton.disabled = true;
+      const textoBoton = boton.textContent;
+      boton.textContent = 'Guardando…';
+
+      try {
+        const respuesta = await fetch(`${WAITLIST.supabaseUrl}/rest/v1/rpc/registrar_inscripcion`, {
+          method: 'POST',
+          headers: {
+            apikey: WAITLIST.publishableKey,
+            Authorization: `Bearer ${WAITLIST.publishableKey}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            p_email: email,
+            p_nombre: String(datos.get('nombre') ?? '').trim(),
+            p_productos: productos,
+            p_comentarios: String(datos.get('comentarios') ?? '').trim(),
+            p_consentimiento: true,
+            p_origen: origen,
+            p_trampa: String(datos.get('web') ?? ''),
+          }),
+        });
+
+        if (!respuesta.ok) {
+          const cuerpo = await respuesta.json().catch(() => ({} as { message?: string }));
+          const codigo = (cuerpo as { message?: string }).message ?? '';
+          return mostrarError(mensajes[codigo] ?? 'No se ha podido guardar tu inscripción. Inténtalo de nuevo en unos minutos.');
+        }
+
+        // Solo aquí, con los datos ya guardados, se muestra el éxito
+        form.hidden = true;
+        ok.hidden = false;
+        ok.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        evento('waitlist_signup', { productos: productos.length });
+      } catch {
+        mostrarError('Sin conexión. Revisa tu red e inténtalo de nuevo.');
+      } finally {
+        boton.disabled = false;
+        boton.textContent = textoBoton;
+      }
+    });
+  }
+</script>
