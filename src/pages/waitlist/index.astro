@@ -87,7 +87,7 @@ const VIDEO_INSTAGRAM = 'https://www.instagram.com/p/DghVVprMjuP/';
 
     <form class="wl-form" data-wl-form novalidate>
       <section class="wl-sec margen" data-wl-fondo="rosa">
-        <fieldset class="wl-productos">
+        <fieldset class="wl-productos" id="wl-opciones">
           <legend class="wl-cabecera-grupo mini">¿Qué te interesa? Puedes elegir varias opciones.</legend>
           <div class="wl-tarjetas">
             {productos.map((p) => (
@@ -175,6 +175,14 @@ const VIDEO_INSTAGRAM = 'https://www.instagram.com/p/DghVVprMjuP/';
       <p>Gracias por formar parte de esta aventura.</p>
       <a class="wl-ig" href={CONTACTO.instagram} target="_blank" rel="noopener">Sígueme en Instagram ↗</a>
     </section>
+
+    <!-- Botón fijo en móvil: lleva a las opciones. Se oculta en el formulario y tras inscribirse -->
+    <div class="wl-fijo" data-wl-fijo aria-hidden="true">
+      <a href="#wl-opciones" class="wl-fijo-boton" tabindex="-1" data-wl-fijo-boton>
+        <span>Apuntarme ♡</span>
+        <span class="wl-fijo-nota">Descuento primera edición</span>
+      </a>
+    </div>
   </div>
 </Base>
 
@@ -291,7 +299,23 @@ const VIDEO_INSTAGRAM = 'https://www.instagram.com/p/DghVVprMjuP/';
   .wl-ok p { margin-bottom: 0.8rem; font-size: var(--t-cuerpo); max-width: 40rem; }
   .wl-ig { align-self: flex-start; margin-top: 1.2rem; padding: 0.85rem 1.3rem; border-radius: 999px; background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); transition: transform 0.3s var(--ease-muelle); }
   .wl-ig:active { transform: var(--pulsar); }
-  @media (prefers-reduced-motion: reduce) { .wl-tarjeta, .wl-tick, .wl-tick svg, .wl-boton, .wl-detalle, .wl-detalle-dentro, .wl-chevron, .wl-interruptor, .wl-interruptor::after { transition: none; } }
+  /* ---- Botón fijo en móvil (barra de cristal, como en iOS) ---- */
+  .wl-fijo { display: none; }
+  @media (max-width: 860px) {
+    .wl-fijo {
+      display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+      padding: 0.7rem 1rem calc(0.7rem + env(safe-area-inset-bottom));
+      background: color-mix(in srgb, var(--color-fondo) 72%, transparent);
+      backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%);
+      box-shadow: 0 -0.5px 0 var(--wl-separador);
+      transform: translateY(110%); transition: transform 0.45s var(--ease-ios);
+    }
+    .wl-fijo.visible { transform: none; }
+    .wl-fijo-boton { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; padding: 0.95rem 1.2rem; border-radius: var(--r-medio); background: var(--color-firma); color: #fff; font-size: 1.0625rem; letter-spacing: 0.02em; transition: transform 0.3s var(--ease-muelle); }
+    .wl-fijo-boton:active { transform: var(--pulsar); }
+    .wl-fijo-nota { font-size: var(--t-mini); letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.85; }
+  }
+  @media (prefers-reduced-motion: reduce) { .wl-tarjeta, .wl-tick, .wl-tick svg, .wl-boton, .wl-detalle, .wl-detalle-dentro, .wl-chevron, .wl-interruptor, .wl-interruptor::after, .wl-fijo { transition: none; } }
 </style>
 
 <script>
@@ -358,6 +382,43 @@ const VIDEO_INSTAGRAM = 'https://www.instagram.com/p/DghVVprMjuP/';
         abre(tarjeta, (e.target as HTMLInputElement).checked);
       });
     });
+
+    // ---- Botón fijo en móvil: aparece al bajar de la cabecera; se esconde en el formulario y tras inscribirse ----
+    const fijo = pagina.querySelector<HTMLElement>('[data-wl-fijo]');
+    const cabecera = pagina.querySelector<HTMLElement>('.wl-cabecera');
+    const zonaForm = pagina.querySelector<HTMLElement>('[data-wl-fondo="negro"]');
+    const exito = pagina.querySelector<HTMLElement>('[data-wl-ok]');
+    if (fijo && cabecera && zonaForm && exito) {
+      let pasadaCabecera = false;
+      let enFormulario = false;
+      const actualiza = () => {
+        // No se muestra mientras el aviso de cookies esté abierto, para no taparse
+        const avisoCookies = document.querySelector<HTMLElement>('[data-cookies]');
+        const ver = pasadaCabecera && !enFormulario && exito.hasAttribute('hidden') && (!avisoCookies || avisoCookies.hasAttribute('hidden'));
+        fijo.classList.toggle('visible', ver);
+        fijo.setAttribute('aria-hidden', String(!ver));
+        fijo.querySelector('a')?.setAttribute('tabindex', ver ? '0' : '-1');
+      };
+      const obs = new IntersectionObserver((entradas) => {
+        for (const e of entradas) {
+          if (e.target === cabecera) pasadaCabecera = !e.isIntersecting && e.boundingClientRect.top < 0;
+          if (e.target === zonaForm) enFormulario = e.isIntersecting;
+        }
+        actualiza();
+      });
+      obs.observe(cabecera);
+      obs.observe(zonaForm);
+      fijo.querySelector('a')?.addEventListener('click', (e) => {
+        e.preventDefault();
+        document.getElementById('wl-opciones')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        evento('waitlist_sticky_click');
+      });
+      document.addEventListener('astro:before-swap', () => obs.disconnect(), { once: true });
+      // tras inscribirse se oculta (el formulario desaparece)
+      new MutationObserver(actualiza).observe(exito, { attributes: true, attributeFilter: ['hidden'] });
+      const aviso = document.querySelector('[data-cookies]');
+      if (aviso) new MutationObserver(actualiza).observe(aviso, { attributes: true, attributeFilter: ['hidden'] });
+    }
 
     // ---- Formulario ----
     const form = pagina.querySelector<HTMLFormElement>('[data-wl-form]');
