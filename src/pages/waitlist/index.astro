@@ -444,6 +444,22 @@ const VIDEO_INSTAGRAM = 'https://www.instagram.com/p/DghVVprMjuP/';
       pagina: location.pathname,
     };
 
+    // ---- Contador de visitas (sin cookies ni datos personales): una por sesión del navegador ----
+    // Guarda solo el origen (utm_source, la web de procedencia o «directo») y el utm_content.
+    try {
+      if (!sessionStorage.getItem('wl-visita')) {
+        sessionStorage.setItem('wl-visita', '1');
+        let claveOrigen = origen.utm_source || '';
+        if (!claveOrigen && origen.referrer) { try { claveOrigen = new URL(origen.referrer).hostname; } catch { claveOrigen = 'otro'; } }
+        fetch(`${WAITLIST.supabaseUrl}/rest/v1/rpc/registrar_visita`, {
+          method: 'POST',
+          keepalive: true,
+          headers: { apikey: WAITLIST.publishableKey, Authorization: `Bearer ${WAITLIST.publishableKey}`, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ p_origen: claveOrigen || 'directo', p_contenido: origen.utm_content }),
+        }).catch(() => {});
+      }
+    } catch { /* sin almacenamiento de sesión: no se cuenta */ }
+
     const mensajes: Record<string, string> = {
       email_invalido: 'Revisa el correo: parece que falta algo.',
       producto_requerido: 'Elige al menos una opción.',
