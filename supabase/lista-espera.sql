@@ -18,7 +18,7 @@
 -- Correo autorizado a leer el panel de administración
 -- (cámbialo si entras con otro correo)
 create or replace function public.admin_email() returns text
-language sql immutable as $$ select 'yaizakimbao@gmail.com'::text $$;
+language sql immutable as $$ select 'yaizaibs@gmail.com'::text $$;
 
 -- ---------------------------------------------------------------------
 -- TABLAS
