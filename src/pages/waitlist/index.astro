@@ -64,7 +64,7 @@ const privacidad = url('es', 'privacidad');
   <section class="wl margen" data-wl-pagina>
     <header class="wl-cabecera">
       <p class="wl-etiqueta mini">CREATIVE LAB — DROP 001</p>
-      <h1 class="wl-titulo titular"><span data-split="letras">Accesorios que tienen vida propia.</span></h1>
+      <h1 class="wl-titulo titular"><span data-split="palabras">Accesorios que tienen vida propia.</span></h1>
       <p class="wl-entradilla" data-split="palabras">Lo que empezó siendo un pequeño experimento creativo se está convirtiendo en algo mucho más grande. Estoy diseñando accesorios tecnológicos con pequeños universos digitales que puedes llevar puestos.</p>
       <p class="wl-invitacion mini">Descubre las tres formas de formar parte de este proyecto.</p>
     </header>
@@ -142,7 +142,7 @@ const privacidad = url('es', 'privacidad');
 
 <style>
   .wl { padding-top: calc(var(--cabecera) + var(--seccion) * 0.4); padding-bottom: var(--seccion); max-width: 1100px; margin-inline: auto; }
-  .wl-titulo { font-size: var(--t-grande); line-height: 0.95; letter-spacing: -0.03em; margin: 0.4rem 0 1rem; }
+  .wl-titulo { hyphens: manual; overflow-wrap: normal; font-size: var(--t-grande); line-height: 0.95; letter-spacing: -0.03em; margin: 0.4rem 0 1rem; }
   .wl-etiqueta { letter-spacing: 0.08em; color: var(--color-firma-texto); }
   .wl-entradilla { font-size: var(--t-cuerpo); max-width: 44rem; }
   .wl-invitacion { margin-top: 1rem; }
@@ -153,7 +153,7 @@ const privacidad = url('es', 'privacidad');
   @media (min-width: 861px) { .wl-tarjetas { grid-template-columns: repeat(3, 1fr); } }
   .wl-tarjeta { position: relative; display: flex; flex-direction: column; gap: 0.75rem; padding: 1.25rem; border: 1px solid var(--color-linea); border-radius: 14px; cursor: pointer; transition: border-color 0.3s var(--ease), transform 0.4s var(--ease), background-color 0.3s var(--ease); }
   .wl-tarjeta:hover { transform: translateY(-2px); }
-  .wl-tarjeta:has(.wl-check:checked) { border-color: var(--color-firma); background: #fff; box-shadow: 0 0 0 1px var(--color-firma) inset; }
+  .wl-tarjeta:has(.wl-check:checked) { border-color: var(--color-firma); background: color-mix(in srgb, var(--color-firma) 7%, transparent); box-shadow: 0 0 0 1px var(--color-firma) inset; }
   .wl-check { position: absolute; opacity: 0; pointer-events: none; }
   .wl-check:focus-visible + .wl-tarjeta-cabeza { outline: 2px solid var(--color-firma); outline-offset: 4px; }
   .wl-tarjeta-cabeza { display: flex; align-items: flex-start; gap: 0.6rem; }
@@ -170,15 +170,15 @@ const privacidad = url('es', 'privacidad');
   .wl-campos { display: grid; gap: 1rem; grid-template-columns: 1fr; margin-bottom: 1.5rem; }
   @media (min-width: 640px) { .wl-campos { grid-template-columns: 1fr 1fr; } .wl-campo-ancho { grid-column: 1 / -1; } }
   .wl-campo { display: grid; gap: 0.4rem; }
-  .wl-campo input, .wl-campo textarea { font: inherit; font-size: 1rem; padding: 0.8rem 0.9rem; border: 1px solid var(--color-linea); border-radius: 10px; background: #fff; color: var(--color-tinta); }
+  .wl-campo input, .wl-campo textarea { font: inherit; font-size: 1rem; padding: 0.8rem 0.9rem; border: 1px solid var(--color-linea); border-radius: 10px; background: transparent; color: var(--color-tinta); }
   .wl-campo input:focus, .wl-campo textarea:focus { outline: 2px solid var(--color-firma); outline-offset: 1px; }
   .wl-campo.error input, .wl-campo.error textarea { border-color: var(--color-firma-texto); }
   .wl-consentimiento { display: flex; gap: 0.7rem; align-items: flex-start; margin: 0.5rem 0 1.5rem; cursor: pointer; }
   .wl-consentimiento input { margin-top: 0.2rem; width: 1.1rem; height: 1.1rem; accent-color: var(--color-firma); }
   .wl-consentimiento a { text-decoration: underline; text-underline-offset: 3px; }
   .wl-trampa { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-  .wl-boton { font: inherit; font-size: 1rem; letter-spacing: 0.04em; padding: 1rem 1.6rem; border: 0; border-radius: 999px; background: var(--color-tinta); color: #fff; cursor: pointer; transition: transform 0.3s var(--ease-muelle), background-color 0.3s var(--ease); }
-  .wl-boton:hover { background: var(--color-firma-texto); transform: scale(1.03); }
+  .wl-boton { font: inherit; font-size: 1rem; letter-spacing: 0.04em; padding: 1rem 1.6rem; border: 0; border-radius: 999px; background: var(--color-tinta); color: var(--color-fondo); cursor: pointer; transition: transform 0.3s var(--ease-muelle), background-color 0.3s var(--ease); }
+  .wl-boton:hover { background: var(--color-firma); color: #fff; transform: scale(1.03); }
   .wl-boton:disabled { opacity: 0.6; cursor: progress; transform: none; }
   .wl-sin-compromiso { margin-top: 0.8rem; }
   .wl-error { color: var(--color-firma-texto); min-height: 1.2em; margin-top: 0.6rem; }
