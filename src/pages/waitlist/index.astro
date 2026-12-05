@@ -61,143 +61,231 @@ const privacidad = url('es', 'privacidad');
   descripcion="Lista de espera del primer drop de accesorios tecnológicos interactivos de Yaiza Kimbao."
   noindex
 >
-  <section class="wl margen" data-wl-pagina>
-    <header class="wl-cabecera">
-      <p class="wl-etiqueta mini">CREATIVE LAB — DROP 001</p>
-      <h1 class="wl-titulo titular"><span data-split="palabras">Accesorios que tienen vida propia.</span></h1>
-      <p class="wl-entradilla" data-split="palabras">Lo que empezó siendo un pequeño experimento creativo se está convirtiendo en algo mucho más grande. Estoy diseñando accesorios tecnológicos con pequeños universos digitales que puedes llevar puestos.</p>
-      <p class="wl-invitacion mini">Descubre las tres formas de formar parte de este proyecto.</p>
-    </header>
-
-    <!-- Espacio para fotos y vídeos reales del prototipo. [PENDIENTE] material de Yaiza -->
-    <div class="wl-media" data-wl-media aria-label="Fotos y vídeo del prototipo">
-      <p class="mini gris">[PENDIENTE] fotografías y vídeos reales del prototipo</p>
-    </div>
+  <div class="wl" data-wl-pagina>
+    <section class="wl-sec margen" data-wl-fondo="crema">
+      <header class="wl-cabecera">
+        <p class="wl-etiqueta mini">CREATIVE LAB — DROP 001</p>
+        <h1 class="wl-titulo titular"><span data-split="palabras">Accesorios que tienen vida propia.</span></h1>
+        <p class="wl-entradilla" data-split="palabras">Lo que empezó siendo un pequeño experimento creativo se está convirtiendo en algo mucho más grande. Estoy diseñando accesorios tecnológicos con pequeños universos digitales que puedes llevar puestos.</p>
+        <p class="wl-invitacion mini">Descubre las tres formas de formar parte de este proyecto.</p>
+      </header>
+      <!-- Espacio para fotos y vídeos reales del prototipo. [PENDIENTE] material de Yaiza -->
+      <div class="wl-media" data-wl-media aria-label="Fotos y vídeo del prototipo">
+        <p class="mini gris">[PENDIENTE] fotografías y vídeos reales del prototipo</p>
+      </div>
+    </section>
 
     <form class="wl-form" data-wl-form novalidate>
-      <fieldset class="wl-productos">
-        <legend class="mini gris">¿Qué te interesa? Puedes elegir varias opciones.</legend>
-        <div class="wl-tarjetas">
-          {productos.map((p) => (
-            <label class="wl-tarjeta" data-wl-tarjeta>
-              <input type="checkbox" name="productos" value={p.valor} class="wl-check" />
-              <span class="wl-tarjeta-cabeza">
-                <span class="wl-numero">{p.numero}.</span>
-                <span class="wl-tarjeta-marca">
-                  <span class="wl-tarjeta-nombre">{p.nombre}</span>
-                  <span class="mini gris">{p.tipo}</span>
+      <section class="wl-sec margen" data-wl-fondo="rosa">
+        <fieldset class="wl-productos">
+          <legend class="mini">¿Qué te interesa? Puedes elegir varias opciones.</legend>
+          <div class="wl-tarjetas">
+            {productos.map((p) => (
+              <label class="wl-tarjeta" data-wl-tarjeta>
+                <input type="checkbox" name="productos" value={p.valor} class="wl-check" />
+                <span class="wl-tarjeta-cabeza">
+                  <span class="wl-numero">{p.numero}.</span>
+                  <span class="wl-tarjeta-marca">
+                    <span class="wl-tarjeta-nombre">{p.nombre}</span>
+                    <span class="mini wl-tipo">{p.tipo}</span>
+                  </span>
+                  <span class="wl-marca" aria-hidden="true">♡</span>
                 </span>
-                <span class="wl-marca" aria-hidden="true">♡</span>
-              </span>
-              <span class="wl-tarjeta-texto">{p.texto}</span>
-              <ul class="wl-incluye mini">
-                {p.incluye.map((i) => <li>{i}</li>)}
-              </ul>
-              <span class="wl-precio mini">{p.precio}</span>
-              {p.etiqueta && <span class="wl-destacado mini">{p.etiqueta}</span>}
-              <span class="wl-nota mini gris">{p.nota}</span>
+                <span class="wl-resumen mini">
+                  <span>{p.precio}</span>
+                  {p.etiqueta && <span class="wl-destacado">{p.etiqueta}</span>}
+                </span>
+                <button type="button" class="wl-ver mini" data-wl-ver aria-expanded="false">
+                  <span>Qué incluye</span> <span class="wl-ver-signo" aria-hidden="true">+</span>
+                </button>
+                <span class="wl-detalle" data-wl-detalle>
+                  <span class="wl-detalle-dentro">
+                    <span class="wl-tarjeta-texto">{p.texto}</span>
+                    <ul class="wl-incluye mini">
+                      {p.incluye.map((i) => <li>{i}</li>)}
+                    </ul>
+                    <span class="wl-nota mini">{p.nota}</span>
+                  </span>
+                </span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      </section>
+
+      <section class="wl-sec margen" data-wl-fondo="negro">
+        <div class="wl-campos">
+          <label class="wl-campo">
+            <span class="mini">Nombre (opcional)</span>
+            <input type="text" name="nombre" maxlength="100" autocomplete="given-name" />
+          </label>
+          <label class="wl-campo">
+            <span class="mini">Correo electrónico (obligatorio)</span>
+            <input type="email" name="email" maxlength="254" autocomplete="email" required />
+          </label>
+          <details class="wl-idea wl-campo-ancho">
+            <summary class="mini">¿Tienes una idea? Cuéntamela <span aria-hidden="true">+</span></summary>
+            <label class="wl-campo">
+              <span class="mini">¿Qué te gustaría que incluyera? ¿Tienes alguna idea de accesorio, personaje o universo digital que te encantaría llevar puesto? ¡Te leo!</span>
+              <textarea name="comentarios" rows="3" maxlength="1000"></textarea>
             </label>
-          ))}
+          </details>
         </div>
-      </fieldset>
 
-      <div class="wl-campos">
-        <label class="wl-campo">
-          <span class="mini gris">Nombre (opcional)</span>
-          <input type="text" name="nombre" maxlength="100" autocomplete="given-name" />
+        <label class="wl-consentimiento">
+          <input type="checkbox" name="consentimiento" />
+          <span class="mini">Acepto recibir comunicaciones relacionadas con el lanzamiento de este proyecto. Puedo darme de baja en cualquier momento. Lee la <a href={privacidad}>política de privacidad</a>.</span>
         </label>
-        <label class="wl-campo">
-          <span class="mini gris">Correo electrónico (obligatorio)</span>
-          <input type="email" name="email" maxlength="254" autocomplete="email" required />
-        </label>
-        <label class="wl-campo wl-campo-ancho">
-          <span class="mini gris">¿Qué te gustaría que incluyera? ¿Tienes alguna idea de accesorio, personaje o universo digital que te encantaría llevar puesto? ¡Te leo!</span>
-          <textarea name="comentarios" rows="4" maxlength="1000"></textarea>
-        </label>
-      </div>
 
-      <label class="wl-consentimiento">
-        <input type="checkbox" name="consentimiento" />
-        <span class="mini">Acepto recibir comunicaciones relacionadas con el lanzamiento de este proyecto. Puedo darme de baja en cualquier momento. Lee la <a href={privacidad}>política de privacidad</a>.</span>
-      </label>
+        <!-- Campo trampa para robots: los humanos no lo ven -->
+        <div class="wl-trampa" aria-hidden="true">
+          <label>Web <input type="text" name="web" tabindex="-1" autocomplete="off" /></label>
+        </div>
 
-      <!-- Campo trampa para robots: los humanos no lo ven -->
-      <div class="wl-trampa" aria-hidden="true">
-        <label>Web <input type="text" name="web" tabindex="-1" autocomplete="off" /></label>
-      </div>
-
-      <button type="submit" class="wl-boton" data-wl-boton>JOIN THE WAITLIST ♡</button>
-      <p class="wl-sin-compromiso mini gris">Sin compromiso de compra. Recibirás noticias y acceso prioritario al lanzamiento.</p>
-      <p class="wl-error mini" data-wl-error role="alert"></p>
+        <button type="submit" class="wl-boton" data-wl-boton>JOIN THE WAITLIST ♡</button>
+        <p class="wl-sin-compromiso mini">Sin compromiso de compra. Recibirás noticias y acceso prioritario al lanzamiento.</p>
+        <p class="wl-error mini" data-wl-error role="alert"></p>
+      </section>
     </form>
 
-    <div class="wl-ok" data-wl-ok hidden role="status">
+    <section class="wl-sec wl-ok margen" data-wl-ok data-wl-fondo="magenta" hidden role="status">
       <h2 class="wl-ok-titulo">You're on the list! ♡</h2>
       <p>Ya formas parte de mi pequeño laboratorio creativo. Te avisaré por correo cuando esté preparado el lanzamiento.</p>
       <p>Gracias por formar parte de esta aventura.</p>
       <a class="wl-ig" href={CONTACTO.instagram} target="_blank" rel="noopener">Sígueme en Instagram ↗</a>
-    </div>
-  </section>
+    </section>
+  </div>
 </Base>
 
 <style>
-  .wl { padding-top: calc(var(--cabecera) + var(--seccion) * 0.4); padding-bottom: var(--seccion); max-width: 1100px; margin-inline: auto; }
+  /* Fondo por secciones: el script cambia estas variables en el body según la sección visible */
+  :global(body) { transition: background-color 0.7s var(--ease), color 0.7s var(--ease); }
+  /* Sobre el magenta, el logo y el menú en blanco (sin el efecto de mezcla, que los vuelve verdes) */
+  :global(body.wl-magenta .cabecera) { mix-blend-mode: normal; color: #fff; }
+  .wl-sec { max-width: 1100px; margin-inline: auto; padding-block: clamp(1.5rem, 4vh, 2.75rem); }
+  .wl-sec:first-child { padding-top: calc(var(--cabecera) + 2.5rem); }
   .wl-titulo { hyphens: manual; overflow-wrap: normal; font-size: var(--t-grande); line-height: 0.95; letter-spacing: -0.03em; margin: 0.4rem 0 1rem; }
   .wl-etiqueta { letter-spacing: 0.08em; color: var(--color-firma-texto); }
   .wl-entradilla { font-size: var(--t-cuerpo); max-width: 44rem; }
   .wl-invitacion { margin-top: 1rem; }
-  .wl-media { margin: 2.5rem 0; aspect-ratio: 16 / 9; border: 1px dashed var(--color-linea); display: grid; place-items: center; text-align: center; padding: 1rem; }
-  .wl-productos { border: 0; padding: 0; margin: 0 0 2rem; min-width: 0; }
+  .wl-media { margin-top: 2rem; aspect-ratio: 16 / 9; border: 1px dashed var(--color-linea); border-radius: 14px; display: grid; place-items: center; text-align: center; padding: 1rem; }
+
+  .wl-productos { border: 0; padding: 0; margin: 0; min-width: 0; }
   .wl-productos legend { margin-bottom: 1rem; padding: 0; }
-  .wl-tarjetas { display: grid; gap: var(--hueco); grid-template-columns: 1fr; }
-  @media (min-width: 861px) { .wl-tarjetas { grid-template-columns: repeat(3, 1fr); } }
-  .wl-tarjeta { position: relative; display: flex; flex-direction: column; gap: 0.75rem; padding: 1.25rem; border: 1px solid var(--color-linea); border-radius: 14px; cursor: pointer; transition: border-color 0.3s var(--ease), transform 0.4s var(--ease), background-color 0.3s var(--ease); }
+  .wl-tarjetas { display: grid; gap: 0.75rem; grid-template-columns: 1fr; align-items: start; }
+  @media (min-width: 861px) { .wl-tarjetas { grid-template-columns: repeat(3, 1fr); gap: var(--hueco); } }
+  .wl-tarjeta { position: relative; display: flex; flex-direction: column; gap: 0.6rem; padding: 1rem 1.1rem; border: 1px solid var(--color-linea); border-radius: 14px; cursor: pointer; transition: border-color 0.3s var(--ease), transform 0.4s var(--ease), background-color 0.3s var(--ease); }
   .wl-tarjeta:hover { transform: translateY(-2px); }
-  .wl-tarjeta:has(.wl-check:checked) { border-color: var(--color-firma); background: color-mix(in srgb, var(--color-firma) 7%, transparent); box-shadow: 0 0 0 1px var(--color-firma) inset; }
+  .wl-tarjeta:has(.wl-check:checked) { border-color: var(--color-firma); background: color-mix(in srgb, var(--color-firma) 9%, transparent); box-shadow: 0 0 0 1px var(--color-firma) inset; }
   .wl-check { position: absolute; opacity: 0; pointer-events: none; }
   .wl-check:focus-visible + .wl-tarjeta-cabeza { outline: 2px solid var(--color-firma); outline-offset: 4px; }
   .wl-tarjeta-cabeza { display: flex; align-items: flex-start; gap: 0.6rem; }
   .wl-numero { color: var(--color-firma-texto); }
   .wl-tarjeta-marca { display: grid; gap: 0.15rem; flex: 1; }
   .wl-tarjeta-nombre { font-weight: 500; letter-spacing: -0.01em; font-size: var(--t-medio); line-height: 1.05; }
-  .wl-marca { color: var(--color-firma); transition: transform 0.4s var(--ease-muelle); }
-  .wl-tarjeta:has(.wl-check:checked) .wl-marca { transform: scale(1.25); }
+  .wl-tipo { color: var(--color-gris); }
+  .wl-marca { color: var(--color-firma); font-size: 1.3rem; line-height: 1; transition: transform 0.4s var(--ease-muelle); }
+  .wl-tarjeta:has(.wl-check:checked) .wl-marca { transform: scale(1.3); }
+  .wl-resumen { display: flex; flex-wrap: wrap; gap: 0.3rem 0.9rem; }
+  .wl-destacado { color: var(--color-firma-texto); letter-spacing: 0.06em; }
+  .wl-ver { align-self: flex-start; display: inline-flex; gap: 0.4rem; align-items: center; padding: 0.35rem 0.8rem; border: 1px solid var(--color-linea); border-radius: 999px; }
+  .wl-ver-signo { display: inline-block; transition: transform 0.4s var(--ease-muelle); }
+  .wl-tarjeta.abierta .wl-ver-signo { transform: rotate(45deg); }
+  /* Despliegue suave: la altura pasa de 0 a su tamaño natural */
+  .wl-detalle { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.5s var(--ease-ios); }
+  .wl-tarjeta.abierta .wl-detalle { grid-template-rows: 1fr; }
+  .wl-detalle-dentro { overflow: hidden; display: flex; flex-direction: column; gap: 0.7rem; min-height: 0; }
+  .wl-tarjeta.abierta .wl-detalle-dentro { padding-top: 0.3rem; }
   .wl-tarjeta-texto { font-size: var(--t-peque); line-height: 1.5; }
   .wl-incluye { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.2rem; }
-  .wl-precio { color: var(--color-tinta); }
-  .wl-destacado { color: var(--color-firma-texto); letter-spacing: 0.06em; }
-  .wl-nota { margin-top: auto; }
-  .wl-campos { display: grid; gap: 1rem; grid-template-columns: 1fr; margin-bottom: 1.5rem; }
+  .wl-nota { color: var(--color-gris); }
+
+  .wl-campos { display: grid; gap: 1rem; grid-template-columns: 1fr; margin-bottom: 1.2rem; }
   @media (min-width: 640px) { .wl-campos { grid-template-columns: 1fr 1fr; } .wl-campo-ancho { grid-column: 1 / -1; } }
   .wl-campo { display: grid; gap: 0.4rem; }
-  .wl-campo input, .wl-campo textarea { font: inherit; font-size: 1rem; padding: 0.8rem 0.9rem; border: 1px solid var(--color-linea); border-radius: 10px; background: transparent; color: var(--color-tinta); }
+  .wl-campo input, .wl-campo textarea { font: inherit; font-size: 1rem; padding: 0.85rem 0.95rem; border: 1px solid var(--color-linea); border-radius: 12px; background: transparent; color: var(--color-tinta); width: 100%; }
   .wl-campo input:focus, .wl-campo textarea:focus { outline: 2px solid var(--color-firma); outline-offset: 1px; }
-  .wl-campo.error input, .wl-campo.error textarea { border-color: var(--color-firma-texto); }
-  .wl-consentimiento { display: flex; gap: 0.7rem; align-items: flex-start; margin: 0.5rem 0 1.5rem; cursor: pointer; }
-  .wl-consentimiento input { margin-top: 0.2rem; width: 1.1rem; height: 1.1rem; accent-color: var(--color-firma); }
+  .wl-campo.error input { border-color: var(--color-firma-texto); }
+  .wl-idea summary { cursor: pointer; list-style: none; padding: 0.3rem 0; }
+  .wl-idea summary::-webkit-details-marker { display: none; }
+  .wl-idea[open] summary { margin-bottom: 0.6rem; }
+  .wl-consentimiento { display: flex; gap: 0.7rem; align-items: flex-start; margin: 0.3rem 0 1.3rem; cursor: pointer; }
+  .wl-consentimiento input { margin-top: 0.2rem; width: 1.1rem; height: 1.1rem; flex: none; accent-color: var(--color-firma); }
   .wl-consentimiento a { text-decoration: underline; text-underline-offset: 3px; }
   .wl-trampa { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-  .wl-boton { font: inherit; font-size: 1rem; letter-spacing: 0.04em; padding: 1rem 1.6rem; border: 0; border-radius: 999px; background: var(--color-tinta); color: var(--color-fondo); cursor: pointer; transition: transform 0.3s var(--ease-muelle), background-color 0.3s var(--ease); }
-  .wl-boton:hover { background: var(--color-firma); color: #fff; transform: scale(1.03); }
+  /* Botón a todo el ancho, como los campos */
+  .wl-boton { display: block; width: 100%; font: inherit; font-size: 1rem; letter-spacing: 0.04em; padding: 1.05rem 1.6rem; border: 0; border-radius: 12px; background: var(--color-firma); color: #fff; cursor: pointer; transition: transform 0.3s var(--ease-muelle), filter 0.3s var(--ease); }
+  .wl-boton:hover { transform: scale(1.01); filter: brightness(1.08); }
   .wl-boton:disabled { opacity: 0.6; cursor: progress; transform: none; }
-  .wl-sin-compromiso { margin-top: 0.8rem; }
-  .wl-error { color: var(--color-firma-texto); min-height: 1.2em; margin-top: 0.6rem; }
-  .wl-ok { padding: 2rem 0; max-width: 40rem; }
-  .wl-ok-titulo { font-size: var(--t-grande); font-weight: 500; letter-spacing: -0.03em; line-height: 1; margin-bottom: 1rem; color: var(--color-firma-texto); }
-  .wl-ok p { margin-bottom: 0.8rem; font-size: var(--t-cuerpo); }
-  .wl-ig { display: inline-block; margin-top: 1rem; text-decoration: underline; text-underline-offset: 4px; }
-  @media (prefers-reduced-motion: reduce) { .wl-tarjeta, .wl-marca, .wl-boton { transition: none; } }
+  .wl-sin-compromiso { margin-top: 0.8rem; color: var(--color-gris); text-align: center; }
+  .wl-error { color: var(--color-firma-texto); min-height: 1.2em; margin-top: 0.6rem; text-align: center; }
+
+  .wl-ok { min-height: 80svh; display: flex; flex-direction: column; justify-content: center; }
+  .wl-ok-titulo { font-size: var(--t-grande); font-weight: 500; letter-spacing: -0.03em; line-height: 1; margin-bottom: 1rem; }
+  .wl-ok p { margin-bottom: 0.8rem; font-size: var(--t-cuerpo); max-width: 40rem; }
+  .wl-ig { align-self: flex-start; margin-top: 1rem; text-decoration: underline; text-underline-offset: 4px; }
+  @media (prefers-reduced-motion: reduce) { .wl-tarjeta, .wl-marca, .wl-boton, .wl-detalle, .wl-ver-signo { transition: none; } }
 </style>
 
 <script>
   import { WAITLIST } from '../../lib/waitlist';
 
-  const form = document.querySelector<HTMLFormElement>('[data-wl-form]');
-  const ok = document.querySelector<HTMLElement>('[data-wl-ok]');
-  const errorEl = document.querySelector<HTMLElement>('[data-wl-error]');
-  const boton = document.querySelector<HTMLButtonElement>('[data-wl-boton]');
+  // Colores de cada sección (cambian las variables de estilo de toda la página)
+  const FONDOS: Record<string, Record<string, string>> = {
+    crema:   { '--color-fondo': '#f4f1ec', '--color-tinta': '#0e0d0c', '--color-gris': '#6c6761', '--color-linea': '#d9d4cc', '--color-firma-texto': '#c7006d' },
+    rosa:    { '--color-fondo': '#f6d7e7', '--color-tinta': '#0e0d0c', '--color-gris': '#5e4a55', '--color-linea': '#e3aecb', '--color-firma-texto': '#b30062' },
+    negro:   { '--color-fondo': '#0b0b0a', '--color-tinta': '#f2eee8', '--color-gris': '#9a948c', '--color-linea': '#2f2c29', '--color-firma-texto': '#f0168f' },
+    magenta: { '--color-fondo': '#e5007e', '--color-tinta': '#ffffff', '--color-gris': '#ffd6ec', '--color-linea': '#ff5aa9', '--color-firma-texto': '#ffffff' },
+  };
 
-  if (form && ok && errorEl && boton) {
+  function pintaFondo(nombre: string) {
+    const vars = FONDOS[nombre];
+    if (!vars) return;
+    for (const [k, v] of Object.entries(vars)) document.body.style.setProperty(k, v);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', vars['--color-fondo']);
+    document.body.classList.toggle('wl-magenta', nombre === 'magenta');
+  }
+  function limpiaFondo() {
+    for (const k of Object.keys(FONDOS.crema)) document.body.style.removeProperty(k);
+    document.body.classList.remove('wl-magenta');
+  }
+
+  function iniciar() {
+    const pagina = document.querySelector<HTMLElement>('[data-wl-pagina]');
+    if (!pagina || pagina.dataset.listo) return;
+    pagina.dataset.listo = '1';
+
+    // ---- Fondo por secciones: manda la sección que cruza la mitad de la pantalla ----
+    pintaFondo('crema');
+    const observador = new IntersectionObserver((entradas) => {
+      for (const e of entradas) if (e.isIntersecting) pintaFondo((e.target as HTMLElement).dataset.wlFondo ?? 'crema');
+    }, { rootMargin: '-50% 0px -50% 0px' });
+    pagina.querySelectorAll<HTMLElement>('[data-wl-fondo]').forEach((s) => observador.observe(s));
+    document.addEventListener('astro:before-swap', () => { observador.disconnect(); limpiaFondo(); }, { once: true });
+
+    // ---- Tarjetas: «Qué incluye» despliega; al elegir una opción también se abre ----
+    const abre = (tarjeta: HTMLElement, abierta: boolean) => {
+      tarjeta.classList.toggle('abierta', abierta);
+      tarjeta.querySelector('[data-wl-ver]')?.setAttribute('aria-expanded', String(abierta));
+    };
+    pagina.querySelectorAll<HTMLElement>('[data-wl-tarjeta]').forEach((tarjeta) => {
+      tarjeta.querySelector('[data-wl-ver]')?.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        abre(tarjeta, !tarjeta.classList.contains('abierta'));
+      });
+      tarjeta.querySelector<HTMLInputElement>('.wl-check')?.addEventListener('change', (e) => {
+        abre(tarjeta, (e.target as HTMLInputElement).checked);
+      });
+    });
+
+    // ---- Formulario ----
+    const form = pagina.querySelector<HTMLFormElement>('[data-wl-form]');
+    const ok = pagina.querySelector<HTMLElement>('[data-wl-ok]');
+    const errorEl = pagina.querySelector<HTMLElement>('[data-wl-error]');
+    const boton = pagina.querySelector<HTMLButtonElement>('[data-wl-boton]');
+    if (!form || !ok || !errorEl || !boton) return;
+
     // Eventos de GA4. Solo se envían si la visita aceptó las cookies (gtag existe).
     const evento = (nombre: string, parametros: Record<string, string | number> = {}) => {
       const g = (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag;
@@ -247,11 +335,11 @@ const privacidad = url('es', 'privacidad');
       const productos = datos.getAll('productos').map(String);
       const consentimiento = datos.get('consentimiento') === 'on';
 
+      if (productos.length === 0) return mostrarError(mensajes.producto_requerido);
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) {
         form.querySelector<HTMLElement>('input[name="email"]')?.closest('.wl-campo')?.classList.add('error');
         return mostrarError(mensajes.email_invalido);
       }
-      if (productos.length === 0) return mostrarError(mensajes.producto_requerido);
       if (!consentimiento) return mostrarError(mensajes.consentimiento_requerido);
 
       boton.disabled = true;
@@ -286,7 +374,8 @@ const privacidad = url('es', 'privacidad');
         // Solo aquí, con los datos ya guardados, se muestra el éxito
         form.hidden = true;
         ok.hidden = false;
-        ok.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        pintaFondo('magenta');
+        ok.scrollIntoView({ behavior: 'smooth', block: 'start' });
         evento('waitlist_signup', { productos: productos.length });
       } catch {
         mostrarError('Sin conexión. Revisa tu red e inténtalo de nuevo.');
@@ -296,4 +385,8 @@ const privacidad = url('es', 'privacidad');
       }
     });
   }
+
+  // Funciona tanto al entrar directo (Instagram/TikTok) como navegando dentro de la web
+  document.addEventListener('astro:page-load', iniciar);
+  iniciar();
 </script>
