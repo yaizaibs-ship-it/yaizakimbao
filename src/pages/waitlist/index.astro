@@ -15,7 +15,6 @@ const productos = [
       'Aplicación de control desde el móvil.',
       'Primera edición de tres unidades numeradas.',
     ],
-    precio: 'Precio orientativo: 99–119 €.',
     etiqueta: 'ONLY 3 UNITS.',
     nota: 'Las personas inscritas tendrán acceso prioritario cuando el producto esté disponible.',
   },
@@ -28,7 +27,6 @@ const productos = [
       'Instrucciones básicas de instalación.',
       'Información sobre el hardware compatible.',
     ],
-    precio: 'Precio orientativo: 14,99 €.',
     etiqueta: '',
     nota: 'No incluye materiales físicos ni el curso completo.',
   },
@@ -44,7 +42,6 @@ const productos = [
       'Tutorial de montaje seguro del prototipo.',
       'Código y recursos digitales del proyecto.',
     ],
-    precio: 'Precio orientativo: 34,99 €.',
     etiqueta: 'NO CODING EXPERIENCE NEEDED.',
     nota: 'Los materiales físicos se compran por separado.',
   },
@@ -70,6 +67,7 @@ const VIDEO_INSTAGRAM = 'https://www.instagram.com/p/DghVVprMjuP/';
         <h1 class="wl-titulo titular"><span data-split="palabras">Accesorios que tienen vida propia.</span></h1>
         <p class="wl-entradilla" data-split="palabras">Lo que empezó siendo un pequeño experimento creativo se está convirtiendo en algo mucho más grande. Estoy diseñando accesorios tecnológicos con pequeños universos digitales que puedes llevar puestos.</p>
         <p class="wl-invitacion mini">Descubre las tres formas de formar parte de este proyecto.</p>
+        <p class="wl-descuento"><span aria-hidden="true">♡</span> Descuento exclusivo en la primera edición para quienes estén en la lista</p>
       </header>
       <!-- Vídeo del prototipo (publicación de Instagram). Para cambiarlo, cambia VIDEO_INSTAGRAM arriba -->
       <figure class="wl-media" data-wl-media>
@@ -103,10 +101,11 @@ const VIDEO_INSTAGRAM = 'https://www.instagram.com/p/DghVVprMjuP/';
                   </span>
                   <span class="wl-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 12.5l3.5 3.5 7.5-8" /></svg></span>
                 </span>
-                <span class="wl-resumen">
-                  <span class="wl-precio">{p.precio.replace('Precio orientativo: ', '').replace(/\.$/, '')}<span class="wl-precio-nota mini"> · orientativo</span></span>
-                  {p.etiqueta && <span class="wl-destacado mini">{p.etiqueta.replace(/\.$/, '')}</span>}
-                </span>
+                {p.etiqueta && (
+                  <span class="wl-resumen">
+                    <span class="wl-destacado mini">{p.etiqueta.replace(/\.$/, '')}</span>
+                  </span>
+                )}
                 <span class="wl-detalle" data-wl-detalle>
                   <span class="wl-detalle-dentro">
                     <span class="wl-tarjeta-texto">{p.texto}</span>
@@ -165,7 +164,7 @@ const VIDEO_INSTAGRAM = 'https://www.instagram.com/p/DghVVprMjuP/';
         </div>
 
         <button type="submit" class="wl-boton" data-wl-boton>JOIN THE WAITLIST ♡</button>
-        <p class="wl-sin-compromiso mini">Sin compromiso de compra. Recibirás noticias y acceso prioritario al lanzamiento.</p>
+        <p class="wl-sin-compromiso mini">Sin compromiso de compra. Acceso prioritario al lanzamiento y descuento de primera edición.</p>
         <p class="wl-error mini" data-wl-error role="alert"></p>
       </section>
     </form>
@@ -229,8 +228,7 @@ const VIDEO_INSTAGRAM = 'https://www.instagram.com/p/DghVVprMjuP/';
   .wl-tarjeta:has(.wl-check:checked) .wl-tick { background: var(--color-firma); box-shadow: none; transform: scale(1.08); }
   .wl-tarjeta:has(.wl-check:checked) .wl-tick svg { stroke-dashoffset: 0; }
   .wl-resumen { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.6rem; padding-left: calc(1.4rem + 0.75rem); }
-  .wl-precio { font-size: var(--t-medio); letter-spacing: -0.02em; }
-  .wl-precio-nota { color: var(--color-gris); }
+  .wl-descuento { display: inline-flex; gap: 0.5rem; align-items: center; margin-top: 1.2rem; padding: 0.6rem 1rem; border-radius: 999px; background: color-mix(in srgb, var(--color-firma) 12%, transparent); color: var(--color-firma-texto); font-size: var(--t-peque); line-height: 1.3; }
   .wl-destacado { color: #fff; background: var(--color-firma); padding: 0.25rem 0.6rem; border-radius: 999px; letter-spacing: 0.05em; }
   /* Fila «Qué incluye ›» pegada abajo, con separador fino */
   .wl-ver { display: flex; align-items: center; justify-content: space-between; width: calc(100% + 2.2rem); margin: 0.2rem -1.1rem 0; padding: 0.85rem 1.1rem; border-top: 0.5px solid var(--wl-separador); color: var(--color-firma-texto); font-size: var(--t-peque); text-align: left; border-radius: 0 0 var(--r-grande) var(--r-grande); }
