@@ -1,0 +1,237 @@
+---
+// Panel privado de la lista de espera. No se indexa ni aparece en el menú.
+// Solo puede leer los datos el correo de administración (ver supabase/lista-espera.sql).
+import Base from '../../../layouts/Base.astro';
+---
+
+<Base
+  lang="es"
+  actual="contacto"
+  urlOtroIdioma="/waitlist/admin/"
+  titulo="Panel · Lista de espera"
+  descripcion="Panel privado de la lista de espera."
+  noindex
+>
+  <section class="adm margen" data-adm>
+    <header class="adm-cabecera">
+      <p class="mini gris">Panel privado</p>
+      <h1 class="adm-titulo">Lista de espera</h1>
+    </header>
+
+    <form class="adm-login" data-adm-login novalidate>
+      <label class="adm-campo">
+        <span class="mini gris">Correo</span>
+        <input type="email" name="email" autocomplete="username" required />
+      </label>
+      <label class="adm-campo">
+        <span class="mini gris">Contraseña</span>
+        <input type="password" name="password" autocomplete="current-password" required />
+      </label>
+      <button type="submit" class="adm-boton">Entrar</button>
+      <p class="mini adm-error" data-adm-error role="alert"></p>
+    </form>
+
+    <div class="adm-panel" data-adm-panel hidden>
+      <div class="adm-acciones">
+        <button type="button" class="adm-boton adm-secundario" data-adm-recargar>Actualizar</button>
+        <button type="button" class="adm-boton adm-secundario" data-adm-csv>Exportar CSV</button>
+        <button type="button" class="adm-boton adm-secundario" data-adm-salir>Salir</button>
+      </div>
+
+      <div class="adm-cifras">
+        <div><span class="mini gris">Inscritos</span><strong data-cifra="total">–</strong></div>
+        <div><span class="mini gris">Accesorio físico</span><strong data-cifra="fisico">–</strong></div>
+        <div><span class="mini gris">Código</span><strong data-cifra="codigo">–</strong></div>
+        <div><span class="mini gris">Curso</span><strong data-cifra="curso">–</strong></div>
+        <div><span class="mini gris">Bajas</span><strong data-cifra="bajas">–</strong></div>
+        <div><span class="mini gris">Conversión visitas → inscripciones</span><strong data-cifra="conversion">[PENDIENTE] (GA4)</strong></div>
+      </div>
+
+      <div class="adm-bloque">
+        <h2 class="adm-subtitulo">Evolución diaria</h2>
+        <ul class="adm-dias" data-adm-dias></ul>
+      </div>
+
+      <div class="adm-bloque">
+        <h2 class="adm-subtitulo">Origen de las visitas</h2>
+        <ul class="adm-lista" data-adm-origenes></ul>
+      </div>
+
+      <div class="adm-bloque">
+        <h2 class="adm-subtitulo">Comentarios y sugerencias</h2>
+        <ul class="adm-lista adm-comentarios" data-adm-comentarios></ul>
+      </div>
+
+      <p class="mini gris" data-adm-estado></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .adm { padding-top: calc(var(--cabecera) + var(--seccion) * 0.3); padding-bottom: var(--seccion); max-width: 960px; margin-inline: auto; }
+  .adm-titulo { font-size: var(--t-grande); font-weight: 500; letter-spacing: -0.03em; line-height: 1; margin: 0.3rem 0 1.5rem; }
+  .adm-subtitulo { font-size: var(--t-medio); font-weight: 500; margin: 2rem 0 0.8rem; }
+  .adm-login { display: grid; gap: 1rem; max-width: 22rem; }
+  .adm-campo { display: grid; gap: 0.3rem; }
+  .adm-campo input { font: inherit; font-size: 1rem; padding: 0.7rem 0.8rem; border: 1px solid var(--color-linea); border-radius: 8px; background: transparent; color: var(--color-tinta); }
+  .adm-boton { font: inherit; padding: 0.7rem 1.2rem; border: 0; border-radius: 999px; background: var(--color-tinta); color: var(--color-fondo); cursor: pointer; justify-self: start; }
+  .adm-secundario { background: transparent; color: var(--color-tinta); border: 1px solid var(--color-tinta); }
+  .adm-boton:disabled { opacity: 0.6; cursor: progress; }
+  .adm-error { color: var(--color-firma-texto); min-height: 1.2em; }
+  .adm-acciones { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .adm-cifras { display: grid; gap: 1rem; grid-template-columns: repeat(2, 1fr); }
+  @media (min-width: 760px) { .adm-cifras { grid-template-columns: repeat(6, 1fr); } }
+  .adm-cifras > div { display: grid; gap: 0.3rem; padding: 0.9rem; border: 1px solid var(--color-linea); border-radius: 12px; }
+  .adm-cifras strong { font-size: 1.6rem; font-weight: 500; letter-spacing: -0.02em; }
+  .adm-dias { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.35rem; }
+  .adm-dias li { display: grid; grid-template-columns: 7rem 1fr 3rem; align-items: center; gap: 0.6rem; font-size: var(--t-peque); }
+  .adm-barra { height: 0.6rem; background: var(--color-firma); border-radius: 999px; min-width: 2px; }
+  .adm-lista { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
+  .adm-lista li { padding: 0.6rem 0.8rem; border: 1px solid var(--color-linea); border-radius: 10px; font-size: var(--t-peque); }
+  .adm-comentarios li { white-space: pre-wrap; }
+  .adm-comentarios small { display: block; margin-top: 0.3rem; color: var(--color-gris); }
+</style>
+
+<script>
+  import { WAITLIST } from '../../../lib/waitlist';
+
+  const TOKEN = 'lista-espera-sesion';
+  const q = <T extends Element>(s: string) => document.querySelector<T>(s);
+  const login = q<HTMLFormElement>('[data-adm-login]')!;
+  const errorEl = q<HTMLElement>('[data-adm-error]')!;
+  const panel = q<HTMLElement>('[data-adm-panel]')!;
+  const estado = q<HTMLElement>('[data-adm-estado]')!;
+
+  type Fila = {
+    email: string; nombre: string | null; productos: string[]; comentarios: string | null;
+    consentimiento: boolean; consentimiento_fecha: string | null; origen: Record<string, string | null>;
+    baja: boolean; creado_en: string; actualizado_en: string;
+  };
+  let filas: Fila[] = [];
+
+  const cabeceras = (token: string) => ({
+    apikey: WAITLIST.publishableKey,
+    Authorization: `Bearer ${token}`,
+    'Content-Type': 'application/json',
+  });
+
+  const escapar = (t: string) => t.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
+
+  const cargar = async (token: string) => {
+    estado.textContent = 'Cargando…';
+    const r = await fetch(`${WAITLIST.supabaseUrl}/rest/v1/inscritos?select=*&order=creado_en.desc&limit=10000`, { headers: cabeceras(token) });
+    if (r.status === 401 || r.status === 403) {
+      sessionStorage.removeItem(TOKEN);
+      throw new Error('sesion');
+    }
+    if (!r.ok) throw new Error('carga');
+    filas = await r.json();
+    pintar();
+    estado.textContent = `Actualizado a las ${new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })}.`;
+  };
+
+  const pintar = () => {
+    const activos = filas.filter((f) => !f.baja);
+    const cuenta = (p: string) => activos.filter((f) => f.productos.includes(p)).length;
+    const set = (k: string, v: string | number) => { const el = q<HTMLElement>(`[data-cifra="${k}"]`); if (el) el.textContent = String(v); };
+    set('total', activos.length);
+    set('fisico', cuenta('fisico'));
+    set('codigo', cuenta('codigo'));
+    set('curso', cuenta('curso'));
+    set('bajas', filas.length - activos.length);
+
+    // Evolución diaria (día local de España)
+    const dias = new Map<string, number>();
+    filas.forEach((f) => {
+      const d = new Date(f.creado_en).toLocaleDateString('sv-SE', { timeZone: 'Europe/Madrid' });
+      dias.set(d, (dias.get(d) ?? 0) + 1);
+    });
+    const max = Math.max(1, ...dias.values());
+    const listaDias = q<HTMLElement>('[data-adm-dias]')!;
+    listaDias.innerHTML = [...dias.entries()].sort(([a], [b]) => (a < b ? 1 : -1)).map(([d, n]) =>
+      `<li><span>${d}</span><span class="adm-barra" style="width:${Math.round((n / max) * 100)}%"></span><strong>${n}</strong></li>`
+    ).join('') || '<li>Todavía no hay inscripciones.</li>';
+
+    // Origen: utm_source, o el dominio de referencia, o directo
+    const origenes = new Map<string, number>();
+    filas.forEach((f) => {
+      const o = f.origen ?? {};
+      let clave = o.utm_source || '';
+      if (!clave && o.referrer) { try { clave = new URL(o.referrer).hostname; } catch { clave = 'otro'; } }
+      clave ||= 'directo';
+      origenes.set(clave, (origenes.get(clave) ?? 0) + 1);
+    });
+    q<HTMLElement>('[data-adm-origenes]')!.innerHTML = [...origenes.entries()].sort((a, b) => b[1] - a[1]).map(([k, n]) =>
+      `<li>${escapar(k)} · <strong>${n}</strong></li>`
+    ).join('') || '<li>Sin datos todavía.</li>';
+
+    // Comentarios
+    const coment = filas.filter((f) => f.comentarios);
+    q<HTMLElement>('[data-adm-comentarios]')!.innerHTML = coment.map((f) =>
+      `<li>${escapar(f.comentarios!)}<small>${escapar(f.nombre ?? 'Sin nombre')} · ${escapar(f.email)} · ${new Date(f.creado_en).toLocaleDateString('es-ES')}</small></li>`
+    ).join('') || '<li>Sin comentarios todavía.</li>';
+  };
+
+  const csv = () => {
+    const columnas = ['email', 'nombre', 'productos', 'comentarios', 'consentimiento', 'fecha_consentimiento', 'origen', 'baja', 'alta', 'actualizado'];
+    const celda = (v: unknown) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+    const lineas = filas.map((f) => [
+      f.email, f.nombre, f.productos.join(';'), f.comentarios, f.consentimiento ? 'sí' : 'no',
+      f.consentimiento_fecha, JSON.stringify(f.origen ?? {}), f.baja ? 'sí' : 'no', f.creado_en, f.actualizado_en,
+    ].map(celda).join(','));
+    const contenido = '﻿' + [columnas.join(','), ...lineas].join('\r\n');
+    const blob = new Blob([contenido], { type: 'text/csv;charset=utf-8' });
+    const enlace = document.createElement('a');
+    enlace.href = URL.createObjectURL(blob);
+    enlace.download = `lista-espera-${new Date().toISOString().slice(0, 10)}.csv`;
+    enlace.click();
+    URL.revokeObjectURL(enlace.href);
+  };
+
+  login.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    errorEl.textContent = '';
+    const datos = new FormData(login);
+    const boton = login.querySelector<HTMLButtonElement>('button')!;
+    boton.disabled = true;
+    try {
+      const r = await fetch(`${WAITLIST.supabaseUrl}/auth/v1/token?grant_type=password`, {
+        method: 'POST',
+        headers: { apikey: WAITLIST.publishableKey, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: String(datos.get('email')), password: String(datos.get('password')) }),
+      });
+      if (!r.ok) { errorEl.textContent = 'Correo o contraseña incorrectos.'; return; }
+      const { access_token } = await r.json();
+      sessionStorage.setItem(TOKEN, access_token);
+      login.hidden = true;
+      panel.hidden = false;
+      await cargar(access_token);
+    } catch {
+      errorEl.textContent = 'No se ha podido conectar. Revisa tu red.';
+    } finally {
+      boton.disabled = false;
+    }
+  });
+
+  q<HTMLButtonElement>('[data-adm-recargar]')!.addEventListener('click', () => {
+    const t = sessionStorage.getItem(TOKEN);
+    if (t) cargar(t).catch(() => { estado.textContent = 'La sesión ha caducado. Vuelve a entrar.'; });
+  });
+  q<HTMLButtonElement>('[data-adm-csv]')!.addEventListener('click', csv);
+  q<HTMLButtonElement>('[data-adm-salir]')!.addEventListener('click', () => {
+    sessionStorage.removeItem(TOKEN);
+    location.reload();
+  });
+
+  // Si ya había sesión en esta pestaña, entra directamente
+  const guardado = sessionStorage.getItem(TOKEN);
+  if (guardado) {
+    login.hidden = true;
+    panel.hidden = false;
+    cargar(guardado).catch(() => {
+      login.hidden = false;
+      panel.hidden = true;
+      errorEl.textContent = 'La sesión ha caducado. Vuelve a entrar.';
+    });
+  }
+</script>
