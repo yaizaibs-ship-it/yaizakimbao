@@ -78,35 +78,36 @@ const privacidad = url('es', 'privacidad');
     <form class="wl-form" data-wl-form novalidate>
       <section class="wl-sec margen" data-wl-fondo="rosa">
         <fieldset class="wl-productos">
-          <legend class="mini">¿Qué te interesa? Puedes elegir varias opciones.</legend>
+          <legend class="wl-cabecera-grupo mini">¿Qué te interesa? Puedes elegir varias opciones.</legend>
           <div class="wl-tarjetas">
             {productos.map((p) => (
               <label class="wl-tarjeta" data-wl-tarjeta>
                 <input type="checkbox" name="productos" value={p.valor} class="wl-check" />
                 <span class="wl-tarjeta-cabeza">
-                  <span class="wl-numero">{p.numero}.</span>
+                  <span class="wl-numero">{p.numero}</span>
                   <span class="wl-tarjeta-marca">
                     <span class="wl-tarjeta-nombre">{p.nombre}</span>
                     <span class="mini wl-tipo">{p.tipo}</span>
                   </span>
-                  <span class="wl-marca" aria-hidden="true">♡</span>
+                  <span class="wl-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 12.5l3.5 3.5 7.5-8" /></svg></span>
                 </span>
-                <span class="wl-resumen mini">
-                  <span>{p.precio}</span>
-                  {p.etiqueta && <span class="wl-destacado">{p.etiqueta}</span>}
+                <span class="wl-resumen">
+                  <span class="wl-precio">{p.precio.replace('Precio orientativo: ', '').replace(/\.$/, '')}<span class="wl-precio-nota mini"> · orientativo</span></span>
+                  {p.etiqueta && <span class="wl-destacado mini">{p.etiqueta.replace(/\.$/, '')}</span>}
                 </span>
-                <button type="button" class="wl-ver mini" data-wl-ver aria-expanded="false">
-                  <span>Qué incluye</span> <span class="wl-ver-signo" aria-hidden="true">+</span>
-                </button>
                 <span class="wl-detalle" data-wl-detalle>
                   <span class="wl-detalle-dentro">
                     <span class="wl-tarjeta-texto">{p.texto}</span>
-                    <ul class="wl-incluye mini">
-                      {p.incluye.map((i) => <li>{i}</li>)}
+                    <ul class="wl-incluye">
+                      {p.incluye.map((i) => <li>{i.replace(/\.$/, '')}</li>)}
                     </ul>
                     <span class="wl-nota mini">{p.nota}</span>
                   </span>
                 </span>
+                <button type="button" class="wl-ver" data-wl-ver aria-expanded="false">
+                  <span class="wl-ver-texto">Qué incluye</span>
+                  <svg class="wl-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+                </button>
               </label>
             ))}
           </div>
@@ -114,28 +115,37 @@ const privacidad = url('es', 'privacidad');
       </section>
 
       <section class="wl-sec margen" data-wl-fondo="negro">
-        <div class="wl-campos">
-          <label class="wl-campo">
-            <span class="mini">Nombre (opcional)</span>
-            <input type="text" name="nombre" maxlength="100" autocomplete="given-name" />
+        <p class="wl-cabecera-grupo mini">Tus datos</p>
+        <div class="wl-grupo">
+          <label class="wl-fila wl-campo">
+            <span class="wl-fila-etiqueta">Nombre</span>
+            <input type="text" name="nombre" maxlength="100" autocomplete="given-name" placeholder="Opcional" />
           </label>
-          <label class="wl-campo">
-            <span class="mini">Correo electrónico (obligatorio)</span>
-            <input type="email" name="email" maxlength="254" autocomplete="email" required />
+          <label class="wl-fila wl-campo">
+            <span class="wl-fila-etiqueta">Correo electrónico</span>
+            <input type="email" name="email" maxlength="254" autocomplete="email" inputmode="email" placeholder="Obligatorio" required />
           </label>
-          <details class="wl-idea wl-campo-ancho">
-            <summary class="mini">¿Tienes una idea? Cuéntamela <span aria-hidden="true">+</span></summary>
-            <label class="wl-campo">
-              <span class="mini">¿Qué te gustaría que incluyera? ¿Tienes alguna idea de accesorio, personaje o universo digital que te encantaría llevar puesto? ¡Te leo!</span>
+        </div>
+
+        <div class="wl-grupo">
+          <details class="wl-idea">
+            <summary class="wl-fila">
+              <span class="wl-fila-etiqueta">¿Tienes una idea?</span>
+              <svg class="wl-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+            </summary>
+            <label class="wl-campo wl-idea-campo">
+              <span class="mini wl-idea-ayuda">¿Qué te gustaría que incluyera? ¿Tienes alguna idea de accesorio, personaje o universo digital que te encantaría llevar puesto? ¡Te leo!</span>
               <textarea name="comentarios" rows="3" maxlength="1000"></textarea>
             </label>
           </details>
         </div>
 
-        <label class="wl-consentimiento">
-          <input type="checkbox" name="consentimiento" />
-          <span class="mini">Acepto recibir comunicaciones relacionadas con el lanzamiento de este proyecto. Puedo darme de baja en cualquier momento. Lee la <a href={privacidad}>política de privacidad</a>.</span>
-        </label>
+        <div class="wl-grupo">
+          <label class="wl-fila wl-consentimiento">
+            <span class="wl-consentimiento-texto">Acepto recibir comunicaciones relacionadas con el lanzamiento de este proyecto. Puedo darme de baja en cualquier momento. Lee la <a href={privacidad}>política de privacidad</a>.</span>
+            <input type="checkbox" name="consentimiento" class="wl-interruptor" role="switch" />
+          </label>
+        </div>
 
         <!-- Campo trampa para robots: los humanos no lo ven -->
         <div class="wl-trampa" aria-hidden="true">
@@ -160,71 +170,114 @@ const privacidad = url('es', 'privacidad');
 <style>
   /* Fondo por secciones: el script cambia estas variables en el body según la sección visible */
   :global(body) { transition: background-color 0.7s var(--ease), color 0.7s var(--ease); }
-  /* Sobre el magenta, el logo y el menú en blanco (sin el efecto de mezcla, que los vuelve verdes) */
   :global(body.wl-magenta .cabecera) { mix-blend-mode: normal; color: #fff; }
+
+  /* Lenguaje iOS: radios grandes, cristal esmerilado, filas agrupadas y separadores finos */
+  .wl { --r-grande: 22px; --r-medio: 14px; --pulsar: scale(0.97); }
   .wl-sec { max-width: 1100px; margin-inline: auto; padding-block: clamp(1.5rem, 4vh, 2.75rem); }
   .wl-sec:first-child { padding-top: calc(var(--cabecera) + 2.5rem); }
   .wl-titulo { hyphens: manual; overflow-wrap: normal; font-size: var(--t-grande); line-height: 0.95; letter-spacing: -0.03em; margin: 0.4rem 0 1rem; }
   .wl-etiqueta { letter-spacing: 0.08em; color: var(--color-firma-texto); }
   .wl-entradilla { font-size: var(--t-cuerpo); max-width: 44rem; }
   .wl-invitacion { margin-top: 1rem; }
-  .wl-media { margin-top: 2rem; aspect-ratio: 16 / 9; border: 1px dashed var(--color-linea); border-radius: 14px; display: grid; place-items: center; text-align: center; padding: 1rem; }
+  .wl-media { margin-top: 2rem; aspect-ratio: 16 / 9; border-radius: var(--r-grande); background: var(--wl-superficie); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); display: grid; place-items: center; text-align: center; padding: 1rem; color: var(--color-gris); }
 
+  /* Cabecera de grupo, como en Ajustes */
+  .wl-cabecera-grupo { color: var(--color-gris); padding: 0 1.1rem; margin: 0 0 0.5rem; }
+
+  /* ---- Tarjetas ---- */
   .wl-productos { border: 0; padding: 0; margin: 0; min-width: 0; }
-  .wl-productos legend { margin-bottom: 1rem; padding: 0; }
+  .wl-productos legend { padding: 0 1.1rem; }
   .wl-tarjetas { display: grid; gap: 0.75rem; grid-template-columns: 1fr; align-items: start; }
   @media (min-width: 861px) { .wl-tarjetas { grid-template-columns: repeat(3, 1fr); gap: var(--hueco); } }
-  .wl-tarjeta { position: relative; display: flex; flex-direction: column; gap: 0.6rem; padding: 1rem 1.1rem; border: 1px solid var(--color-linea); border-radius: 14px; cursor: pointer; transition: border-color 0.3s var(--ease), transform 0.4s var(--ease), background-color 0.3s var(--ease); }
-  .wl-tarjeta:hover { transform: translateY(-2px); }
-  .wl-tarjeta:has(.wl-check:checked) { border-color: var(--color-firma); background: color-mix(in srgb, var(--color-firma) 9%, transparent); box-shadow: 0 0 0 1px var(--color-firma) inset; }
+  .wl-tarjeta {
+    position: relative; display: flex; flex-direction: column; gap: 0.7rem;
+    padding: 1.1rem 1.1rem 0; border-radius: var(--r-grande); cursor: pointer;
+    background: var(--wl-superficie);
+    backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%);
+    box-shadow: 0 0 0 0.5px var(--wl-separador), 0 6px 18px -14px rgba(0, 0, 0, 0.12);
+    transition: transform 0.35s var(--ease-muelle), box-shadow 0.3s var(--ease);
+  }
+  .wl-tarjeta:active { transform: var(--pulsar); }
+  .wl-tarjeta:has(.wl-check:checked) { box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-firma) 45%, transparent), 0 6px 18px -14px rgba(0, 0, 0, 0.12); }
   .wl-check { position: absolute; opacity: 0; pointer-events: none; }
-  .wl-check:focus-visible + .wl-tarjeta-cabeza { outline: 2px solid var(--color-firma); outline-offset: 4px; }
-  .wl-tarjeta-cabeza { display: flex; align-items: flex-start; gap: 0.6rem; }
-  .wl-numero { color: var(--color-firma-texto); }
-  .wl-tarjeta-marca { display: grid; gap: 0.15rem; flex: 1; }
-  .wl-tarjeta-nombre { font-weight: 500; letter-spacing: -0.01em; font-size: var(--t-medio); line-height: 1.05; }
+  .wl-check:focus-visible + .wl-tarjeta-cabeza .wl-tick { outline: 2px solid var(--color-firma); outline-offset: 3px; }
+  .wl-tarjeta-cabeza { display: flex; align-items: flex-start; gap: 0.75rem; }
+  .wl-numero { font-size: var(--t-mini); color: var(--color-firma-texto); padding-top: 0.45rem; letter-spacing: 0.04em; }
+  .wl-tarjeta-marca { display: grid; gap: 0.2rem; flex: 1; }
+  .wl-tarjeta-nombre { font-weight: 500; letter-spacing: -0.02em; font-size: var(--t-medio); line-height: 1.05; }
   .wl-tipo { color: var(--color-gris); }
-  .wl-marca { color: var(--color-firma); font-size: 1.3rem; line-height: 1; transition: transform 0.4s var(--ease-muelle); }
-  .wl-tarjeta:has(.wl-check:checked) .wl-marca { transform: scale(1.3); }
-  .wl-resumen { display: flex; flex-wrap: wrap; gap: 0.3rem 0.9rem; }
-  .wl-destacado { color: var(--color-firma-texto); letter-spacing: 0.06em; }
-  .wl-ver { align-self: flex-start; display: inline-flex; gap: 0.4rem; align-items: center; padding: 0.35rem 0.8rem; border: 1px solid var(--color-linea); border-radius: 999px; }
-  .wl-ver-signo { display: inline-block; transition: transform 0.4s var(--ease-muelle); }
-  .wl-tarjeta.abierta .wl-ver-signo { transform: rotate(45deg); }
+  /* Círculo de selección con ✓ (como al elegir fotos en el iPhone) */
+  .wl-tick { flex: none; width: 1.6rem; height: 1.6rem; border-radius: 50%; display: grid; place-items: center; box-shadow: inset 0 0 0 1.5px var(--color-gris); transition: background-color 0.25s var(--ease), box-shadow 0.25s var(--ease), transform 0.45s var(--ease-muelle); }
+  .wl-tick svg { width: 1rem; height: 1rem; fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 20; stroke-dashoffset: 20; transition: stroke-dashoffset 0.35s var(--ease) 0.05s; }
+  .wl-tarjeta:has(.wl-check:checked) .wl-tick { background: var(--color-firma); box-shadow: none; transform: scale(1.08); }
+  .wl-tarjeta:has(.wl-check:checked) .wl-tick svg { stroke-dashoffset: 0; }
+  .wl-resumen { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.6rem; padding-left: calc(1.4rem + 0.75rem); }
+  .wl-precio { font-size: var(--t-medio); letter-spacing: -0.02em; }
+  .wl-precio-nota { color: var(--color-gris); }
+  .wl-destacado { color: #fff; background: var(--color-firma); padding: 0.25rem 0.6rem; border-radius: 999px; letter-spacing: 0.05em; }
+  /* Fila «Qué incluye ›» pegada abajo, con separador fino */
+  .wl-ver { display: flex; align-items: center; justify-content: space-between; width: calc(100% + 2.2rem); margin: 0.2rem -1.1rem 0; padding: 0.85rem 1.1rem; border-top: 0.5px solid var(--wl-separador); color: var(--color-firma-texto); font-size: var(--t-peque); text-align: left; border-radius: 0 0 var(--r-grande) var(--r-grande); }
+  .wl-ver:active { background: var(--wl-separador); }
+  .wl-chevron { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: 0.7; transition: transform 0.4s var(--ease-ios); }
+  .wl-tarjeta.abierta .wl-ver .wl-chevron { transform: rotate(90deg); }
   /* Despliegue suave: la altura pasa de 0 a su tamaño natural */
   .wl-detalle { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.5s var(--ease-ios); }
   .wl-tarjeta.abierta .wl-detalle { grid-template-rows: 1fr; }
-  .wl-detalle-dentro { overflow: hidden; display: flex; flex-direction: column; gap: 0.7rem; min-height: 0; }
-  .wl-tarjeta.abierta .wl-detalle-dentro { padding-top: 0.3rem; }
+  .wl-detalle-dentro { overflow: hidden; display: flex; flex-direction: column; gap: 0.8rem; min-height: 0; opacity: 0; transition: opacity 0.35s var(--ease); }
+  .wl-tarjeta.abierta .wl-detalle-dentro { opacity: 1; padding-top: 0.2rem; }
   .wl-tarjeta-texto { font-size: var(--t-peque); line-height: 1.5; }
-  .wl-incluye { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.2rem; }
+  /* Lista agrupada con separadores, como una tabla de iOS */
+  .wl-incluye { list-style: none; margin: 0; padding: 0; border-radius: var(--r-medio); background: var(--wl-relleno); overflow: hidden; font-size: var(--t-peque); }
+  .wl-incluye li { padding: 0.6rem 0.85rem 0.6rem 2rem; position: relative; }
+  .wl-incluye li + li { border-top: 0.5px solid var(--wl-separador); }
+  .wl-incluye li::before { content: ''; position: absolute; left: 0.85rem; top: 50%; width: 0.4rem; height: 0.4rem; margin-top: -0.2rem; border-radius: 50%; background: var(--color-firma); }
   .wl-nota { color: var(--color-gris); }
 
-  .wl-campos { display: grid; gap: 1rem; grid-template-columns: 1fr; margin-bottom: 1.2rem; }
-  @media (min-width: 640px) { .wl-campos { grid-template-columns: 1fr 1fr; } .wl-campo-ancho { grid-column: 1 / -1; } }
-  .wl-campo { display: grid; gap: 0.4rem; }
-  .wl-campo input, .wl-campo textarea { font: inherit; font-size: 1rem; padding: 0.85rem 0.95rem; border: 1px solid var(--color-linea); border-radius: 12px; background: transparent; color: var(--color-tinta); width: 100%; }
-  .wl-campo input:focus, .wl-campo textarea:focus { outline: 2px solid var(--color-firma); outline-offset: 1px; }
-  .wl-campo.error input { border-color: var(--color-firma-texto); }
-  .wl-idea summary { cursor: pointer; list-style: none; padding: 0.3rem 0; }
+  /* ---- Formulario en grupos (Ajustes de iOS) ---- */
+  .wl-grupo { border-radius: var(--r-medio); background: var(--wl-superficie); overflow: hidden; margin-bottom: 1.1rem; }
+  .wl-fila { display: flex; align-items: center; gap: 1rem; min-height: 3.1rem; padding: 0.55rem 1.1rem; }
+  .wl-fila + .wl-fila { border-top: 0.5px solid var(--wl-separador); }
+  .wl-fila-etiqueta { flex: none; min-width: 9.5rem; }
+  .wl-fila input[type='text'], .wl-fila input[type='email'] { flex: 1; min-width: 0; font: inherit; font-size: 1rem; text-align: right; background: none; border: 0; padding: 0.35rem 0; color: var(--color-tinta); }
+  .wl-fila input::placeholder { color: var(--color-gris); opacity: 0.8; }
+  .wl-fila input:focus { outline: none; }
+  .wl-fila:focus-within { background: var(--wl-relleno); }
+  .wl-campo.error .wl-fila-etiqueta, .wl-campo.error input { color: var(--color-firma-texto); }
+  @media (max-width: 520px) { .wl-fila-etiqueta { min-width: 0; } }
+  .wl-idea summary { cursor: pointer; list-style: none; justify-content: space-between; }
   .wl-idea summary::-webkit-details-marker { display: none; }
-  .wl-idea[open] summary { margin-bottom: 0.6rem; }
-  .wl-consentimiento { display: flex; gap: 0.7rem; align-items: flex-start; margin: 0.3rem 0 1.3rem; cursor: pointer; }
-  .wl-consentimiento input { margin-top: 0.2rem; width: 1.1rem; height: 1.1rem; flex: none; accent-color: var(--color-firma); }
+  .wl-idea[open] summary .wl-chevron { transform: rotate(90deg); }
+  .wl-idea-campo { display: grid; gap: 0.5rem; padding: 0 1.1rem 1rem; }
+  .wl-idea-ayuda { color: var(--color-gris); }
+  .wl-idea textarea { font: inherit; font-size: 1rem; padding: 0.75rem 0.85rem; border: 0; border-radius: 10px; background: var(--wl-relleno); color: var(--color-tinta); resize: vertical; }
+  .wl-idea textarea:focus { outline: 2px solid var(--color-firma); }
+  .wl-consentimiento { align-items: flex-start; padding-block: 0.9rem; cursor: pointer; }
+  .wl-consentimiento-texto { flex: 1; font-size: var(--t-peque); line-height: 1.45; }
   .wl-consentimiento a { text-decoration: underline; text-underline-offset: 3px; }
+  /* Interruptor de iOS */
+  .wl-interruptor { appearance: none; -webkit-appearance: none; flex: none; position: relative; width: 51px; height: 31px; margin: 0; border-radius: 999px; background: var(--wl-relleno-fuerte); cursor: pointer; transition: background-color 0.25s var(--ease); }
+  .wl-interruptor::after { content: ''; position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%; background: #fff; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15), 0 1px 1px rgba(0, 0, 0, 0.16); transition: transform 0.35s var(--ease-muelle); }
+  .wl-interruptor:checked { background: var(--color-firma); }
+  .wl-interruptor:checked::after { transform: translateX(20px); }
+  .wl-interruptor:focus-visible { outline: 2px solid var(--color-firma); outline-offset: 2px; }
   .wl-trampa { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-  /* Botón a todo el ancho, como los campos */
-  .wl-boton { display: block; width: 100%; font: inherit; font-size: 1rem; letter-spacing: 0.04em; padding: 1.05rem 1.6rem; border: 0; border-radius: 12px; background: var(--color-firma); color: #fff; cursor: pointer; transition: transform 0.3s var(--ease-muelle), filter 0.3s var(--ease); }
-  .wl-boton:hover { transform: scale(1.01); filter: brightness(1.08); }
+
+  /* Botón grande a todo el ancho */
+  .wl-boton { display: block; width: 100%; font: inherit; font-size: 1.0625rem; letter-spacing: 0.03em; padding: 1.05rem 1.6rem; border: 0; border-radius: var(--r-medio); background: var(--color-firma); color: #fff; cursor: pointer; margin-top: 0.4rem; transition: transform 0.3s var(--ease-muelle), filter 0.2s var(--ease); }
+  .wl-boton:active { transform: var(--pulsar); filter: brightness(0.92); }
   .wl-boton:disabled { opacity: 0.6; cursor: progress; transform: none; }
   .wl-sin-compromiso { margin-top: 0.8rem; color: var(--color-gris); text-align: center; }
   .wl-error { color: var(--color-firma-texto); min-height: 1.2em; margin-top: 0.6rem; text-align: center; }
 
   .wl-ok { min-height: 80svh; display: flex; flex-direction: column; justify-content: center; }
+  /* Oculta de verdad mientras no se haya guardado la inscripción */
+  .wl-ok[hidden], .wl-form[hidden] { display: none; }
   .wl-ok-titulo { font-size: var(--t-grande); font-weight: 500; letter-spacing: -0.03em; line-height: 1; margin-bottom: 1rem; }
   .wl-ok p { margin-bottom: 0.8rem; font-size: var(--t-cuerpo); max-width: 40rem; }
-  .wl-ig { align-self: flex-start; margin-top: 1rem; text-decoration: underline; text-underline-offset: 4px; }
-  @media (prefers-reduced-motion: reduce) { .wl-tarjeta, .wl-marca, .wl-boton, .wl-detalle, .wl-ver-signo { transition: none; } }
+  .wl-ig { align-self: flex-start; margin-top: 1.2rem; padding: 0.85rem 1.3rem; border-radius: 999px; background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); transition: transform 0.3s var(--ease-muelle); }
+  .wl-ig:active { transform: var(--pulsar); }
+  @media (prefers-reduced-motion: reduce) { .wl-tarjeta, .wl-tick, .wl-tick svg, .wl-boton, .wl-detalle, .wl-detalle-dentro, .wl-chevron, .wl-interruptor, .wl-interruptor::after { transition: none; } }
 </style>
 
 <script>
@@ -232,10 +285,10 @@ const privacidad = url('es', 'privacidad');
 
   // Colores de cada sección (cambian las variables de estilo de toda la página)
   const FONDOS: Record<string, Record<string, string>> = {
-    crema:   { '--color-fondo': '#f4f1ec', '--color-tinta': '#0e0d0c', '--color-gris': '#6c6761', '--color-linea': '#d9d4cc', '--color-firma-texto': '#c7006d' },
-    rosa:    { '--color-fondo': '#f6d7e7', '--color-tinta': '#0e0d0c', '--color-gris': '#5e4a55', '--color-linea': '#e3aecb', '--color-firma-texto': '#b30062' },
-    negro:   { '--color-fondo': '#0b0b0a', '--color-tinta': '#f2eee8', '--color-gris': '#9a948c', '--color-linea': '#2f2c29', '--color-firma-texto': '#f0168f' },
-    magenta: { '--color-fondo': '#e5007e', '--color-tinta': '#ffffff', '--color-gris': '#ffd6ec', '--color-linea': '#ff5aa9', '--color-firma-texto': '#ffffff' },
+    crema:   { '--wl-superficie': 'rgba(255,255,255,0.62)', '--wl-separador': 'rgba(60,60,67,0.18)', '--wl-relleno': 'rgba(120,120,128,0.10)', '--wl-relleno-fuerte': 'rgba(120,120,128,0.24)', '--color-fondo': '#f4f1ec', '--color-tinta': '#0e0d0c', '--color-gris': '#6c6761', '--color-linea': '#d9d4cc', '--color-firma-texto': '#c7006d' },
+    rosa:    { '--wl-superficie': 'rgba(255,255,255,0.58)', '--wl-separador': 'rgba(120,30,80,0.16)', '--wl-relleno': 'rgba(229,0,126,0.07)', '--wl-relleno-fuerte': 'rgba(120,30,80,0.18)', '--color-fondo': '#f6d7e7', '--color-tinta': '#0e0d0c', '--color-gris': '#5e4a55', '--color-linea': '#e3aecb', '--color-firma-texto': '#b30062' },
+    negro:   { '--wl-superficie': '#1c1c1e', '--wl-separador': 'rgba(84,84,88,0.6)', '--wl-relleno': 'rgba(118,118,128,0.24)', '--wl-relleno-fuerte': 'rgba(120,120,128,0.36)', '--color-fondo': '#0b0b0a', '--color-tinta': '#f2eee8', '--color-gris': '#9a948c', '--color-linea': '#2f2c29', '--color-firma-texto': '#f0168f' },
+    magenta: { '--wl-superficie': 'rgba(255,255,255,0.16)', '--wl-separador': 'rgba(255,255,255,0.3)', '--wl-relleno': 'rgba(255,255,255,0.14)', '--wl-relleno-fuerte': 'rgba(255,255,255,0.3)', '--color-fondo': '#e5007e', '--color-tinta': '#ffffff', '--color-gris': '#ffd6ec', '--color-linea': '#ff5aa9', '--color-firma-texto': '#ffffff' },
   };
 
   function pintaFondo(nombre: string) {
@@ -315,6 +368,7 @@ const privacidad = url('es', 'privacidad');
 
     let iniciado = false;
     form.addEventListener('input', () => {
+      form.querySelector('.wl-campo.error')?.classList.remove('error');
       if (!iniciado) { iniciado = true; evento('waitlist_form_start'); }
     });
     form.addEventListener('change', (e) => {
