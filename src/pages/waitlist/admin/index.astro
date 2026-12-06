@@ -44,7 +44,7 @@ import Base from '../../../layouts/Base.astro';
         <div><span class="mini gris">Código</span><strong data-cifra="codigo">–</strong></div>
         <div><span class="mini gris">Curso</span><strong data-cifra="curso">–</strong></div>
         <div><span class="mini gris">Bajas</span><strong data-cifra="bajas">–</strong></div>
-        <div><span class="mini gris">Conversión visitas → inscripciones</span><strong data-cifra="conversion">[PENDIENTE] (GA4)</strong></div>
+        <div><span class="mini gris">Conversión visitas → inscripciones</span><strong data-cifra="conversion">–</strong></div>
       </div>
 
       <div class="adm-bloque">
@@ -53,8 +53,18 @@ import Base from '../../../layouts/Base.astro';
       </div>
 
       <div class="adm-bloque">
-        <h2 class="adm-subtitulo">Origen de las visitas</h2>
+        <h2 class="adm-subtitulo">Origen: visitas · inscritos · conversión</h2>
         <ul class="adm-lista" data-adm-origenes></ul>
+      </div>
+
+      <div class="adm-bloque">
+        <h2 class="adm-subtitulo">Por publicación (utm_content): visitas · inscritos · conversión</h2>
+        <ul class="adm-lista" data-adm-contenidos></ul>
+      </div>
+
+      <div class="adm-bloque">
+        <h2 class="adm-subtitulo">País</h2>
+        <ul class="adm-lista" data-adm-paises></ul>
       </div>
 
       <div class="adm-bloque">
@@ -105,9 +115,12 @@ import Base from '../../../layouts/Base.astro';
   type Fila = {
     email: string; nombre: string | null; productos: string[]; comentarios: string | null;
     consentimiento: boolean; consentimiento_fecha: string | null; origen: Record<string, string | null>;
+    pais: string | null; instagram: string | null;
     baja: boolean; creado_en: string; actualizado_en: string;
   };
   let filas: Fila[] = [];
+  let visitas: { origen: string; contenido: string | null }[] = [];
+  const pct = (a: number, b: number) => (b > 0 ? `${((a / b) * 100).toFixed(1).replace('.', ',')} %` : '–');
 
   const cabeceras = (token: string) => ({
     apikey: WAITLIST.publishableKey,
@@ -126,6 +139,9 @@ import Base from '../../../layouts/Base.astro';
     }
     if (!r.ok) throw new Error('carga');
     filas = await r.json();
+    // Visitas contadas por la propia página (una por sesión)
+    const rv = await fetch(`${WAITLIST.supabaseUrl}/rest/v1/visitas?select=origen,contenido&limit=100000`, { headers: cabeceras(token) });
+    visitas = rv.ok ? await rv.json() : [];
     pintar();
     estado.textContent = `Actualizado a las ${new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })}.`;
   };
@@ -152,31 +168,45 @@ import Base from '../../../layouts/Base.astro';
       `<li><span>${d}</span><span class="adm-barra" style="width:${Math.round((n / max) * 100)}%"></span><strong>${n}</strong></li>`
     ).join('') || '<li>Todavía no hay inscripciones.</li>';
 
-    // Origen: utm_source, o el dominio de referencia, o directo
-    const origenes = new Map<string, number>();
-    filas.forEach((f) => {
-      const o = f.origen ?? {};
-      let clave = o.utm_source || '';
-      if (!clave && o.referrer) { try { clave = new URL(o.referrer).hostname; } catch { clave = 'otro'; } }
-      clave ||= 'directo';
-      origenes.set(clave, (origenes.get(clave) ?? 0) + 1);
-    });
-    q<HTMLElement>('[data-adm-origenes]')!.innerHTML = [...origenes.entries()].sort((a, b) => b[1] - a[1]).map(([k, n]) =>
+    // Conversión total: inscritos / visitas contadas
+    set('conversion', visitas.length ? `${pct(filas.length, visitas.length)} (${filas.length}/${visitas.length})` : 'Sin visitas aún');
+
+    // Origen: utm_source, o el dominio de referencia, o directo (misma regla que el contador de visitas)
+    const claveDe = (o: Record<string, string | null>) => {
+      let c = o.utm_source || '';
+      if (!c && o.referrer) { try { c = new URL(o.referrer).hostname; } catch { c = 'otro'; } }
+      return c || 'directo';
+    };
+    const tabla = (claveInscrito: (f: Fila) => string, claveVisita: (v: { origen: string; contenido: string | null }) => string) => {
+      const m = new Map<string, { v: number; i: number }>();
+      visitas.forEach((v) => { const k = claveVisita(v); const x = m.get(k) ?? { v: 0, i: 0 }; x.v++; m.set(k, x); });
+      filas.forEach((f) => { const k = claveInscrito(f); const x = m.get(k) ?? { v: 0, i: 0 }; x.i++; m.set(k, x); });
+      return [...m.entries()].sort((a, b) => b[1].v - a[1].v || b[1].i - a[1].i).map(([k, x]) =>
+        `<li>${escapar(k)} · ${x.v} visitas · <strong>${x.i} inscritos</strong> · ${pct(x.i, x.v)}</li>`
+      ).join('') || '<li>Sin datos todavía.</li>';
+    };
+    q<HTMLElement>('[data-adm-origenes]')!.innerHTML = tabla((f) => claveDe(f.origen ?? {}), (v) => v.origen);
+    q<HTMLElement>('[data-adm-contenidos]')!.innerHTML = tabla((f) => f.origen?.utm_content || 'sin utm_content', (v) => v.contenido || 'sin utm_content');
+
+    // Países (las inscripciones anteriores a este campo no lo tienen)
+    const paises = new Map<string, number>();
+    filas.filter((f) => !f.baja).forEach((f) => { const k = f.pais || 'Sin país (inscripción anterior)'; paises.set(k, (paises.get(k) ?? 0) + 1); });
+    q<HTMLElement>('[data-adm-paises]')!.innerHTML = [...paises.entries()].sort((a, b) => b[1] - a[1]).map(([k, n]) =>
       `<li>${escapar(k)} · <strong>${n}</strong></li>`
     ).join('') || '<li>Sin datos todavía.</li>';
 
     // Comentarios
     const coment = filas.filter((f) => f.comentarios);
     q<HTMLElement>('[data-adm-comentarios]')!.innerHTML = coment.map((f) =>
-      `<li>${escapar(f.comentarios!)}<small>${escapar(f.nombre ?? 'Sin nombre')} · ${escapar(f.email)} · ${new Date(f.creado_en).toLocaleDateString('es-ES')}</small></li>`
+      `<li>${escapar(f.comentarios!)}<small>${escapar(f.nombre ?? 'Sin nombre')} · ${escapar(f.email)}${f.instagram ? ` · <a href="https://www.instagram.com/${encodeURIComponent(f.instagram)}/" target="_blank" rel="noopener">@${escapar(f.instagram)}</a>` : ''}${f.pais ? ` · ${escapar(f.pais)}` : ''} · ${new Date(f.creado_en).toLocaleDateString('es-ES')}</small></li>`
     ).join('') || '<li>Sin comentarios todavía.</li>';
   };
 
   const csv = () => {
-    const columnas = ['email', 'nombre', 'productos', 'comentarios', 'consentimiento', 'fecha_consentimiento', 'origen', 'baja', 'alta', 'actualizado'];
+    const columnas = ['email', 'nombre', 'pais', 'instagram', 'productos', 'comentarios', 'consentimiento', 'fecha_consentimiento', 'origen', 'baja', 'alta', 'actualizado'];
     const celda = (v: unknown) => `"${String(v ?? '').replace(/"/g, '""')}"`;
     const lineas = filas.map((f) => [
-      f.email, f.nombre, f.productos.join(';'), f.comentarios, f.consentimiento ? 'sí' : 'no',
+      f.email, f.nombre, f.pais, f.instagram ? `@${f.instagram}` : '', f.productos.join(';'), f.comentarios, f.consentimiento ? 'sí' : 'no',
       f.consentimiento_fecha, JSON.stringify(f.origen ?? {}), f.baja ? 'sí' : 'no', f.creado_en, f.actualizado_en,
     ].map(celda).join(','));
     const contenido = '﻿' + [columnas.join(','), ...lineas].join('\r\n');

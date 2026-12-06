@@ -48,6 +48,18 @@ const productos = [
 ];
 
 const privacidad = url('es', 'privacidad');
+
+// Países en español para el desplegable (se calculan al generar la web)
+const nombresPais = new Intl.DisplayNames(['es'], { type: 'region', fallback: 'none' });
+const noPaises = new Set(['EU', 'EZ', 'UN', 'QO', 'XA', 'XB', 'ZZ', 'AC', 'CP', 'DG', 'EA', 'IC', 'TA', 'CQ', 'AN', 'BU', 'CS', 'DD', 'FX', 'NT', 'SU', 'TP', 'YD', 'YU', 'ZR', 'UK', 'QU', 'AQ', 'BV', 'HM', 'UM']);
+const LETRAS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+const todosPaises = [...new Set(
+  [...LETRAS].flatMap((a) => [...LETRAS].map((b) => a + b))
+    .filter((c) => !noPaises.has(c))
+    .map((c) => nombresPais.of(c))
+    .filter((n): n is string => !!n && n.length > 2)
+)].sort((a, b) => a.localeCompare(b, 'es'));
+const paisesFrecuentes = ['España', 'México', 'Argentina', 'Colombia', 'Chile', 'Perú', 'Estados Unidos', 'Italia', 'Francia', 'Portugal', 'Reino Unido', 'Alemania'].filter((p) => todosPaises.includes(p));
 // Vídeo del prototipo que se muestra bajo la cabecera
 const VIDEO_INSTAGRAM = 'https://www.instagram.com/p/DghVVprMjuP/';
 ---
@@ -87,7 +99,7 @@ const VIDEO_INSTAGRAM = 'https://www.instagram.com/p/DghVVprMjuP/';
 
     <form class="wl-form" data-wl-form novalidate>
       <section class="wl-sec margen" data-wl-fondo="rosa">
-        <fieldset class="wl-productos">
+        <fieldset class="wl-productos" id="wl-opciones">
           <legend class="wl-cabecera-grupo mini">¿Qué te interesa? Puedes elegir varias opciones.</legend>
           <div class="wl-tarjetas">
             {productos.map((p) => (
@@ -136,6 +148,22 @@ const VIDEO_INSTAGRAM = 'https://www.instagram.com/p/DghVVprMjuP/';
             <span class="wl-fila-etiqueta">Correo electrónico</span>
             <input type="email" name="email" maxlength="254" autocomplete="email" inputmode="email" placeholder="Obligatorio" required />
           </label>
+          <label class="wl-fila wl-campo">
+            <span class="wl-fila-etiqueta">País</span>
+            <select name="pais" required autocomplete="country-name">
+              <option value="" disabled selected>Obligatorio</option>
+              <optgroup label="Más habituales">
+                {paisesFrecuentes.map((p) => <option value={p}>{p}</option>)}
+              </optgroup>
+              <optgroup label="Todos los países">
+                {todosPaises.map((p) => <option value={p}>{p}</option>)}
+              </optgroup>
+            </select>
+          </label>
+          <label class="wl-fila wl-campo">
+            <span class="wl-fila-etiqueta">Instagram</span>
+            <input type="text" name="instagram" maxlength="80" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="@usuario (opcional)" />
+          </label>
         </div>
 
         <div class="wl-grupo">
@@ -175,6 +203,14 @@ const VIDEO_INSTAGRAM = 'https://www.instagram.com/p/DghVVprMjuP/';
       <p>Gracias por formar parte de esta aventura.</p>
       <a class="wl-ig" href={CONTACTO.instagram} target="_blank" rel="noopener">Sígueme en Instagram ↗</a>
     </section>
+
+    <!-- Botón fijo en móvil: lleva a las opciones. Se oculta en el formulario y tras inscribirse -->
+    <div class="wl-fijo" data-wl-fijo aria-hidden="true">
+      <a href="#wl-opciones" class="wl-fijo-boton" tabindex="-1" data-wl-fijo-boton>
+        <span>Apuntarme ♡</span>
+        <span class="wl-fijo-nota">Descuento primera edición</span>
+      </a>
+    </div>
   </div>
 </Base>
 
@@ -255,9 +291,16 @@ const VIDEO_INSTAGRAM = 'https://www.instagram.com/p/DghVVprMjuP/';
   .wl-fila-etiqueta { flex: none; min-width: 9.5rem; }
   .wl-fila input[type='text'], .wl-fila input[type='email'] { flex: 1; min-width: 0; font: inherit; font-size: 1rem; text-align: right; background: none; border: 0; padding: 0.35rem 0; color: var(--color-tinta); }
   .wl-fila input::placeholder { color: var(--color-gris); opacity: 0.8; }
+  /* Desplegable de país, alineado a la derecha como en Ajustes */
+  .wl-fila select { flex: 1; min-width: 0; font: inherit; font-size: 1rem; text-align: right; text-align-last: right; direction: ltr; background: none; border: 0; padding: 0.35rem 1.3rem 0.35rem 0; color: var(--color-tinta); appearance: none; -webkit-appearance: none; cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238e8e93' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right center; background-size: 1rem; }
+  .wl-fila select:invalid { color: var(--color-gris); }
+  .wl-fila select:focus { outline: none; }
+  .wl-fila select option, .wl-fila select optgroup { color: #0e0d0c; background: #fff; }
   .wl-fila input:focus { outline: none; }
   .wl-fila:focus-within { background: var(--wl-relleno); }
-  .wl-campo.error .wl-fila-etiqueta, .wl-campo.error input { color: var(--color-firma-texto); }
+  .wl-campo.error .wl-fila-etiqueta, .wl-campo.error input, .wl-campo.error select { color: var(--color-firma-texto); }
   @media (max-width: 520px) { .wl-fila-etiqueta { min-width: 0; } }
   .wl-idea summary { cursor: pointer; list-style: none; justify-content: space-between; }
   .wl-idea summary::-webkit-details-marker { display: none; }
@@ -291,7 +334,23 @@ const VIDEO_INSTAGRAM = 'https://www.instagram.com/p/DghVVprMjuP/';
   .wl-ok p { margin-bottom: 0.8rem; font-size: var(--t-cuerpo); max-width: 40rem; }
   .wl-ig { align-self: flex-start; margin-top: 1.2rem; padding: 0.85rem 1.3rem; border-radius: 999px; background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); transition: transform 0.3s var(--ease-muelle); }
   .wl-ig:active { transform: var(--pulsar); }
-  @media (prefers-reduced-motion: reduce) { .wl-tarjeta, .wl-tick, .wl-tick svg, .wl-boton, .wl-detalle, .wl-detalle-dentro, .wl-chevron, .wl-interruptor, .wl-interruptor::after { transition: none; } }
+  /* ---- Botón fijo en móvil (barra de cristal, como en iOS) ---- */
+  .wl-fijo { display: none; }
+  @media (max-width: 860px) {
+    .wl-fijo {
+      display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+      padding: 0.7rem 1rem calc(0.7rem + env(safe-area-inset-bottom));
+      background: color-mix(in srgb, var(--color-fondo) 72%, transparent);
+      backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%);
+      box-shadow: 0 -0.5px 0 var(--wl-separador);
+      transform: translateY(110%); transition: transform 0.45s var(--ease-ios);
+    }
+    .wl-fijo.visible { transform: none; }
+    .wl-fijo-boton { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; padding: 0.95rem 1.2rem; border-radius: var(--r-medio); background: var(--color-firma); color: #fff; font-size: 1.0625rem; letter-spacing: 0.02em; transition: transform 0.3s var(--ease-muelle); }
+    .wl-fijo-boton:active { transform: var(--pulsar); }
+    .wl-fijo-nota { font-size: var(--t-mini); letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.85; }
+  }
+  @media (prefers-reduced-motion: reduce) { .wl-tarjeta, .wl-tick, .wl-tick svg, .wl-boton, .wl-detalle, .wl-detalle-dentro, .wl-chevron, .wl-interruptor, .wl-interruptor::after, .wl-fijo { transition: none; } }
 </style>
 
 <script>
@@ -359,6 +418,43 @@ const VIDEO_INSTAGRAM = 'https://www.instagram.com/p/DghVVprMjuP/';
       });
     });
 
+    // ---- Botón fijo en móvil: aparece al bajar de la cabecera; se esconde en el formulario y tras inscribirse ----
+    const fijo = pagina.querySelector<HTMLElement>('[data-wl-fijo]');
+    const cabecera = pagina.querySelector<HTMLElement>('.wl-cabecera');
+    const zonaForm = pagina.querySelector<HTMLElement>('[data-wl-fondo="negro"]');
+    const exito = pagina.querySelector<HTMLElement>('[data-wl-ok]');
+    if (fijo && cabecera && zonaForm && exito) {
+      let pasadaCabecera = false;
+      let enFormulario = false;
+      const actualiza = () => {
+        // No se muestra mientras el aviso de cookies esté abierto, para no taparse
+        const avisoCookies = document.querySelector<HTMLElement>('[data-cookies]');
+        const ver = pasadaCabecera && !enFormulario && exito.hasAttribute('hidden') && (!avisoCookies || avisoCookies.hasAttribute('hidden'));
+        fijo.classList.toggle('visible', ver);
+        fijo.setAttribute('aria-hidden', String(!ver));
+        fijo.querySelector('a')?.setAttribute('tabindex', ver ? '0' : '-1');
+      };
+      const obs = new IntersectionObserver((entradas) => {
+        for (const e of entradas) {
+          if (e.target === cabecera) pasadaCabecera = !e.isIntersecting && e.boundingClientRect.top < 0;
+          if (e.target === zonaForm) enFormulario = e.isIntersecting;
+        }
+        actualiza();
+      });
+      obs.observe(cabecera);
+      obs.observe(zonaForm);
+      fijo.querySelector('a')?.addEventListener('click', (e) => {
+        e.preventDefault();
+        document.getElementById('wl-opciones')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        evento('waitlist_sticky_click');
+      });
+      document.addEventListener('astro:before-swap', () => obs.disconnect(), { once: true });
+      // tras inscribirse se oculta (el formulario desaparece)
+      new MutationObserver(actualiza).observe(exito, { attributes: true, attributeFilter: ['hidden'] });
+      const aviso = document.querySelector('[data-cookies]');
+      if (aviso) new MutationObserver(actualiza).observe(aviso, { attributes: true, attributeFilter: ['hidden'] });
+    }
+
     // ---- Formulario ----
     const form = pagina.querySelector<HTMLFormElement>('[data-wl-form]');
     const ok = pagina.querySelector<HTMLElement>('[data-wl-ok]');
@@ -383,11 +479,29 @@ const VIDEO_INSTAGRAM = 'https://www.instagram.com/p/DghVVprMjuP/';
       pagina: location.pathname,
     };
 
+    // ---- Contador de visitas (sin cookies ni datos personales): una por sesión del navegador ----
+    // Guarda solo el origen (utm_source, la web de procedencia o «directo») y el utm_content.
+    try {
+      if (!sessionStorage.getItem('wl-visita')) {
+        sessionStorage.setItem('wl-visita', '1');
+        let claveOrigen = origen.utm_source || '';
+        if (!claveOrigen && origen.referrer) { try { claveOrigen = new URL(origen.referrer).hostname; } catch { claveOrigen = 'otro'; } }
+        fetch(`${WAITLIST.supabaseUrl}/rest/v1/rpc/registrar_visita`, {
+          method: 'POST',
+          keepalive: true,
+          headers: { apikey: WAITLIST.publishableKey, Authorization: `Bearer ${WAITLIST.publishableKey}`, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ p_origen: claveOrigen || 'directo', p_contenido: origen.utm_content }),
+        }).catch(() => {});
+      }
+    } catch { /* sin almacenamiento de sesión: no se cuenta */ }
+
     const mensajes: Record<string, string> = {
       email_invalido: 'Revisa el correo: parece que falta algo.',
       producto_requerido: 'Elige al menos una opción.',
       producto_invalido: 'Hay una opción que no es válida. Recarga la página e inténtalo de nuevo.',
       consentimiento_requerido: 'Marca la casilla de consentimiento para inscribirte.',
+      pais_requerido: 'Elige tu país.',
+      instagram_invalido: 'Revisa tu usuario de Instagram: solo letras, números, puntos y guiones bajos.',
       nombre_largo: 'El nombre es demasiado largo.',
       comentario_largo: 'El comentario es demasiado largo (máximo 1000 caracteres).',
       demasiadas_peticiones: 'Hay mucha actividad ahora mismo. Inténtalo en unos minutos.',
@@ -395,7 +509,7 @@ const VIDEO_INSTAGRAM = 'https://www.instagram.com/p/DghVVprMjuP/';
 
     let iniciado = false;
     form.addEventListener('input', () => {
-      form.querySelector('.wl-campo.error')?.classList.remove('error');
+      form.querySelectorAll('.wl-campo.error').forEach((c) => c.classList.remove('error'));
       if (!iniciado) { iniciado = true; evento('waitlist_form_start'); }
     });
     form.addEventListener('change', (e) => {
@@ -421,6 +535,18 @@ const VIDEO_INSTAGRAM = 'https://www.instagram.com/p/DghVVprMjuP/';
         form.querySelector<HTMLElement>('input[name="email"]')?.closest('.wl-campo')?.classList.add('error');
         return mostrarError(mensajes.email_invalido);
       }
+      const pais = String(datos.get('pais') ?? '').trim();
+      if (!pais) {
+        form.querySelector<HTMLElement>('select[name="pais"]')?.closest('.wl-campo')?.classList.add('error');
+        return mostrarError(mensajes.pais_requerido);
+      }
+      // Acepta «@usuario», «usuario» o el enlace del perfil; guarda solo el usuario
+      const instagram = String(datos.get('instagram') ?? '').trim()
+        .replace(/^(https?:\/\/)?(www\.)?(instagram\.com\/)?@?/i, '').replace(/[/?#].*$/, '');
+      if (instagram && !/^[A-Za-z0-9._]{1,30}$/.test(instagram)) {
+        form.querySelector<HTMLElement>('input[name="instagram"]')?.closest('.wl-campo')?.classList.add('error');
+        return mostrarError(mensajes.instagram_invalido);
+      }
       if (!consentimiento) return mostrarError(mensajes.consentimiento_requerido);
 
       boton.disabled = true;
@@ -443,6 +569,8 @@ const VIDEO_INSTAGRAM = 'https://www.instagram.com/p/DghVVprMjuP/';
             p_consentimiento: true,
             p_origen: origen,
             p_trampa: String(datos.get('web') ?? ''),
+            p_pais: pais,
+            p_instagram: instagram || null,
           }),
         });
 

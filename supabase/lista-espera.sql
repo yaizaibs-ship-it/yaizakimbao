@@ -177,3 +177,52 @@ revoke all on function public.registrar_inscripcion(text, text, text[], text, bo
 revoke all on function public.darse_de_baja(text) from public;
 grant execute on function public.registrar_inscripcion(text, text, text[], text, boolean, jsonb, text) to anon, authenticated;
 grant execute on function public.darse_de_baja(text) to anon, authenticated;
+
+
+-- ---------------------------------------------------------------------
+-- CONTADOR DE VISITAS (añadido después). Una fila por sesión de navegador,
+-- sin datos personales: solo fecha, origen y utm_content. Solo el panel lo lee.
+-- ---------------------------------------------------------------------
+create table if not exists public.visitas (
+  id        bigint generated always as identity primary key,
+  fecha     timestamptz not null default now(),
+  origen    text not null default 'directo',
+  contenido text
+);
+alter table public.visitas enable row level security;
+revoke all on public.visitas from anon, authenticated;
+grant select on public.visitas to authenticated;
+drop policy if exists "admin lee visitas" on public.visitas;
+create policy "admin lee visitas" on public.visitas
+  for select to authenticated
+  using ((auth.jwt() ->> 'email') = public.admin_email());
+
+create or replace function public.registrar_visita(p_origen text, p_contenido text default null)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  insert into public.visitas (origen, contenido)
+  values (left(coalesce(nullif(btrim(p_origen), ''), 'directo'), 80),
+          left(nullif(btrim(coalesce(p_contenido, '')), ''), 120));
+end;
+$$;
+revoke all on function public.registrar_visita(text, text) from public;
+grant execute on function public.registrar_visita(text, text) to anon, authenticated;
+
+-- ---------------------------------------------------------------------
+-- PAÍS (obligatorio) E INSTAGRAM (opcional) — añadido después.
+-- No borra ni cambia los datos existentes: las inscripciones anteriores
+-- quedan con estas columnas vacías.
+-- Se añade una versión nueva de registrar_inscripcion (con p_pais);
+-- la versión anterior se mantiene para no romper páginas en caché.
+-- ---------------------------------------------------------------------
+alter table public.inscritos
+  add column if not exists pais text check (pais is null or char_length(pais) between 2 and 60),
+  add column if not exists instagram text check (instagram is null or instagram ~ '^[A-Za-z0-9._]{1,30}$');
+
+-- (La función completa con p_pais y p_instagram es la que se ejecutó en Supabase el 6/12/2026:
+--  valida país obligatorio, normaliza el usuario de Instagram quitando @ y el enlace,
+--  y en caso de correo repetido actualiza país e Instagram.)
