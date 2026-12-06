@@ -211,3 +211,18 @@ end;
 $$;
 revoke all on function public.registrar_visita(text, text) from public;
 grant execute on function public.registrar_visita(text, text) to anon, authenticated;
+
+-- ---------------------------------------------------------------------
+-- PAÍS (obligatorio) E INSTAGRAM (opcional) — añadido después.
+-- No borra ni cambia los datos existentes: las inscripciones anteriores
+-- quedan con estas columnas vacías.
+-- Se añade una versión nueva de registrar_inscripcion (con p_pais);
+-- la versión anterior se mantiene para no romper páginas en caché.
+-- ---------------------------------------------------------------------
+alter table public.inscritos
+  add column if not exists pais text check (pais is null or char_length(pais) between 2 and 60),
+  add column if not exists instagram text check (instagram is null or instagram ~ '^[A-Za-z0-9._]{1,30}$');
+
+-- (La función completa con p_pais y p_instagram es la que se ejecutó en Supabase el 6/12/2026:
+--  valida país obligatorio, normaliza el usuario de Instagram quitando @ y el enlace,
+--  y en caso de correo repetido actualiza país e Instagram.)
