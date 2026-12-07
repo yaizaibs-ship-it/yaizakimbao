@@ -181,10 +181,12 @@ const VIDEO_INSTAGRAM = 'https://www.instagram.com/p/DghVVprMjuP/';
 
         <div class="wl-grupo">
           <label class="wl-fila wl-consentimiento">
-            <span class="wl-consentimiento-texto">Acepto recibir comunicaciones relacionadas con el lanzamiento de este proyecto. Puedo darme de baja en cualquier momento. Lee la <a href={privacidad}>política de privacidad</a>.</span>
-            <input type="checkbox" name="consentimiento" class="wl-interruptor" role="switch" />
+            <span class="wl-consentimiento-texto">Acepto recibir comunicaciones relacionadas con el lanzamiento de este proyecto.</span>
+            <input type="checkbox" name="consentimiento" class="wl-interruptor" role="switch" aria-describedby="wl-pie-consentimiento" />
           </label>
         </div>
+        <!-- Fuera de la fila que se toca, para no salir del formulario sin querer; se abre en otra pestaña -->
+        <p class="wl-pie-grupo mini" id="wl-pie-consentimiento">Puedes darte de baja en cualquier momento. Lee la <a href={privacidad} target="_blank" rel="noopener">política de privacidad ↗</a>.</p>
 
         <!-- Campo trampa para robots: los humanos no lo ven -->
         <div class="wl-trampa" aria-hidden="true">
@@ -311,7 +313,8 @@ const VIDEO_INSTAGRAM = 'https://www.instagram.com/p/DghVVprMjuP/';
   .wl-idea textarea:focus { outline: 2px solid var(--color-firma); }
   .wl-consentimiento { align-items: flex-start; padding-block: 0.9rem; cursor: pointer; }
   .wl-consentimiento-texto { flex: 1; font-size: var(--t-peque); line-height: 1.45; }
-  .wl-consentimiento a { text-decoration: underline; text-underline-offset: 3px; }
+  .wl-pie-grupo { color: var(--color-gris); padding: 0 1.1rem; margin: -0.6rem 0 1.2rem; line-height: 1.45; }
+  .wl-pie-grupo a { color: var(--color-tinta); text-decoration: underline; text-underline-offset: 3px; }
   /* Interruptor de iOS */
   .wl-interruptor { appearance: none; -webkit-appearance: none; flex: none; position: relative; width: 51px; height: 31px; margin: 0; border-radius: 999px; background: var(--wl-relleno-fuerte); cursor: pointer; transition: background-color 0.25s var(--ease); }
   .wl-interruptor::after { content: ''; position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%; background: #fff; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15), 0 1px 1px rgba(0, 0, 0, 0.16); transition: transform 0.35s var(--ease-muelle); }
