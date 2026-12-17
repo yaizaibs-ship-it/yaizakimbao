@@ -71,5 +71,5 @@ export const MARCAS: { clave: string; nombre: string; web: string; caso?: string
   { clave: 'cofares', nombre: 'Cofares', web: 'https://www.cofares.es' },
   { clave: 'alegre-design', nombre: 'Alegre Design', web: 'https://alegredesign.com' },
   { clave: 'version-digital', nombre: 'Versión Digital', web: 'https://versiondigital.es' },
-  { clave: 'royal-opera-house', nombre: 'Royal Opera House', web: 'https://www.roh.org.uk' },
+  { clave: 'royal-opera-house', nombre: 'Royal Ballet and Opera', web: 'https://www.roh.org.uk' },
 ];

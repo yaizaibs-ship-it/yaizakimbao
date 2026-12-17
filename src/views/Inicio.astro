@@ -218,6 +218,9 @@ const consultoria = SERVICIOS[lang].find((s) => s.clave === 'consultoria')!;
     .formas-lista { grid-template-columns: repeat(2, 1fr); }
   }
   @media (max-width: 860px) {
+    :global(html.con-movimiento) .h-pin { height: auto; }
+    :global(html.con-movimiento) .h-progreso { display: none; }
+    .h-titulo { padding-top: var(--seccion); }
     .puertas { grid-template-columns: 1fr; }
     .h-item { width: 72vw; }
     .h-item--vertical { width: 62vw; }

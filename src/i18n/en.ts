@@ -164,7 +164,7 @@ const en: Textos = {
     marcas: {
       etiqueta: 'Who with',
       titulo: 'Brands I’ve worked with',
-      nota: 'I’ve worked or collaborated with all of them. Some of that creative work is confidential, so not everything is in the portfolio: if you’d like to know more, just ask.',
+      nota: 'Some of these brands I created myself. Others I worked on as part of projects while employed at an agency or company. Some of that work is confidential, so not all of it is in the portfolio.',
     },
   },
 

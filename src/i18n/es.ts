@@ -170,7 +170,7 @@ const es = {
     marcas: {
       etiqueta: 'Con quién',
       titulo: 'Marcas con las que he trabajado',
-      nota: 'Con todas he trabajado o colaborado. Parte de ese trabajo creativo es confidencial, así que no todo está en el portfolio: si quieres saber más, pregúntame.',
+      nota: 'Algunas de estas marcas las he creado yo. Con otras he trabajado en proyectos cuando estaba en plantilla en la agencia o la empresa. Parte de ese trabajo es confidencial, así que no todo está en el portfolio.',
     },
   },
 

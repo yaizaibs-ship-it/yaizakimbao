@@ -479,7 +479,8 @@ function animaciones(esMovil: boolean) {
   }
 
   // --- Sección horizontal (patrón «WORK») ---
-  for (const sec of $$<HTMLElement>('[data-horizontal]')) {
+  // En móvil no se fija: el carrusel se desliza con el dedo (sin huecos negros)
+  for (const sec of esMovil ? [] : $$<HTMLElement>('[data-horizontal]')) {
     const pin = sec.querySelector<HTMLElement>('[data-horizontal-pin]')!;
     const contenido = sec.querySelector<HTMLElement>('[data-horizontal-contenido]')!;
     const titulo = sec.querySelector<HTMLElement>('[data-horizontal-titulo]');
