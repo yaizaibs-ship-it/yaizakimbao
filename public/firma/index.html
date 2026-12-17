@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Firma de correo · Yaiza Kimbao</title>
+<style>
+  body{margin:0;padding:48px 24px;background:#f4f1ec;font-family:system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;color:#0e0d0c}
+  .caja{max-width:620px;margin:0 auto}
+  h1{font-size:18px;margin:0 0 6px}
+  p.ayuda{font-size:14px;color:#6c6761;margin:0 0 24px;line-height:1.5}
+  .lienzo{background:#fff;border:1px solid #d9d4cc;border-radius:12px;padding:28px}
+  button{margin-top:16px;background:#e5007e;color:#fff;border:0;border-radius:999px;padding:10px 20px;font-size:14px;cursor:pointer}
+  #ok{font-size:13px;color:#c7006d;margin-left:10px}
+</style>
+</head>
+<body>
+<div class="caja">
+  <h1>Firma de correo</h1>
+  <p class="ayuda">Pulsa «Copiar firma» y pégala en Gmail › Configuración › Ver todos los ajustes › General › Firma.</p>
+
+  <div class="lienzo">
+    <!-- FIRMA: desde aquí -->
+    <div id="firma">
+    <table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:Helvetica,Arial,sans-serif;">
+      <tr>
+        <td valign="middle" style="padding:0 16px 0 0;">
+          <a href="https://yaizakimbao.com/es/" style="text-decoration:none;">
+            <img src="https://yaizakimbao.com/firma/sello-yaiza-kimbao.gif" width="80" height="80" alt="Yaiza Kimbao" style="display:block;width:80px;height:80px;border:0;">
+          </a>
+        </td>
+        <td valign="middle" style="padding:0 0 0 16px;border-left:2px solid #e5007e;">
+          <div style="font-size:16px;line-height:20px;font-weight:bold;color:#0e0d0c;letter-spacing:0.5px;">Yaiza Kimbao</div>
+          <div style="font-size:13px;line-height:18px;color:#e5007e;padding:0 0 8px 0;">Estrategia y diseño para marcas</div>
+          <div style="font-size:12px;line-height:18px;color:#6c6761;">
+            <a href="tel:+34685888459" style="color:#6c6761;text-decoration:none;">+34 685 888 459</a>
+            &nbsp;·&nbsp;
+            <a href="mailto:yaizakimbao@gmail.com" style="color:#6c6761;text-decoration:none;">yaizakimbao@gmail.com</a>
+          </div>
+          <div style="font-size:12px;line-height:18px;">
+            <a href="https://yaizakimbao.com/es/" style="color:#0e0d0c;text-decoration:none;font-weight:bold;">yaizakimbao.com</a>
+            <span style="color:#d9d4cc;">&nbsp;|&nbsp;</span>
+            <a href="https://www.instagram.com/yaizakimbao/" style="color:#e5007e;text-decoration:none;">Instagram</a>
+            <span style="color:#d9d4cc;">&nbsp;|&nbsp;</span>
+            <a href="https://www.linkedin.com/in/yaizakimbao/" style="color:#e5007e;text-decoration:none;">LinkedIn</a>
+          </div>
+        </td>
+      </tr>
+    </table>
+    </div>
+    <!-- FIRMA: hasta aquí -->
+  </div>
+
+  <button type="button" id="copiar">Copiar firma</button><span id="ok"></span>
+</div>
+<script>
+document.getElementById('copiar').addEventListener('click', function () {
+  var nodo = document.getElementById('firma');
+  var rango = document.createRange();
+  rango.selectNodeContents(nodo);
+  var sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(rango);
+  var hecho = false;
+  try { hecho = document.execCommand('copy'); } catch (e) {}
+  sel.removeAllRanges();
+  document.getElementById('ok').textContent = hecho ? 'Copiada. Pégala en Gmail.' : 'Selecciónala con el ratón y copia (Cmd/Ctrl + C).';
+});
+</script>
+</body>
+</html>
