@@ -40,7 +40,7 @@ const tx = TEXTOS_SERVICIO[lang];
   <nav class="otros margen" aria-label={tx.otros}>
     <p class="mini gris">{tx.otros}</p>
     <ul>
-      {SERVICIOS[lang].filter((x) => x.clave !== s.clave).map((x) => <li><a href={url(lang, 'servicio', x.slug)}>{x.h1} ↗</a></li>)}
+      {SERVICIOS[lang].filter((x) => x.clave !== s.clave).map((x) => <li><a href={url(lang, 'servicio', x.slug)}>{x.nombre} ↗</a></li>)}
     </ul>
     <BotonProyecto lang={lang} perfil="local" />
   </nav>

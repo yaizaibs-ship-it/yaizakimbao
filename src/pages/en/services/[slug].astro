@@ -1,11 +1,17 @@
 ---
 // Páginas de servicio (en). El contenido está en src/i18n/servicios.ts
+// Las direcciones antiguas (ANTIGUOS) redirigen a la nueva.
 import Vista from '../../../views/Servicio.astro';
-import { SERVICIOS } from '../../../i18n/servicios';
+import { SERVICIOS, ANTIGUOS } from '../../../i18n/servicios';
+import { url } from '../../../i18n';
 
 export function getStaticPaths() {
-  return SERVICIOS.en.map((servicio) => ({ params: { slug: servicio.slug }, props: { servicio } }));
+  const nuevas = SERVICIOS.en.map((servicio) => ({ params: { slug: servicio.slug }, props: { servicio, destino: undefined } }));
+  const viejas = Object.entries(ANTIGUOS.en).map(([slug, destino]) => ({ params: { slug }, props: { servicio: undefined, destino } }));
+  return [...nuevas, ...viejas];
 }
+const { servicio, destino } = Astro.props;
+if (destino) return Astro.redirect(url('en', 'servicio', destino), 301);
 ---
 
-<Vista lang="en" servicio={Astro.props.servicio} />
+{servicio && <Vista lang="en" servicio={servicio} />}

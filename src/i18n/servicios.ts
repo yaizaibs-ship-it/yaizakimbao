@@ -1,115 +1,226 @@
 /**
- * PÁGINAS DE SERVICIO (/es/servicios/… y /en/services/…)
- * Cambia aquí cualquier texto. titulo ≤45 y descripcion ≤160 (salen en Google).
+ * SERVICIOS DEL ESTUDIO (puertas de la home + páginas /es/servicios/… y /en/services/…)
+ * ---------------------------------------------------------------------------------
+ * - puerta: true  → sale como una de las tres puertas de la home (Marcas, Contenido, Objetos)
+ * - titulo (≤60) y descripcion (≤160) salen en Google. No repitas la misma frase en dos páginas.
+ * - lista: lo que sale en la puerta de la home (servicios concretos, con nombres que la gente busca)
+ * - Las direcciones antiguas de servicios redirigen solas (ver ANTIGUOS al final).
  */
 import type { Idioma } from './rutas';
 
+export type ClaveServicio = 'marcas' | 'contenido' | 'video' | 'objetos' | 'consultoria' | 'talleres';
+
 export interface Servicio {
-  clave: 'marca' | 'redes' | 'visibilidad';
+  clave: ClaveServicio;
   slug: string;
+  /** Nombre corto (menú, pie) */
   nombre: string;
   titulo: string;
   descripcion: string;
   h1: string;
   entradilla: string;
+  /** Puerta de la home */
+  puerta?: boolean;
+  intro?: string;
+  lista?: string[];
   secciones: { titulo: string; parrafos?: string[]; lista?: string[] }[];
 }
 
 export const SERVICIOS: Record<Idioma, Servicio[]> = {
   es: [
     {
-      clave: 'marca',
-      slug: 'branding-etiquetas-bodegas',
-      nombre: 'Marca y etiquetas',
-      titulo: 'Branding y etiquetas de vino para bodegas',
-      descripcion: 'Identidad de marca, etiquetas y packaging para bodegas de Utiel-Requena, Valencia y fuera. Estrategia primero, diseño después.',
-      h1: 'Branding y etiquetas para bodegas',
-      entradilla: 'Un vino muy bueno con una etiqueta que no lo cuenta se queda en la estantería, esperando a que alguien lo adivine.',
+      clave: 'marcas',
+      slug: 'marcas',
+      nombre: 'Marcas',
+      titulo: 'Diseño de marcas e identidad visual en Valencia',
+      descripcion: 'Identidad visual, rebranding, dirección de arte, diseño editorial y webs para negocios que quieren reconocerse a la primera.',
+      h1: 'Marcas.',
+      entradilla: 'Identidad visual y dirección de arte para que tu marca se reconozca antes de leer el nombre.',
+      puerta: true,
+      intro: 'Identidad visual y dirección de arte para que tu marca se reconozca antes de leer el nombre.',
+      lista: ['Identidad visual: logo, sistema y tono', 'Rebranding', 'Dirección de arte para campañas', 'Diseño editorial y packaging', 'Diseño web y tiendas online'],
       secciones: [
-        { titulo: 'Para quién', parrafos: ['Bodegas con un producto que ya está a la altura y una imagen que todavía no. También para proyectos que nacen y quieren empezar con criterio.'] },
-        { titulo: 'Qué puedo hacer', lista: ['Mini estrategia: posicionamiento, público, tono y referencias.', 'Logotipo y sus variantes.', 'Color, tipografías y manual básico de marca.', 'Etiqueta y contraetiqueta, familias de etiquetas y artes finales para imprenta.', 'Packaging, fichas técnicas y catálogos.'] },
-        { titulo: 'Cómo trabajamos', lista: ['Hablamos y entiendo qué vendes y a quién.', 'Recibes un presupuesto con plazos y licencias de uso. Se empieza con el contrato, el material y el 50 %.', 'Dos propuestas y dos rondas de cambios.', 'Entrega de artes finales y manual.'] },
-        { titulo: 'Preguntas frecuentes', parrafos: ['<strong>¿Quién pone los textos legales de la etiqueta?</strong> La bodega: los datos técnicos y legales son suyos. Yo los diseño para que se lean.', '<strong>¿Tengo que cambiar toda la marca?</strong> No siempre. A veces basta con ordenar lo que ya funciona.', '<strong>¿Solo en Utiel-Requena?</strong> Es donde mejor conozco el terreno, pero trabajo con bodegas de cualquier sitio.'] },
+        { titulo: 'Qué hago', lista: ['Identidad visual completa: logo, sistema gráfico, color, tipografías y tono.', 'Rebranding: ordenar lo que ya funciona y cambiar lo que no.', 'Dirección de arte para campañas y lanzamientos.', 'Diseño editorial: cartelería, programas, catálogos, portadas y packaging.', 'Diseño y desarrollo web, landing pages y tiendas online.'] },
+        { titulo: 'Para quién', parrafos: ['Negocios con un producto que ya está a la altura y una imagen que todavía no. Bodegas, turismo, cultura, moda y proyectos que nacen y quieren empezar con criterio.'] },
+        { titulo: 'Cómo trabajamos', lista: ['Hablamos y entiendo qué vendes y a quién.', 'Recibes un presupuesto con plazos y licencias de uso.', 'Dos propuestas y dos rondas de cambios.', 'Entrega de artes finales y manual.'] },
+        { titulo: 'Preguntas frecuentes', parrafos: ['<strong>¿Tengo que cambiar toda la marca?</strong> No siempre. A veces basta con ordenar lo que ya funciona.', '<strong>¿Usas inteligencia artificial?</strong> Como herramienta de producción. Las decisiones de diseño son mías.'] },
       ],
     },
     {
-      clave: 'redes',
-      slug: 'redes-sociales-bodegas-enoturismo',
-      nombre: 'Redes sociales',
-      titulo: 'Redes sociales para bodegas y enoturismo',
-      descripcion: 'Estrategia, contenido, reels y textos para bodegas y enoturismo en Utiel-Requena y Valencia, con calendario e informe mensual.',
-      h1: 'Redes sociales para bodegas y enoturismo',
-      entradilla: 'La vendimia dura unas semanas. El «a ver si subimos algo» dura todo el año.',
+      clave: 'contenido',
+      slug: 'contenido',
+      nombre: 'Contenido',
+      titulo: 'Creación de contenido para Instagram y TikTok',
+      descripcion: 'Estrategia, guiones y hooks, grabación, motion graphics y contenido UGC para marcas. Reels que ve gente que todavía no te sigue.',
+      h1: 'Contenido.',
+      entradilla: 'Vídeo corto que se ve hasta el final. Estrategia, guion, grabación y edición para Instagram y TikTok.',
+      puerta: true,
+      intro: 'Vídeo corto que se ve hasta el final. Estrategia, guion, grabación y edición para Instagram y TikTok.',
+      lista: ['Edición de vídeo y reels', 'Estrategia para Instagram y TikTok', 'Guiones y hooks', 'Motion graphics y tipografía cinética', 'Contenido UGC y cobertura de eventos'],
       secciones: [
-        { titulo: 'Para quién', parrafos: ['Bodegas, alojamientos y proyectos de enoturismo con cosas que contar y poco tiempo para contarlas.'] },
-        { titulo: 'Qué puedo hacer', lista: ['Estrategia y calendario de contenidos.', 'Publicaciones, reels, motion y textos.', 'Foto y vídeo de lo que pasa de verdad en la bodega.', 'Gestión de la comunidad.', 'Informe mensual: qué ha funcionado y qué cambiamos.'] },
-        { titulo: 'Cómo trabajamos', lista: ['Fijamos objetivo y fechas fuertes: vendimia, ferias, temporada alta.', 'Apruebas el calendario antes de publicar.', 'Se produce, se programa y cada mes revisamos los datos.'] },
-        { titulo: 'Preguntas frecuentes', parrafos: ['<strong>¿Tengo que salir a cámara?</strong> No es obligatorio, aunque una cara y unas manos cuentan mucho.', '<strong>¿Usas inteligencia artificial?</strong> Como herramienta. El criterio y la dirección de arte los pongo yo.', '<strong>¿Y si no hago visitas ni catas?</strong> Entonces hablamos de tu vino, tu marca y dónde comprarlo.'] },
+        { titulo: 'Qué hago', lista: ['Estrategia y calendario para Instagram y TikTok.', 'Guiones y hooks para reels.', 'Grabación y edición de vídeo corto.', 'Motion graphics y tipografía cinética.', 'Contenido UGC para marcas.', 'Cobertura de eventos en redes.', 'Formación a equipos y automatización de contenido con IA.'] },
+        { titulo: 'Para quién', parrafos: ['Marcas y negocios con cosas que contar y poco tiempo para contarlas. También equipos que quieren aprender a hacerlo solos.'] },
+        { titulo: 'Cómo trabajamos', lista: ['Fijamos objetivo y fechas fuertes.', 'Apruebas el calendario y los guiones antes de grabar.', 'Se produce, se publica y cada mes revisamos los datos.'] },
+        { titulo: 'Preguntas frecuentes', parrafos: ['<strong>¿Tengo que salir a cámara?</strong> No es obligatorio, aunque una cara y unas manos cuentan mucho.', '<strong>¿Solo editas o también grabas?</strong> Las dos cosas. Si solo necesitas edición, mira la página de edición de vídeo.'] },
       ],
     },
     {
-      clave: 'visibilidad',
-      slug: 'publicidad-seo-visibilidad-ia',
-      nombre: 'Publicidad, SEO e IA',
-      titulo: 'Publicidad, SEO local e IA para bodegas',
-      descripcion: 'Campañas en Meta y Google, SEO local y visibilidad en asistentes de IA para bodegas y negocios de Utiel-Requena y Valencia.',
-      h1: 'Publicidad, SEO y visibilidad en IA',
-      entradilla: 'Alguien está preguntando ahora qué bodega visitar. A Google o a un asistente de IA. La gracia es que puedan encontrarte.',
+      clave: 'video',
+      slug: 'edicion-de-video',
+      nombre: 'Edición de vídeo',
+      titulo: 'Edición de vídeo y reels en Valencia',
+      descripcion: 'Edición de vídeo corto para marcas y negocios: reels, TikToks, subtítulos, motion graphics y eventos. Tú grabas y yo monto, o lo hago todo.',
+      h1: 'Edición de vídeo y reels.',
+      entradilla: 'Para marcas y negocios que graban pero no tienen tiempo de montar. Tú me pasas el material o lo grabo yo.',
       secciones: [
-        { titulo: 'Para quién', parrafos: ['Bodegas y negocios locales que quieren que los encuentren y medir qué les trae clientes.'] },
-        { titulo: 'Qué puedo hacer', lista: ['Campañas en Meta y Google Ads: estrategia, públicos, anuncios y medición.', 'SEO local: ficha de Google, categorías, fotos y estrategia de reseñas.', 'Visibilidad en IA: qué responden hoy los asistentes sobre ti y qué conviene ordenar en tu web y tus fichas.', 'Informe con los resultados.'] },
-        { titulo: 'Sin humo', parrafos: ['Nadie puede garantizarte salir el primero en Google ni en ChatGPT. Lo que hago es dejarte en condiciones de aparecer y medirlo.', 'El presupuesto de los anuncios va aparte y lo pagas directamente a la plataforma.'] },
-        { titulo: 'Preguntas frecuentes', parrafos: ['<strong>¿Cuánto tarda el SEO?</strong> Se nota en meses, no en días. Las campañas dan datos antes.', '<strong>¿Necesito web?</strong> Ayuda mucho. Sin ella, empezamos por tus fichas y vemos qué falta.'] },
+        { titulo: 'Qué hago', lista: ['Edición de reels y TikToks.', 'Subtítulos y tipografía cinética.', 'Motion graphics.', 'Vídeos de eventos y lanzamientos.', 'Adaptación de formatos: 9:16, 1:1 y 16:9.'] },
+        { titulo: 'Cómo va', lista: ['Me mandas el material.', 'Monto, rotulo y subtitulo.', 'Lo revisas y lo publicas.'] },
+        { titulo: 'Preguntas frecuentes', parrafos: ['<strong>¿Grabas tú?</strong> Sí, en Valencia y alrededores. Si estás lejos, edito tu material.', '<strong>¿En qué formato lo entregas?</strong> Listo para subir a cada red, con y sin subtítulos.'] },
+      ],
+    },
+    {
+      clave: 'objetos',
+      slug: 'objetos',
+      nombre: 'Objetos',
+      titulo: 'Objetos tech personalizados y electrónica creativa',
+      descripcion: 'Diseño y fabrico objetos que se encienden: accesorios con pantalla, merch interactivo, prototipos y micro apps con inteligencia artificial.',
+      h1: 'Objetos.',
+      entradilla: 'Cosas que se encienden, se llevan puestas o viven en tu móvil. Las diseño, las programo y las monto yo.',
+      puerta: true,
+      intro: 'Cosas que se encienden, se llevan puestas o viven en tu móvil. Las diseño, las programo y las monto yo.',
+      lista: ['Objetos tech personalizados', 'Prototipado con electrónica creativa', 'Merch y objetos de marca interactivos', 'Ediciones limitadas hechas a mano', 'Creación de apps con IA'],
+      secciones: [
+        { titulo: 'Qué hago', lista: ['Objetos tech personalizados, como mi pinza con pantalla que se controla desde el móvil.', 'Prototipado con electrónica creativa.', 'Merchandising y objetos de marca interactivos.', 'Ediciones limitadas hechas a mano, también upcycling con KIMBAO 999.', 'Micro apps y herramientas a medida creadas con IA.'] },
+        { titulo: 'Para quién', parrafos: ['Marcas que quieren un objeto del que se hable, eventos que buscan algo distinto al merch de siempre y negocios que necesitan una herramienta pequeña hecha a su medida.'] },
+        { titulo: 'Preguntas frecuentes', parrafos: ['<strong>¿Haces tiradas grandes?</strong> Trabajo ediciones cortas y prototipos. Si funciona, te ayudo a preparar la producción.'] },
+      ],
+    },
+    {
+      clave: 'consultoria',
+      slug: 'consultoria',
+      nombre: 'Consultoría',
+      titulo: 'Consultoría de marca y redes para bodegas y turismo rural',
+      descripcion: 'Auditorías, acompañamiento mensual y packs de marca, contenido y web para bodegas, turismo rural y negocios locales de Utiel-Requena.',
+      h1: 'Cuatro maneras de contratarme.',
+      entradilla: 'Para negocios que no tienen equipo propio y quieren que alguien con criterio les ordene la marca y las redes.',
+      secciones: [
+        { titulo: 'Auditoría de marca y redes', parrafos: ['Reviso lo que tienes, te digo qué sobra y te dejo un plan de acción por escrito.'] },
+        { titulo: 'Proyecto cerrado', parrafos: ['Una identidad, una web o una campaña. Tiene principio, final y fecha de entrega.'] },
+        { titulo: 'Acompañamiento mensual', parrafos: ['Diseño y contenido cada mes para bodegas, turismo rural y hostelería.'] },
+        { titulo: 'Pack marca + contenido + web', parrafos: ['Todo junto y con precio cerrado, para negocios de la comarca de Utiel-Requena que quieren empezar bien desde el primer día.'] },
+        { titulo: 'Preguntas frecuentes', parrafos: ['<strong>¿Solo trabajas en Utiel-Requena?</strong> Es donde mejor conozco el terreno, pero trabajo con negocios de toda la Comunitat Valenciana y en remoto.'] },
+      ],
+    },
+    {
+      clave: 'talleres',
+      slug: 'talleres',
+      nombre: 'Talleres',
+      titulo: 'Talleres de upcycling y creatividad',
+      descripcion: 'Talleres de costura, upcycling y creatividad para ayuntamientos, centros y eventos de la Comunitat Valenciana. Formación en redes e IA.',
+      h1: 'Talleres.',
+      entradilla: 'Costura, upcycling y creatividad para ayuntamientos, centros y eventos. También formo a equipos en redes, vídeo e IA aplicada al trabajo creativo.',
+      secciones: [
+        { titulo: 'Qué hago', lista: ['Talleres de costura y upcycling con KIMBAO 999.', 'Talleres de creatividad para ayuntamientos, centros y eventos.', 'Formación a equipos en redes, vídeo e IA aplicada al trabajo creativo.'] },
+        { titulo: 'Último taller', parrafos: ['Workshop en la Feria Urbana de La Ex, en el centro comercial Gran Turia (2025), con 25 personas.'] },
       ],
     },
   ],
   en: [
     {
-      clave: 'marca',
-      slug: 'winery-branding-wine-labels',
-      nombre: 'Brand & labels',
-      titulo: 'Winery branding and wine label design',
-      descripcion: 'Brand identity, wine labels and packaging for wineries in Utiel-Requena, Valencia and beyond. Strategy first, design second.',
-      h1: 'Winery branding and wine labels',
-      entradilla: 'A great wine with a label that doesn’t say so just sits on the shelf, waiting for someone to guess.',
+      clave: 'marcas',
+      slug: 'brands',
+      nombre: 'Brands',
+      titulo: 'Brand identity and art direction',
+      descripcion: 'Visual identity, rebranding, art direction, editorial design and websites for businesses that want to be recognised at first sight.',
+      h1: 'Brands.',
+      entradilla: 'Visual identity and art direction so your brand is recognised before anyone reads the name.',
+      puerta: true,
+      intro: 'Visual identity and art direction so your brand is recognised before anyone reads the name.',
+      lista: ['Visual identity: logo, system and tone', 'Rebranding', 'Art direction for campaigns', 'Editorial and packaging design', 'Websites and online stores'],
       secciones: [
-        { titulo: 'Who it’s for', parrafos: ['Wineries whose product is already there and whose image isn’t yet. Also new projects that want to start with a clear point of view.'] },
-        { titulo: 'What I can do', lista: ['Short strategy: positioning, audience, tone and references.', 'Logo and variations.', 'Colour, typography and a basic brand manual.', 'Front and back labels, label families and print-ready artwork.', 'Packaging, technical sheets and catalogues.'] },
-        { titulo: 'How we work', lista: ['We talk and I learn what you sell and to whom.', 'You get a quote with timings and usage licences. Work starts with the contract, the material and a 50% deposit.', 'Two proposals and two rounds of changes.', 'Final artwork and manual delivered.'] },
-        { titulo: 'FAQ', parrafos: ['<strong>Who provides the legal label copy?</strong> The winery: technical and legal data are yours. I design them so they can be read.', '<strong>Do I need a whole new brand?</strong> Not always. Sometimes it is enough to tidy up what already works.', '<strong>Only Utiel-Requena?</strong> It is the ground I know best, but I work with wineries anywhere.'] },
+        { titulo: 'What I do', lista: ['Full visual identity: logo, graphic system, colour, type and tone.', 'Rebranding.', 'Art direction for campaigns and launches.', 'Editorial design: posters, programmes, catalogues, covers and packaging.', 'Web design and development, landing pages and online stores.'] },
       ],
     },
     {
-      clave: 'redes',
-      slug: 'social-media-wineries-wine-tourism',
-      nombre: 'Social media',
-      titulo: 'Social media for wineries and wine tourism',
-      descripcion: 'Strategy, content, reels and copy for wineries and wine tourism in Utiel-Requena and Valencia, with a calendar and monthly report.',
-      h1: 'Social media for wineries and wine tourism',
-      entradilla: 'Harvest lasts a few weeks. “We should post something” lasts all year.',
+      clave: 'contenido',
+      slug: 'content',
+      nombre: 'Content',
+      titulo: 'Content creation for Instagram and TikTok',
+      descripcion: 'Strategy, scripts and hooks, filming, motion graphics and UGC content for brands. Reels watched by people who do not follow you yet.',
+      h1: 'Content.',
+      entradilla: 'Short video people watch to the end. Strategy, scripts, filming and editing for Instagram and TikTok.',
+      puerta: true,
+      intro: 'Short video people watch to the end. Strategy, scripts, filming and editing for Instagram and TikTok.',
+      lista: ['Video and reel editing', 'Instagram and TikTok strategy', 'Scripts and hooks', 'Motion graphics and kinetic type', 'UGC content and event coverage'],
       secciones: [
-        { titulo: 'Who it’s for', parrafos: ['Wineries, places to stay and wine tourism projects with plenty to say and little time to say it.'] },
-        { titulo: 'What I can do', lista: ['Content strategy and calendar.', 'Posts, reels, motion and copy.', 'Photo and video of what actually happens at the winery.', 'Community management.', 'Monthly report: what worked and what we change.'] },
-        { titulo: 'How we work', lista: ['We set the goal and key dates: harvest, fairs, high season.', 'You approve the calendar before anything goes out.', 'We produce, schedule and review the numbers every month.'] },
-        { titulo: 'FAQ', parrafos: ['<strong>Do I have to be on camera?</strong> You don’t, although a face and a pair of hands go a long way.', '<strong>Do you use AI?</strong> As a tool. The judgement and art direction are mine.', '<strong>What if I don’t offer visits or tastings?</strong> Then we talk about your wine, your brand and where to buy it.'] },
+        { titulo: 'What I do', lista: ['Instagram and TikTok strategy.', 'Scripts and hooks for reels.', 'Short video filming and editing.', 'Motion graphics and kinetic type.', 'UGC content for brands.', 'Event coverage on social media.', 'Team training and AI content automation.'] },
       ],
     },
     {
-      clave: 'visibilidad',
-      slug: 'advertising-seo-ai-visibility',
-      nombre: 'Ads, SEO & AI',
-      titulo: 'Ads, local SEO and AI for wineries',
-      descripcion: 'Meta and Google campaigns, local SEO and visibility in AI assistants for wineries and businesses in Utiel-Requena and Valencia.',
-      h1: 'Advertising, SEO and AI visibility',
-      entradilla: 'Someone is asking right now which winery to visit. They ask Google or an AI assistant. The trick is being findable.',
+      clave: 'video',
+      slug: 'video-editing',
+      nombre: 'Video editing',
+      titulo: 'Video and reel editing',
+      descripcion: 'Short video editing for brands and businesses: reels, TikToks, subtitles, motion graphics and events. You film and I edit, or I do it all.',
+      h1: 'Video editing.',
+      entradilla: 'For brands and businesses that film but have no time to edit. Send me your footage or I film it.',
       secciones: [
-        { titulo: 'Who it’s for', parrafos: ['Wineries and local businesses that want to be found and to measure what brings them customers.'] },
-        { titulo: 'What I can do', lista: ['Meta and Google Ads: strategy, audiences, ads and tracking.', 'Local SEO: Google profile, categories, photos and review strategy.', 'AI visibility: what assistants say about you today and what to tidy up on your website and listings.', 'A report with the results.'] },
-        { titulo: 'No smoke', parrafos: ['Nobody can guarantee you the top spot on Google or ChatGPT. What I do is get you ready to show up, and measure it.', 'The ad budget is separate and you pay it straight to the platform.'] },
-        { titulo: 'FAQ', parrafos: ['<strong>How long does SEO take?</strong> Months, not days. Campaigns give data sooner.', '<strong>Do I need a website?</strong> It helps a lot. Without one, we start with your listings and see what is missing.'] },
+        { titulo: 'What I do', lista: ['Reel and TikTok editing.', 'Subtitles and kinetic type.', 'Motion graphics.', 'Event and launch videos.', 'Format adaptation: 9:16, 1:1 and 16:9.'] },
+        { titulo: 'How it works', lista: ['You send me the footage.', 'I edit, add titles and subtitles.', 'You review it and post it.'] },
+      ],
+    },
+    {
+      clave: 'objetos',
+      slug: 'objects',
+      nombre: 'Objects',
+      titulo: 'Custom tech objects and creative electronics',
+      descripcion: 'I design and make objects that light up: accessories with screens, interactive merch, prototypes and micro apps built with AI.',
+      h1: 'Objects.',
+      entradilla: 'Things that light up, that you wear or that live on your phone. I design, code and build them myself.',
+      puerta: true,
+      intro: 'Things that light up, that you wear or that live on your phone. I design, code and build them myself.',
+      lista: ['Custom tech objects', 'Creative electronics prototyping', 'Interactive branded merch', 'Handmade limited editions', 'Apps built with AI'],
+      secciones: [
+        { titulo: 'What I do', lista: ['Custom tech objects, like my hair clip with a screen you control from your phone.', 'Creative electronics prototyping.', 'Interactive merch and branded objects.', 'Handmade limited editions, including upcycling with KIMBAO 999.', 'Micro apps and custom tools built with AI.'] },
+      ],
+    },
+    {
+      clave: 'consultoria',
+      slug: 'consulting',
+      nombre: 'Consulting',
+      titulo: 'Brand and social media consulting',
+      descripcion: 'Audits, monthly support and brand, content and web packages for wineries, rural tourism and local businesses.',
+      h1: 'Four ways to hire me.',
+      entradilla: 'For businesses with no in-house team that want someone with judgement to sort out their brand and social media.',
+      secciones: [
+        { titulo: 'Brand and social media audit', parrafos: ['I review what you have, tell you what to drop and leave you a written action plan.'] },
+        { titulo: 'One-off project', parrafos: ['An identity, a website or a campaign. It has a start, an end and a delivery date.'] },
+        { titulo: 'Monthly support', parrafos: ['Design and content every month for wineries, rural tourism and hospitality.'] },
+        { titulo: 'Brand + content + web package', parrafos: ['Everything together at a fixed price.'] },
+      ],
+    },
+    {
+      clave: 'talleres',
+      slug: 'workshops',
+      nombre: 'Workshops',
+      titulo: 'Upcycling and creativity workshops',
+      descripcion: 'Sewing, upcycling and creativity workshops for councils, schools and events. Social media and AI training for teams.',
+      h1: 'Workshops.',
+      entradilla: 'Sewing, upcycling and creativity for councils, schools and events. I also train teams in social media, video and AI for creative work.',
+      secciones: [
+        { titulo: 'What I do', lista: ['Sewing and upcycling workshops with KIMBAO 999.', 'Creativity workshops for councils, schools and events.', 'Team training in social media, video and AI for creative work.'] },
       ],
     },
   ],
+};
+
+/** Las tres puertas de la home */
+export const puertas = (lang: Idioma) => SERVICIOS[lang].filter((s) => s.puerta);
+
+/** Direcciones antiguas de servicios → nueva (para no romper enlaces ni Google) */
+export const ANTIGUOS: Record<Idioma, Record<string, string>> = {
+  es: { 'branding-etiquetas-bodegas': 'marcas', 'redes-sociales-bodegas-enoturismo': 'contenido', 'publicidad-seo-visibilidad-ia': 'consultoria' },
+  en: { 'winery-branding-wine-labels': 'brands', 'social-media-wineries-wine-tourism': 'content', 'advertising-seo-ai-visibility': 'consulting' },
 };
 
 export const TEXTOS_SERVICIO = {

@@ -1,6 +1,7 @@
 ---
 import { t, url, type Idioma, type ClaveRuta } from '../i18n';
 import { CONTACTO } from '../i18n/comun';
+import { SERVICIOS } from '../i18n/servicios';
 
 interface Props {
   lang: Idioma;
@@ -10,13 +11,14 @@ interface Props {
 }
 const { lang, actual, urlOtroIdioma } = Astro.props;
 const tx = t(lang);
-const nav: { clave: ClaveRuta; texto: string }[] = [
-  { clave: 'inicio', texto: tx.ui.nav.inicio },
-  { clave: 'trabajo', texto: tx.ui.nav.trabajo },
-  { clave: 'sobre', texto: tx.ui.nav.sobre },
-  { clave: 'contacto', texto: tx.ui.nav.contacto },
+const servicios = SERVICIOS[lang].filter((s) => s.puerta);
+const nav: { clave: ClaveRuta; texto: string; href: string; slug?: string }[] = [
+  ...servicios.map((s) => ({ clave: 'servicio' as ClaveRuta, texto: s.nombre, href: url(lang, 'servicio', s.slug), slug: s.slug })),
+  { clave: 'trabajo', texto: tx.ui.nav.trabajo, href: url(lang, 'trabajo') },
+  { clave: 'sobre', texto: tx.ui.nav.sobre, href: url(lang, 'sobre') },
+  { clave: 'contacto', texto: tx.ui.nav.contacto, href: url(lang, 'contacto') },
 ];
-const esActual = (c: ClaveRuta) => c === actual || (actual === 'proyecto' && c === 'trabajo');
+const esActualN = (n: { clave: ClaveRuta; href: string }) => (n.clave === 'servicio' ? Astro.url.pathname === n.href : n.clave === actual || (actual === 'proyecto' && n.clave === 'trabajo'));
 const urlEs = lang === 'es' ? Astro.url.pathname : urlOtroIdioma;
 const urlEn = lang === 'en' ? Astro.url.pathname : urlOtroIdioma;
 // Texto del logo circular (como el sello de Fuego)
@@ -37,7 +39,7 @@ const sello = `${CONTACTO.firma} · ${tx.inicio.etiquetas[0]} · `.toUpperCase()
       {
         nav.map((n) => (
           <li>
-            <a href={url(lang, n.clave)} class="enlace" aria-current={esActual(n.clave) ? 'page' : undefined}>
+            <a href={n.href} class="enlace" aria-current={esActualN(n) ? 'page' : undefined}>
               {n.texto}
             </a>
           </li>
@@ -64,7 +66,7 @@ const sello = `${CONTACTO.firma} · ${tx.inicio.etiquetas[0]} · `.toUpperCase()
       {
         nav.map((n) => (
           <li>
-            <a href={url(lang, n.clave)} aria-current={esActual(n.clave) ? 'page' : undefined}>
+            <a href={n.href} aria-current={esActualN(n) ? 'page' : undefined}>
               {n.texto}.
             </a>
           </li>

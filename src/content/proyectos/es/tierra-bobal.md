@@ -13,7 +13,7 @@ anio: "2026"
 disciplinas: ["branding", "estrategia", "digital"]  # branding, estrategia, motion, digital, moda
 color: "#772638"
 colorTexto: "#F8F4EC"
-orden: 4
+orden: 1
 destacado: true  # true = aparece en el carrusel de la home
 vertical: false  # true = tarjeta alta en el carrusel
 galeria:

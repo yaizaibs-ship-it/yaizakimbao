@@ -248,9 +248,12 @@ function temaOscuro() {
     colorBarraMovil(oscuro);
   };
   // Al bajar algo más de media pantalla, la web pasa a negro (y vuelve a blanco arriba del todo)
+  // Si la página marca dónde empieza lo oscuro (data-oscuro-desde), cambia ahí;
+  // si no, al bajar algo más de media pantalla.
+  const desde = document.querySelector<HTMLElement>('[data-oscuro-desde]');
   ScrollTrigger.create({
-    trigger: document.body,
-    start: () => `top+=${window.innerHeight * 0.6} top`,
+    trigger: desde ?? document.body,
+    start: () => (desde ? 'top 60%' : `top+=${window.innerHeight * 0.6} top`),
     invalidateOnRefresh: true,
     onEnter: () => cambia(true),
     onLeaveBack: () => cambia(false),

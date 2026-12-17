@@ -297,7 +297,7 @@ const en: Textos = {
       ['Say', 'hello!'],
     ],
     letsCreate: 'Let’s create.',
-    lugar: 'Spain',
+    lugar: 'Valencia, Spain · remote',
     frase: 'Brand design, strategy and content for brands that want to move.',
     escribeme: 'Write to me',
     descarga: 'Download',

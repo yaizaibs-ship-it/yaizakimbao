@@ -1,0 +1,7 @@
+VÍDEOS EN BUCLE (reels de la home)
+Sube aquí cada vídeo con el nombre de su «clave» en src/i18n/reels.ts:
+  pinza-tamagotchi.mp4   dia-30.mp4   tengo-demasiado-tiempo.mp4   taller-la-ex.mp4
+  tinaja-roja.mp4   pinza-pantalla.mp4   kloset.mp4
+Opcional: una portada con el mismo nombre en .jpg (sale mientras carga).
+Mejor vertical (9:16), corto y ligero: menos de 4 MB.
+Si no hay vídeo, la tarjeta enlaza al reel de Instagram.

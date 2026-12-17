@@ -11,7 +11,7 @@ anio: "2025"
 disciplinas: ["branding", "moda", "estrategia"]  # branding, estrategia, motion, digital, moda
 color: "#FF319C"
 colorTexto: "#0e0d0c"
-orden: 8
+orden: 5
 destacado: true  # true = aparece en el carrusel de la home
 vertical: true  # true = tarjeta alta en el carrusel
 

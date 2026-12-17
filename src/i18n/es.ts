@@ -303,7 +303,7 @@ const es = {
       ['Say', 'hello!'],
     ],
     letsCreate: 'Let’s create.',
-    lugar: 'España',
+    lugar: 'Valencia · en remoto',
     frase: 'Diseño de marca, estrategia y contenido para marcas que quieren moverse.',
     escribeme: 'Escríbeme',
     descarga: 'Descargar',

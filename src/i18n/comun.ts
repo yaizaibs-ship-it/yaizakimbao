@@ -67,7 +67,7 @@ export const MARCAS: { clave: string; nombre: string; web: string; caso?: string
   { clave: 'vml', nombre: 'VML The Cocktail', web: 'https://www.vml.com' },
   { clave: 'club-bayer', nombre: 'Club Bayer', web: 'https://www.bayer.com/es-es/espana/areas-de-negocio/consumer-health' },
   { clave: 'farline', nombre: 'Farline', web: 'https://www.cofares.es' },
-  { clave: 'aposan', nombre: 'Aposán', web: 'https://www.cofares.es' },
+  { clave: 'aposan', nombre: 'Aposán', web: 'https://www.aposan-sa.es' },
   { clave: 'cofares', nombre: 'Cofares', web: 'https://www.cofares.es' },
   { clave: 'alegre-design', nombre: 'Alegre Design', web: 'https://alegredesign.com' },
   { clave: 'version-digital', nombre: 'Versión Digital', web: 'https://versiondigital.es' },

@@ -16,8 +16,8 @@ anio: "2023"
 disciplinas: ["branding", "moda"]  # branding, estrategia, motion, digital, moda
 color: "#E8365C"
 colorTexto: "#ffffff"
-orden: 3
-destacado: true  # true = aparece en el carrusel de la home
+orden: 10
+destacado: false  # true = aparece en el carrusel de la home
 vertical: false  # true = tarjeta alta en el carrusel
 portadaPosicion: "right"
 galeria:

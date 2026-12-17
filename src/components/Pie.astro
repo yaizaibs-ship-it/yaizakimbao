@@ -54,7 +54,7 @@ const estaWebLista = (await getProyectos(lang)).some((x) => x.slug === 'esta-web
     <nav class="pie-servicios" aria-label={TEXTOS_SERVICIO[lang].etiqueta}>
       <p class="mini gris">{TEXTOS_SERVICIO[lang].etiqueta}</p>
       <ul>
-        {SERVICIOS[lang].map((s) => <li><a href={url(lang, 'servicio', s.slug)}>{s.h1}</a></li>)}
+        {SERVICIOS[lang].map((s) => <li><a href={url(lang, 'servicio', s.slug)}>{s.nombre}</a></li>)}
       </ul>
     </nav>
   </div>
