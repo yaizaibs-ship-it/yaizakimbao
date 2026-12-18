@@ -46,7 +46,7 @@ const consultoria = SERVICIOS[lang].find((s) => s.clave === 'consultoria')!;
 
   <!-- 2b · Sectores: turismo, eventos y moda -->
   <section class="sectores margen" aria-labelledby="titulo-sectores">
-    <h2 id="titulo-sectores" class="sec-h" data-split="palabras">{h.sectores.titulo}</h2>
+    <h2 id="titulo-sectores" class="sec-h" data-reveal>{h.sectores.titulo}</h2>
     <p class="sec-sub" data-reveal>{h.sectores.sub}</p>
     <ul class="sectores-lista">
       {
@@ -159,13 +159,15 @@ const consultoria = SERVICIOS[lang].find((s) => s.clave === 'consultoria')!;
   .puerta-lista { display: grid; gap: 0.35rem; font-size: 0.9375rem; color: var(--color-gris); flex: 1; }
   .puerta-ver { font-size: var(--t-base); margin-top: 0.4rem; }
 
-  /* ---------- 2b · Sectores ---------- */
-  .sectores { padding-bottom: calc(var(--seccion) * 1.4); }
-  .sectores-lista { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--hueco); margin-top: clamp(2rem, 5vh, 3.5rem); }
-  .sector { display: grid; align-content: start; gap: 0.8rem; padding-top: 1.2rem; border-top: 1px solid currentColor; }
-  .sector-h { font-size: clamp(2rem, 1.2rem + 2vw, 3.4rem); font-weight: 500; letter-spacing: -0.05em; line-height: 0.95; color: var(--color-firma); }
-  .sector-txt { font-size: var(--t-base); line-height: 1.4; max-width: 32ch; }
-  .sector-marcas { font-size: var(--t-peque); color: var(--color-gris); }
+  /* ---------- 2b · Sectores (franja discreta) ---------- */
+  .sectores { padding-bottom: calc(var(--seccion) * 0.8); }
+  .sectores .sec-h { font-size: var(--t-medio); letter-spacing: -0.03em; line-height: 1.1; }
+  .sectores .sec-sub { margin-top: 0.4rem; font-size: var(--t-base); }
+  .sectores-lista { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--hueco); margin-top: 1.4rem; }
+  .sector { display: grid; align-content: start; gap: 0.35rem; padding-top: 0.8rem; border-top: 1px solid rgb(128 128 128 / 0.35); }
+  .sector-h { font-size: var(--t-base); font-weight: 500; letter-spacing: -0.02em; color: var(--color-firma); }
+  .sector-txt { font-size: var(--t-peque); line-height: 1.4; max-width: 38ch; color: var(--color-gris); }
+  .sector-marcas { font-size: var(--t-mini); color: var(--color-gris); opacity: 0.8; }
 
   /* ---------- Cabeceras de sección ---------- */
   .sec-h { font-size: var(--t-grande); font-weight: 500; letter-spacing: -0.05em; line-height: 0.95; }
