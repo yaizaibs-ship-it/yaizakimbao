@@ -44,6 +44,23 @@ const consultoria = SERVICIOS[lang].find((s) => s.clave === 'consultoria')!;
     }
   </section>
 
+  <!-- 2b · Sectores: turismo, eventos y moda -->
+  <section class="sectores margen" aria-labelledby="titulo-sectores">
+    <h2 id="titulo-sectores" class="sec-h" data-split="palabras">{h.sectores.titulo}</h2>
+    <p class="sec-sub" data-reveal>{h.sectores.sub}</p>
+    <ul class="sectores-lista">
+      {
+        h.sectores.lista.map(([titulo, texto, marcas]) => (
+          <li class="sector" data-reveal>
+            <h3 class="sector-h">{titulo}</h3>
+            <p class="sector-txt">{texto}</p>
+            <p class="sector-marcas">{marcas}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
   <!-- 3 · Trabajos: carrusel horizontal fijado (a partir de aquí, fondo negro) -->
   <section class="destacados" id="trabajos" data-horizontal data-oscuro-desde aria-labelledby="titulo-trabajo">
     <div class="h-pin" data-horizontal-pin>
@@ -142,6 +159,14 @@ const consultoria = SERVICIOS[lang].find((s) => s.clave === 'consultoria')!;
   .puerta-lista { display: grid; gap: 0.35rem; font-size: 0.9375rem; color: var(--color-gris); flex: 1; }
   .puerta-ver { font-size: var(--t-base); margin-top: 0.4rem; }
 
+  /* ---------- 2b · Sectores ---------- */
+  .sectores { padding-bottom: calc(var(--seccion) * 1.4); }
+  .sectores-lista { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--hueco); margin-top: clamp(2rem, 5vh, 3.5rem); }
+  .sector { display: grid; align-content: start; gap: 0.8rem; padding-top: 1.2rem; border-top: 1px solid currentColor; }
+  .sector-h { font-size: clamp(2rem, 1.2rem + 2vw, 3.4rem); font-weight: 500; letter-spacing: -0.05em; line-height: 0.95; color: var(--color-firma); }
+  .sector-txt { font-size: var(--t-base); line-height: 1.4; max-width: 32ch; }
+  .sector-marcas { font-size: var(--t-peque); color: var(--color-gris); }
+
   /* ---------- Cabeceras de sección ---------- */
   .sec-h { font-size: var(--t-grande); font-weight: 500; letter-spacing: -0.05em; line-height: 0.95; }
   .sec-sub { margin-top: 1rem; max-width: 46ch; font-size: var(--t-cuerpo); line-height: 1.4; color: var(--color-gris); }
@@ -153,7 +178,7 @@ const consultoria = SERVICIOS[lang].find((s) => s.clave === 'consultoria')!;
 
   /* ---------- 4 · Reels ---------- */
   .circula { padding-block: var(--seccion); }
-  .reels { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--hueco); margin-top: clamp(2rem, 5vh, 3.5rem); }
+  .reels { display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--hueco); margin-top: clamp(2rem, 5vh, 3.5rem); }
 
   /* ---------- 5 · Formas de trabajar ---------- */
   .formas { display: grid; gap: clamp(2rem, 5vh, 3.5rem); justify-items: start; padding-block: calc(var(--seccion) * 1.4) var(--seccion); }
@@ -214,7 +239,7 @@ const consultoria = SERVICIOS[lang].find((s) => s.clave === 'consultoria')!;
 
   
   @media (max-width: 1000px) {
-    .reels { grid-template-columns: repeat(2, 1fr); }
+    .reels { grid-template-columns: repeat(3, 1fr); }
     .formas-lista { grid-template-columns: repeat(2, 1fr); }
   }
   @media (max-width: 860px) {
@@ -222,6 +247,7 @@ const consultoria = SERVICIOS[lang].find((s) => s.clave === 'consultoria')!;
     :global(html.con-movimiento) .h-progreso { display: none; }
     .h-titulo { padding-top: var(--seccion); }
     .puertas { grid-template-columns: 1fr; }
+    .sectores-lista { grid-template-columns: 1fr; }
     .h-item { width: 72vw; }
     .h-item--vertical { width: 62vw; }
     .h-todo { min-height: 50vw; }

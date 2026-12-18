@@ -26,11 +26,11 @@ const portada = busca(portadas);
       )
     }
     <div class="reel-cifra">
-      <span class="reel-num">{reel.cifra}</span>
+      <span class:list={["reel-num", { "reel-num--titulo": !reel.cifra }]}>{reel.cifra ?? reel.titulo}</span>
       <span class="reel-unidad">{reel.unidad[lang]}</span>
     </div>
   </div>
-  <p class="reel-tema">@yaizakimbao · {reel.tema[lang]}</p>
+  <p class="reel-tema">{reel.cuenta ?? "@yaizakimbao"} · {reel.tema[lang]}</p>
   <p class="reel-prueba">{reel.prueba[lang]}</p>
   <span class="reel-ver">{INICIO[lang].circula.ver} ↗</span>
 </a>
@@ -52,7 +52,8 @@ const portada = busca(portadas);
     position: absolute; left: 1rem; right: 1rem; bottom: 1rem;
     display: grid; color: #fff; text-shadow: 0 1px 24px rgb(0 0 0 / 0.35);
   }
-  .reel-num { font-size: clamp(2.4rem, 4.2vw, 4.2rem); font-weight: 500; letter-spacing: -0.05em; line-height: 0.95; }
+  .reel-num { font-size: clamp(2rem, 2.6vw, 3rem); font-weight: 500; letter-spacing: -0.05em; line-height: 0.95; }
+  .reel-num--titulo { font-size: clamp(1.3rem, 1.6vw, 1.8rem); line-height: 1; }
   .reel-unidad { color: var(--color-firma); font-size: var(--t-peque); }
   .reel-tema { font-size: var(--t-peque); color: var(--color-gris); margin-top: 0.4rem; }
   .reel-prueba { font-size: var(--t-base); line-height: 1.3; letter-spacing: -0.015em; }

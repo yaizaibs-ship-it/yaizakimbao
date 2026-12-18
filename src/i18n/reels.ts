@@ -11,7 +11,11 @@ import type { Idioma } from './rutas';
 export interface Reel {
   clave: string;
   url: string;
-  cifra: string;
+  /** Cifra grande (views, personas…). Si no hay, sale «titulo» */
+  cifra?: string;
+  titulo?: string;
+  /** Cuenta de Instagram donde está publicado (por defecto @yaizakimbao) */
+  cuenta?: string;
   unidad: Record<Idioma, string>;
   prueba: Record<Idioma, string>;
   tema: Record<Idioma, string>;
@@ -54,6 +58,26 @@ export const REELS: Reel[] = [
     prueba: { es: 'Workshop en la Feria Urbana de La Ex, Gran Turia, 2025.', en: 'Workshop at the Feria Urbana de La Ex, Gran Turia, 2025.' },
     tema: { es: 'Talleres', en: 'Workshops' },
     alt: { es: 'Taller de upcycling en la Feria Urbana de La Ex, Valencia', en: 'Upcycling workshop at the Feria Urbana de La Ex, Valencia' },
+  },
+  {
+    clave: 'tierra-bobal-fest-1',
+    url: 'https://www.instagram.com/tierrabobal/reel/DZpXqqBM9Ci/',
+    titulo: 'Tierra Bobal Fest',
+    cuenta: '@tierrabobal',
+    unidad: { es: 'evento', en: 'event' },
+    prueba: { es: 'Reel del festival para la cuenta de Tierra Bobal.', en: 'Festival reel for the Tierra Bobal account.' },
+    tema: { es: 'Eventos', en: 'Events' },
+    alt: { es: 'Reel del Tierra Bobal Fest en Utiel-Requena', en: 'Tierra Bobal Fest reel, Utiel-Requena' },
+  },
+  {
+    clave: 'tierra-bobal-fest-2',
+    url: 'https://www.instagram.com/tierrabobal/reel/DZ7ddKXMYZ1/',
+    titulo: 'Tierra Bobal Fest',
+    cuenta: '@tierrabobal',
+    unidad: { es: 'evento', en: 'event' },
+    prueba: { es: 'Otro reel del festival, desde dentro.', en: 'Another festival reel, from the inside.' },
+    tema: { es: 'Eventos', en: 'Events' },
+    alt: { es: 'Segundo reel del Tierra Bobal Fest', en: 'Second Tierra Bobal Fest reel' },
   },
 ];
 
