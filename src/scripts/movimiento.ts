@@ -18,6 +18,9 @@
  *   data-split="letras|palabras" → el texto se revela letra a letra / palabra a palabra
  *   data-cursor="Ver"        → el cursor se convierte en un círculo con ese texto
  *   data-iman                → el botón se acerca al ratón y el cursor se pega a él
+ *   data-flota="0.8"         → se mueve un pelín con el ratón (profundidad opcional).
+ *                              Ya lo hacen solas las fotos (.foto) y los titulares (h1, h2)
+ *                              de toda la web; data-flota="0" lo apaga en un elemento.
  *
  * Además: el fondo pasa de blanco a negro al hacer scroll (temaOscuro),
  * hay un cursor propio y una intro con contador en la primera visita.
@@ -403,6 +406,73 @@ function cursor(signal: AbortSignal) {
 /* ------------------------------------------------------------------ */
 /* Intro con contador (solo la primera visita de la sesión)            */
 /* ------------------------------------------------------------------ */
+/* ------------------------------------------------------------------ */
+/* Flotar con el ratón: fotos y titulares se mueven un pelín, cada uno  */
+/* a una «profundidad» distinta (como la portada). Solo con ratón.      */
+/* ------------------------------------------------------------------ */
+const FLOTA_FOTOS = 9; // px máximos que se mueve una foto
+const FLOTA_TEXTO = 4; // px máximos que se mueve un titular (al revés que las fotos)
+const PROFUNDIDADES = [0.55, 1, 0.7, 0.9, 0.6, 0.8];
+
+function flota(signal: AbortSignal) {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  // Zonas que ya tienen su propio movimiento o que no deben moverse
+  const fuera = 'yk-work-reel, header, footer, [data-hero], [data-crece], [data-encoge], [data-iman], [data-flota="0"]';
+  const elementos = $$<HTMLElement>('main .foto, main h1, main h2, main [data-flota]')
+    .filter((el) => !el.closest(fuera) && el.dataset.flota !== '0');
+  if (!elementos.length) return;
+
+  const datos = new Map<HTMLElement, { prof: number; max: number; dir: number }>();
+  elementos.forEach((el, i) => {
+    const esFoto = el.classList.contains('foto');
+    const prof = parseFloat(el.dataset.flota || '') || PROFUNDIDADES[i % PROFUNDIDADES.length];
+    datos.set(el, { prof, max: esFoto ? FLOTA_FOTOS : FLOTA_TEXTO, dir: esFoto ? 1 : -1 });
+  });
+
+  // Solo se mueven los que están a la vista (y no las fotos a sangre)
+  const visibles = new Set<HTMLElement>();
+  const io = new IntersectionObserver((entradas) => {
+    for (const e of entradas) {
+      const el = e.target as HTMLElement;
+      const aSangre = datos.get(el)!.dir === 1 && e.boundingClientRect.width > window.innerWidth * 0.9;
+      if (e.isIntersecting && !aSangre) visibles.add(el);
+      else { visibles.delete(el); el.style.translate = ''; }
+    }
+  }, { rootMargin: '10% 0px' });
+  elementos.forEach((el) => io.observe(el));
+
+  const raton = { x: 0, y: 0, tx: 0, ty: 0, raf: 0 };
+  const mueve = () => {
+    raton.x += (raton.tx - raton.x) * 0.06;
+    raton.y += (raton.ty - raton.y) * 0.06;
+    const quieto = Math.abs(raton.tx - raton.x) < 0.001 && Math.abs(raton.ty - raton.y) < 0.001;
+    if (quieto) { raton.x = raton.tx; raton.y = raton.ty; }
+    for (const el of visibles) {
+      const d = datos.get(el)!;
+      const k = d.max * d.prof * d.dir;
+      el.style.translate = `${(raton.x * k).toFixed(2)}px ${(raton.y * k * 0.7).toFixed(2)}px`;
+    }
+    raton.raf = quieto ? 0 : requestAnimationFrame(mueve);
+  };
+  const arranca = () => { if (!raton.raf) raton.raf = requestAnimationFrame(mueve); };
+
+  window.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    raton.tx = Math.max(-1, Math.min(1, (e.clientX / window.innerWidth) * 2 - 1));
+    raton.ty = Math.max(-1, Math.min(1, (e.clientY / window.innerHeight) * 2 - 1));
+    arranca();
+  }, { passive: true, signal });
+  document.documentElement.addEventListener('pointerleave', () => {
+    raton.tx = 0; raton.ty = 0; arranca();
+  }, { signal });
+
+  signal.addEventListener('abort', () => {
+    cancelAnimationFrame(raton.raf);
+    io.disconnect();
+    elementos.forEach((el) => (el.style.translate = ''));
+  });
+}
+
 function intro(): Promise<void> {
   const root = document.documentElement;
   const el = document.querySelector<HTMLElement>('[data-intro]');
@@ -650,6 +720,7 @@ export async function iniciar() {
     return;
   }
   cursor(control.signal);
+  flota(control.signal);
   await intro();
 
   // Scroll con la frenada de iOS: arranca con decisión y se detiene poco a poco.
