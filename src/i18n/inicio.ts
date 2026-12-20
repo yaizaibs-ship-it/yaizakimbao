@@ -16,7 +16,7 @@ export const INICIO = {
       verTrabajos: 'Ver trabajos',
     },
     sectores: {
-      titulo: 'Turismo, eventos y moda.',
+      titulo: 'Turismo, eventos y moda',
       sub: 'Donde más rodaje tengo y donde mejor sé qué funciona.',
       lista: [
         ['Turismo.', 'Destinos, bodegas y turismo rural que necesitan verse tan bien como se viven.', 'Tierra Bobal · Mancomunidad Tierra del Vino · Creaturisme'],
@@ -25,16 +25,16 @@ export const INICIO = {
       ],
     },
     trabajos: {
-      titulo: 'Trabajos.',
+      titulo: 'Trabajos',
       sub: 'Los que tienen proceso que contar. El resto vive en Instagram, que para eso existe.',
     },
     circula: {
-      titulo: 'Contenido publicado.',
+      titulo: 'Contenido publicado',
       sub: 'Reels con buenos resultados. Datos de Instagram y TikTok.',
       ver: 'Ver en Instagram',
     },
     formas: {
-      titulo: 'Cuatro maneras de contratarme.',
+      titulo: 'Cuatro maneras de contratarme',
       lista: [
         ['Auditoría de marca y redes.', 'Reviso lo que tienes, te digo qué sobra y te dejo un plan de acción por escrito.'],
         ['Proyecto cerrado.', 'Una identidad, una web o una campaña. Tiene principio, final y fecha de entrega.'],
@@ -54,7 +54,7 @@ export const INICIO = {
       verTrabajos: 'See work',
     },
     sectores: {
-      titulo: 'Tourism, events and fashion.',
+      titulo: 'Tourism, events and fashion',
       sub: 'Where I have the most experience and know what works.',
       lista: [
         ['Tourism.', 'Destinations, wineries and rural tourism that need to look as good as they feel.', 'Tierra Bobal · Mancomunidad Tierra del Vino · Creaturisme'],
@@ -63,16 +63,16 @@ export const INICIO = {
       ],
     },
     trabajos: {
-      titulo: 'Work.',
+      titulo: 'Work',
       sub: 'The projects with a process worth telling. The rest lives on Instagram.',
     },
     circula: {
-      titulo: 'Published content.',
+      titulo: 'Published content',
       sub: 'Reels that performed well. Instagram and TikTok data.',
       ver: 'See on Instagram',
     },
     formas: {
-      titulo: 'Four ways to hire me.',
+      titulo: 'Four ways to hire me',
       lista: [
         ['Brand and social media audit.', 'I review what you have, tell you what to drop and leave you a written action plan.'],
         ['One-off project.', 'An identity, a website or a campaign. It has a start, an end and a delivery date.'],

@@ -3,7 +3,7 @@ export const TEXTOS_BLOG = {
   nombre: 'Blog',
   titulo: 'Blog de diseño, contenido e IA para marcas',
   descripcion: 'Artículos de Yaiza Kimbao sobre branding, redes sociales, vídeo e inteligencia artificial para turismo, eventos y moda.',
-  h1: 'Blog.',
+  h1: 'Blog',
   entradilla: 'Lo que aprendo haciendo marcas, contenido y objetos, contado para que te sirva.',
   vacio: 'Los primeros artículos llegan muy pronto.',
   leer: 'Leer',
