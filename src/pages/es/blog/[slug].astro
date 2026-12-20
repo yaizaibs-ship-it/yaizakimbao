@@ -1,0 +1,13 @@
+---
+// Cada artículo del blog. El texto está en src/content/blog/<slug>.md
+import Articulo from '../../../views/Articulo.astro';
+import { getArticulos } from '../../../lib/blog';
+
+export async function getStaticPaths() {
+  const articulos = await getArticulos();
+  return articulos.map((articulo) => ({ params: { slug: articulo.id }, props: { articulo } }));
+}
+const { articulo } = Astro.props;
+---
+
+<Articulo articulo={articulo} />

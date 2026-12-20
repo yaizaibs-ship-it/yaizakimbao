@@ -122,4 +122,35 @@ const proyectos = defineCollection({
   }),
 });
 
-export const collections = { proyectos };
+/**
+ * BLOG (solo en español por ahora)
+ * ------------------------------------------------------------------
+ * Un artículo = un archivo .md en src/content/blog/<slug>.md
+ * El nombre del archivo es la URL: /es/blog/<slug>/
+ * Copia _plantilla-articulo.md para empezar uno nuevo.
+ */
+const blog = defineCollection({
+  loader: glob({ pattern: '**/[^_]*.md', base: './src/content/blog' }),
+  schema: ({ image }) =>
+    z.object({
+      /** Título del artículo (sale en Google: máx. 60 caracteres) */
+      titulo: z.string().max(70),
+      /** Resumen de una o dos frases (sale en Google: máx. 160 caracteres) */
+      descripcion: z.string().max(170),
+      /** Fecha de publicación: AAAA-MM-DD */
+      fecha: z.coerce.date(),
+      /** Fecha de la última revisión (opcional) */
+      actualizado: z.coerce.date().optional(),
+      /** Temas del artículo, p. ej. [bodegas, branding] */
+      etiquetas: z.array(z.string()).default([]),
+      /** Servicios relacionados (claves de servicios.ts): marcas, contenido, video, objetos, consultoria, formacion */
+      servicios: z.array(z.enum(['marcas', 'contenido', 'video', 'objetos', 'consultoria', 'formacion'])).default([]),
+      /** Imagen de portada (opcional): ../../assets/blog/nombre.jpg */
+      portada: image().optional(),
+      portadaAlt: z.string().default(''),
+      /** true = no se publica todavía */
+      borrador: z.boolean().default(false),
+    }),
+});
+
+export const collections = { proyectos, blog };

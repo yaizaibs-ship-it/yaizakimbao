@@ -1,0 +1,87 @@
+---
+/** Página de un artículo del blog. El texto está en src/content/blog/<slug>.md */
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import BotonProyecto from '../components/BotonProyecto.astro';
+import { Image } from 'astro:assets';
+import { url } from '../i18n';
+import { TEXTOS_BLOG as tx } from '../i18n/blog';
+import { SERVICIOS } from '../i18n/servicios';
+import { minutosLectura, fechaLarga, type Articulo } from '../lib/blog';
+
+interface Props { articulo: Articulo }
+const { articulo: a } = Astro.props;
+const { Content } = await render(a);
+const d = a.data;
+const servicios = SERVICIOS.es.filter((s) => d.servicios.includes(s.clave));
+const iso = (f: Date) => f.toISOString().slice(0, 10);
+---
+
+<Base
+  lang="es"
+  actual="blog"
+  urlOtroIdioma={url('en', 'inicio')}
+  sinTraduccion
+  titulo={d.titulo}
+  descripcion={d.descripcion}
+  imagenOG={d.portada}
+  articulo={{ fecha: d.fecha, actualizado: d.actualizado, etiquetas: d.etiquetas }}
+>
+  <article>
+    <header class="cab margen">
+      <p class="mini gris"><a href={url('es', 'blog')}>{tx.nombre}</a> · {minutosLectura(a.body)} {tx.minutos}</p>
+      <h1 class="cab-h">{d.titulo}</h1>
+      <p class="entradilla">{d.descripcion}</p>
+      <p class="mini gris">
+        {tx.publicado} <time datetime={iso(d.fecha)}>{fechaLarga(d.fecha)}</time>
+        {d.actualizado && <> · {tx.actualizado} <time datetime={iso(d.actualizado)}>{fechaLarga(d.actualizado)}</time></>}
+      </p>
+    </header>
+
+    {d.portada && (
+      <div class="portada margen">
+        <Image src={d.portada} alt={d.portadaAlt} widths={[640, 1024, 1600]} sizes="100vw" />
+      </div>
+    )}
+
+    <div class="cuerpo margen">
+      <Content />
+    </div>
+  </article>
+
+  <nav class="fin margen" aria-label={tx.relacionados}>
+    {servicios.length > 0 && (
+      <>
+        <p class="mini gris">{tx.relacionados}</p>
+        <ul>{servicios.map((s) => <li><a href={url('es', 'servicio', s.slug)}>{s.nombre} ↗</a></li>)}</ul>
+      </>
+    )}
+    <p class="fin-cta">{tx.cta}</p>
+    <BotonProyecto lang="es" />
+    <a class="enlace-color" href={url('es', 'blog')}>← {tx.volver}</a>
+  </nav>
+</Base>
+
+<style>
+  .cab { padding-top: calc(var(--cabecera) + 6vh); padding-bottom: 3rem; display: grid; gap: 1.4rem; }
+  .cab-h { font-size: var(--t-grande); font-weight: 500; line-height: 0.98; letter-spacing: -0.045em; max-width: 18ch; }
+  .entradilla { font-size: var(--t-medio); font-weight: 500; line-height: 1.12; letter-spacing: -0.025em; max-width: 34ch; }
+  .portada { padding-bottom: 3rem; }
+  .portada :global(img) { width: 100%; height: auto; border-radius: 4px; }
+  .cuerpo { display: grid; gap: 1.2rem; padding-bottom: var(--seccion); max-width: calc(62ch + 2 * var(--margen, 1.5rem)); }
+  .cuerpo :global(h2) { font-size: var(--t-medio); font-weight: 500; letter-spacing: -0.03em; line-height: 1.05; margin-top: 2.2rem; padding-top: 1.6rem; border-top: 1px solid var(--color-linea); }
+  .cuerpo :global(h3) { font-size: var(--t-cuerpo); font-weight: 600; margin-top: 1rem; }
+  .cuerpo :global(p), .cuerpo :global(li) { font-size: var(--t-cuerpo); line-height: 1.45; letter-spacing: -0.01em; }
+  .cuerpo :global(ul), .cuerpo :global(ol) { display: grid; gap: 0.5rem; padding-left: 1.2rem; }
+  .cuerpo :global(ul) { list-style: disc; }
+  .cuerpo :global(ol) { list-style: decimal; }
+  .cuerpo :global(strong) { font-weight: 600; }
+  .cuerpo :global(a) { text-decoration: underline; text-underline-offset: 0.15em; }
+  .cuerpo :global(a:hover) { color: var(--color-firma); }
+  .cuerpo :global(blockquote) { font-size: var(--t-medio); font-weight: 500; letter-spacing: -0.03em; line-height: 1.1; color: var(--color-firma); }
+  .cuerpo :global(img) { width: 100%; height: auto; border-radius: 4px; }
+  .fin { display: grid; gap: 1.2rem; justify-items: start; padding-block: var(--seccion); border-top: 1px solid var(--color-linea); }
+  .fin ul { display: grid; gap: 0.5rem; font-size: var(--t-medio); font-weight: 500; letter-spacing: -0.03em; line-height: 1.15; }
+  .fin ul a:hover { color: var(--color-firma); }
+  .fin-cta { font-size: var(--t-medio); font-weight: 500; letter-spacing: -0.03em; margin-top: 1rem; }
+</style>

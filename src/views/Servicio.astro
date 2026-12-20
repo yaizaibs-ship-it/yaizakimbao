@@ -12,7 +12,7 @@ const gemelo = SERVICIOS[otro].find((x) => x.clave === s.clave)!;
 const tx = TEXTOS_SERVICIO[lang];
 ---
 
-<Base lang={lang} actual="servicio" urlOtroIdioma={url(otro, 'servicio', gemelo.slug)} titulo={s.titulo} descripcion={s.descripcion}>
+<Base lang={lang} actual="servicio" urlOtroIdioma={url(otro, 'servicio', gemelo.slug)} titulo={s.titulo} descripcion={s.descripcion} servicio={s}>
   <section class="cab margen">
     <p class="mini gris">{tx.etiqueta}</p>
     <h1 class="titular cab-h">{s.h1}</h1>

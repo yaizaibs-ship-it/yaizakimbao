@@ -9,6 +9,8 @@ import Pie from '../components/Pie.astro';
 import Cookies from '../components/Cookies.astro';
 import { t, otroIdioma, conBase, url, type Idioma, type ClaveRuta } from '../i18n';
 import { CONTACTO } from '../i18n/comun';
+import { SERVICIOS, type Servicio } from '../i18n/servicios';
+import { TEXTOS_BLOG } from '../i18n/blog';
 import retrato from '../assets/personal/retrato.jpg';
 
 interface Props {
@@ -25,9 +27,15 @@ interface Props {
   proyecto?: { anio?: string; cliente?: string; disciplinas?: string[] };
   /** true = que Google no la indexe (p. ej. casos «Work in progress») */
   noindex?: boolean;
+  /** true = la página solo existe en este idioma (sin hreflang al otro) */
+  sinTraduccion?: boolean;
+  /** Datos del servicio (páginas de servicio): lista y preguntas frecuentes para Google */
+  servicio?: Servicio;
+  /** Datos del artículo (blog) para Google */
+  articulo?: { fecha: Date; actualizado?: Date; etiquetas: string[] };
 }
 
-const { lang, actual, urlOtroIdioma, titulo, descripcion, imagenOG, acento, acentoTexto, proyecto, noindex } = Astro.props;
+const { lang, actual, urlOtroIdioma, titulo, descripcion, imagenOG, acento, acentoTexto, proyecto, noindex, sinTraduccion, servicio, articulo } = Astro.props;
 const tx = t(lang);
 const otro = otroIdioma(lang);
 const tituloFinal = titulo ? `${titulo} — ${CONTACTO.firma}` : tx.meta.tituloSitio;
@@ -53,7 +61,14 @@ const fichaPersona = {
   image: new URL(fotoRetrato.src, site).href,
   email: `mailto:${CONTACTO.email}`,
   sameAs: [CONTACTO.linkedin, CONTACTO.instagram],
-  knowsAbout: ['Branding', 'Diseño gráfico', 'Visual design', 'Communication strategy', 'Motion graphics', 'Social media', 'UX/UI', 'Upcycling'],
+  worksFor: { '@id': `${site.origin}/#estudio` },
+  knowsAbout: [
+    'Branding', 'Identidad visual', 'Rebranding', 'Dirección de arte', 'Diseño gráfico', 'Diseño editorial', 'Packaging',
+    'Diseño web', 'Visual design', 'Communication strategy', 'Estrategia de comunicación', 'Redes sociales',
+    'Instagram', 'TikTok', 'Edición de vídeo', 'Reels', 'Motion graphics', 'UGC', 'Cobertura de eventos',
+    'Inteligencia artificial aplicada al diseño', 'Electrónica creativa', 'Diseño guiado por datos', 'UX/UI',
+    'Turismo', 'Enoturismo', 'Bodegas', 'Eventos', 'Moda', 'Upcycling',
+  ],
   knowsLanguage: ['es', 'en', 'it', 'ca'],
   homeLocation: { '@type': 'Country', name: lang === 'es' ? 'España' : 'Spain' },
   address: { '@type': 'PostalAddress', addressCountry: 'ES' },
@@ -68,6 +83,43 @@ const fichaWeb = {
   url: `${site.origin}/`,
   inLanguage: ['es', 'en'],
   publisher: { '@id': `${site.origin}/#persona` },
+};
+
+// Ficha del estudio: qué ofrece y dónde trabaja (zona nombrada solo aquí, sin que se note en el diseño)
+const zonas = [
+  { '@type': 'AdministrativeArea', name: 'Comarca de Utiel-Requena' },
+  { '@type': 'City', name: 'Valencia' },
+  { '@type': 'AdministrativeArea', name: 'Comunitat Valenciana' },
+  { '@type': 'Country', name: lang === 'es' ? 'España' : 'Spain' },
+];
+const fichaEstudio = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': `${site.origin}/#estudio`,
+  name: CONTACTO.firma,
+  description: tx.meta.descripcion,
+  url: urlInicio,
+  image: new URL(fotoRetrato.src, site).href,
+  email: CONTACTO.email,
+  founder: { '@id': `${site.origin}/#persona` },
+  sameAs: [CONTACTO.linkedin, CONTACTO.instagram],
+  address: { '@type': 'PostalAddress', addressRegion: 'Comunitat Valenciana', addressCountry: 'ES' },
+  areaServed: zonas,
+  availableLanguage: ['es', 'en', 'it', 'ca'],
+  knowsAbout: ['Turismo', 'Enoturismo', 'Bodegas', 'Eventos', 'Moda'],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: lang === 'es' ? 'Servicios' : 'Services',
+    itemListElement: SERVICIOS[lang].map((x) => ({
+      '@type': 'Offer',
+      itemOffered: {
+        '@type': 'Service',
+        name: x.titulo,
+        description: x.descripcion,
+        url: new URL(url(lang, 'servicio', x.slug), site).href,
+      },
+    })),
+  },
 };
 
 let og = new URL(conBase('/og-default.png'), site).href;
@@ -107,10 +159,64 @@ if (actual === 'servicio' && titulo) {
     '@context': 'https://schema.org',
     '@type': 'Service',
     name: titulo,
+    serviceType: servicio?.nombre ?? titulo,
     description: descFinal,
     url: canonica,
-    provider: { '@id': `${site.origin}/#persona` },
-    areaServed: ['Utiel-Requena', 'Valencia', lang === 'es' ? 'España' : 'Spain'],
+    provider: { '@id': `${site.origin}/#estudio` },
+    areaServed: zonas,
+    audience: { '@type': 'Audience', audienceType: lang === 'es' ? 'Turismo, eventos, moda y negocios locales' : 'Tourism, events, fashion and local businesses' },
+    ...(servicio?.lista?.length
+      ? {
+          hasOfferCatalog: {
+            '@type': 'OfferCatalog',
+            name: servicio.nombre,
+            itemListElement: servicio.lista.map((x) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: x } })),
+          },
+        }
+      : {}),
+  });
+  fichasExtra.push({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: tx.ui.nav.inicio, item: urlInicio },
+      { '@type': 'ListItem', position: 2, name: servicio?.nombre ?? titulo, item: canonica },
+    ],
+  });
+  // Preguntas frecuentes que ya se ven en la página → también en formato para máquinas
+  const limpiar = (h: string) => h.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+  const faqs = (servicio?.secciones ?? [])
+    .filter((sec) => /preguntas|faq/i.test(sec.titulo))
+    .flatMap((sec) => sec.parrafos ?? [])
+    .map((p) => p.match(/^<strong>(.+?)<\/strong>\s*(.+)$/s))
+    .filter((m): m is RegExpMatchArray => !!m)
+    .map((m) => ({ '@type': 'Question', name: limpiar(m[1]), acceptedAnswer: { '@type': 'Answer', text: limpiar(m[2]) } }));
+  if (faqs.length) fichasExtra.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs });
+}
+if (actual === 'blog' && articulo && titulo) {
+  fichasExtra.push({
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: titulo,
+    description: descFinal,
+    url: canonica,
+    mainEntityOfPage: canonica,
+    image: og,
+    inLanguage: lang,
+    datePublished: articulo.fecha.toISOString().slice(0, 10),
+    dateModified: (articulo.actualizado ?? articulo.fecha).toISOString().slice(0, 10),
+    ...(articulo.etiquetas.length ? { keywords: articulo.etiquetas.join(', ') } : {}),
+    author: { '@id': `${site.origin}/#persona` },
+    publisher: { '@id': `${site.origin}/#estudio` },
+  });
+  fichasExtra.push({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: tx.ui.nav.inicio, item: urlInicio },
+      { '@type': 'ListItem', position: 2, name: TEXTOS_BLOG.nombre, item: new URL(url(lang, 'blog'), site).href },
+      { '@type': 'ListItem', position: 3, name: titulo, item: canonica },
+    ],
   });
 }
 const estiloAcento = acento ? `--accent:${acento};--accent-texto:${acentoTexto ?? '#fff'}` : undefined;
@@ -125,9 +231,15 @@ const estiloAcento = acento ? `--accent:${acento};--accent-texto:${acentoTexto ?
     <meta name="description" content={descFinal} />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonica} />
-    <link rel="alternate" hreflang="es" href={urlEs} />
-    <link rel="alternate" hreflang="en" href={urlEn} />
-    <link rel="alternate" hreflang="x-default" href={urlEs} />
+    {sinTraduccion ? (
+      <link rel="alternate" hreflang={lang} href={canonica} />
+    ) : (
+      <>
+        <link rel="alternate" hreflang="es" href={urlEs} />
+        <link rel="alternate" hreflang="en" href={urlEn} />
+        <link rel="alternate" hreflang="x-default" href={urlEs} />
+      </>
+    )}
     <!-- ?v=2: obliga a los navegadores (sobre todo Safari) a olvidar el favicon antiguo. Súbelo si lo cambias otra vez -->
     <link rel="icon" href={conBase('/favicon.ico?v=2')} sizes="32x32" />
     <link rel="icon" href={conBase('/favicon.svg?v=2')} type="image/svg+xml" />
@@ -140,7 +252,7 @@ const estiloAcento = acento ? `--accent:${acento};--accent-texto:${acentoTexto ?
     <meta name="theme-color" content="#f4f1ec" />
 
     <!-- Open Graph / redes -->
-    <meta property="og:type" content={actual === 'proyecto' ? 'article' : 'website'} />
+    <meta property="og:type" content={actual === 'proyecto' || articulo ? 'article' : 'website'} />
     <meta property="og:site_name" content={CONTACTO.firma} />
     <meta property="og:title" content={tituloFinal} />
     <meta property="og:description" content={descFinal} />
@@ -150,9 +262,10 @@ const estiloAcento = acento ? `--accent:${acento};--accent-texto:${acentoTexto ?
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={titulo ?? tx.meta.tituloSitio} />
     <meta property="og:locale" content={tx.meta.locale} />
-    <meta property="og:locale:alternate" content={t(otro).meta.locale} />
+    {!sinTraduccion && <meta property="og:locale:alternate" content={t(otro).meta.locale} />}
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" set:html={JSON.stringify(fichaPersona)} />
+    <script type="application/ld+json" set:html={JSON.stringify(fichaEstudio)} />
     {actual === 'inicio' && <script type="application/ld+json" set:html={JSON.stringify(fichaWeb)} />}
     {fichasExtra.map((f) => <script type="application/ld+json" set:html={JSON.stringify(f)} />)}
 

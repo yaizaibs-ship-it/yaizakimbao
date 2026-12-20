@@ -1,0 +1,46 @@
+---
+/** Lista de artículos del blog. Textos en src/i18n/blog.ts; artículos en src/content/blog/ */
+import Base from '../layouts/Base.astro';
+import { url } from '../i18n';
+import { TEXTOS_BLOG as tx } from '../i18n/blog';
+import { getArticulos, fechaLarga } from '../lib/blog';
+
+const articulos = await getArticulos();
+---
+
+<Base lang="es" actual="blog" urlOtroIdioma={url('en', 'inicio')} sinTraduccion titulo={tx.titulo} descripcion={tx.descripcion} noindex={articulos.length === 0}>
+  <section class="cab margen">
+    <p class="mini gris">{tx.nombre}</p>
+    <h1 class="titular cab-h">{tx.h1}</h1>
+    <p class="entradilla">{tx.entradilla}</p>
+  </section>
+
+  <div class="lista margen">
+    {articulos.length === 0 && <p class="vacio gris">{tx.vacio}</p>}
+    {
+      articulos.map((a) => (
+        <article class="item">
+          <a href={url('es', 'blog', a.id)}>
+            <p class="mini gris"><time datetime={a.data.fecha.toISOString().slice(0, 10)}>{fechaLarga(a.data.fecha)}</time>{a.data.etiquetas.length > 0 && <> · {a.data.etiquetas.join(', ')}</>}</p>
+            <h2 class="item-h">{a.data.titulo}</h2>
+            <p class="item-d">{a.data.descripcion}</p>
+            <span class="enlace-color">{tx.leer} ↗</span>
+          </a>
+        </article>
+      ))
+    }
+  </div>
+</Base>
+
+<style>
+  .cab { padding-top: calc(var(--cabecera) + 6vh); padding-bottom: var(--seccion); display: grid; gap: 1.6rem; }
+  .cab-h { font-size: var(--t-grande); line-height: 0.95; }
+  .entradilla { font-size: var(--t-medio); font-weight: 500; line-height: 1.12; letter-spacing: -0.025em; max-width: 32ch; }
+  .lista { padding-bottom: var(--seccion); }
+  .vacio { font-size: var(--t-cuerpo); padding-block: 2.5rem; border-top: 1px solid var(--color-linea); }
+  .item { border-top: 1px solid var(--color-linea); }
+  .item a { display: grid; gap: 0.8rem; padding-block: 2.5rem; }
+  .item-h { font-size: var(--t-medio); font-weight: 500; letter-spacing: -0.03em; line-height: 1.05; max-width: 24ch; transition: color 0.3s; }
+  .item a:hover .item-h { color: var(--color-firma); }
+  .item-d { font-size: var(--t-cuerpo); line-height: 1.35; max-width: 52ch; }
+</style>

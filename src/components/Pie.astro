@@ -4,12 +4,16 @@ import { CONTACTO } from '../i18n/comun';
 import { SERVICIOS, TEXTOS_SERVICIO } from '../i18n/servicios';
 import BotonProyecto from './BotonProyecto.astro';
 import { getProyectos } from '../lib/proyectos';
+import { getArticulos } from '../lib/blog';
+import { TEXTOS_BLOG } from '../i18n/blog';
 
 interface Props { lang: Idioma }
 const { lang } = Astro.props;
 const tx = t(lang);
 const cinta = tx.pie.cinta;
 /** «Cómo la hice» solo si el caso de esta web ya está terminado */
+/** «Blog» en el pie solo cuando hay artículos publicados (de momento, solo en español) */
+const hayBlog = lang === 'es' && (await getArticulos()).length > 0;
 const estaWebLista = (await getProyectos(lang)).some((x) => x.slug === 'esta-web' && !x.enProceso);
 ---
 
@@ -55,6 +59,7 @@ const estaWebLista = (await getProyectos(lang)).some((x) => x.slug === 'esta-web
       <p class="mini gris">{TEXTOS_SERVICIO[lang].etiqueta}</p>
       <ul>
         {SERVICIOS[lang].map((s) => <li><a href={url(lang, 'servicio', s.slug)}>{s.nombre}</a></li>)}
+        {hayBlog && <li><a href={url(lang, 'blog')}>{TEXTOS_BLOG.nombre}</a></li>}
       </ul>
     </nav>
   </div>

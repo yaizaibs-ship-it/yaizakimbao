@@ -19,6 +19,12 @@ const enProceso = readdirSync(new URL('./src/content/proyectos/es/', import.meta
   .filter((f) => f.endsWith('.md') && /^enProceso:\s*true/m.test(readFileSync(new URL(`./src/content/proyectos/es/${f}`, import.meta.url), 'utf8')))
   .map((f) => f.replace(/\.md$/, ''));
 
+// Blog sin artículos publicados: la página /es/blog/ no va al sitemap (es «noindex»)
+const carpetaBlog = new URL('./src/content/blog/', import.meta.url);
+const hayArticulos = readdirSync(carpetaBlog)
+  .filter((f) => f.endsWith('.md') && !f.startsWith('_'))
+  .some((f) => !/^borrador:\s*true/m.test(readFileSync(new URL(f, carpetaBlog), 'utf8')));
+
 export default defineConfig({
   site: SITE,
   base: BASE,
@@ -36,7 +42,7 @@ export default defineConfig({
     sitemap({
       // la página raíz solo redirige al idioma: no va en el sitemap
       // ni los casos «Work in progress» (enProceso: true)
-      filter: (page) => /\/(es|en)\//.test(page) && !enProceso.some((slug) => page.includes(`/${slug}/`)),
+      filter: (page) => /\/(es|en)\//.test(page) && !enProceso.some((slug) => page.includes(`/${slug}/`)) && (hayArticulos || !/\/es\/blog\/$/.test(page)),
     }),
   ],
 });
