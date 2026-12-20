@@ -72,6 +72,9 @@ const loop = [
     llega la última, la página sigue bajando con normalidad.
     · --alto-fotograma: tamaño de las fotos.
     · --velocidad: cuánto hay que bajar por cada foto (más alto = más lento).
+    · --aire-abajo: hueco libre bajo la tira (en móvil, para la barra del navegador).
+    Efecto «ruedita del reloj»: cada foto se frena un instante en el centro y,
+    al cambiar de foto, el móvil da un toquecito (vibración) si lo permite.
     Con «reducir movimiento» la tira se queda quieta y se desliza a mano.
   */
   yk-work-reel {
@@ -114,7 +117,17 @@ const loop = [
   .tira-marca.activa { background: var(--color-firma); }
 
   @media (max-width: 600px) {
-    yk-work-reel { --alto-fotograma: min(40svh, 90vw); --velocidad: .7; }
+    yk-work-reel {
+      --alto-fotograma: min(40svh, 90vw);
+      --velocidad: .7;
+      --aire-abajo: calc(clamp(3.5rem, 9svh, 5.5rem) + env(safe-area-inset-bottom, 0px));
+    }
+  }
+  @media (max-width: 600px) and (prefers-reduced-motion: no-preference) {
+    /* En móvil la tira va pegada a la portada y deja aire abajo */
+    yk-work-reel[data-active] .tira-escena { justify-content: flex-start; }
+    yk-work-reel[data-active] .tira-ventana { padding-block: .4rem .6rem; }
+    yk-work-reel[data-active] .tira-fotogramas { padding-block: 8px; }
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -127,7 +140,7 @@ const loop = [
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding-bottom: clamp(.5rem, 3vh, 2rem);
+      padding-bottom: var(--aire-abajo, clamp(.5rem, 3vh, 2rem));
     }
     yk-work-reel[data-active] .tira-ventana { overflow: clip; padding-block: 2vh 1.5vh; }
     /* La primera y la última foto quedan centradas en la pantalla */
@@ -170,11 +183,40 @@ const loop = [
       let lastWidth = 0;
       let skew = 0;
 
+      // Toquecito al cambiar de foto, como la ruedita del reloj del iPhone.
+      // Android: vibración corta. iPhone (Safari 18+): el truco del interruptor,
+      // que da un pequeño golpe háptico. Si el móvil no lo permite, no pasa nada.
+      let lastTick = 0;
+      let haptic: HTMLLabelElement | undefined;
+      const tick = () => {
+        const now = performance.now();
+        if (now - lastTick < 40) return;
+        lastTick = now;
+        try {
+          if ('vibrate' in navigator) { navigator.vibrate(6); return; }
+          if (!matchMedia('(pointer: coarse)').matches) return;
+          if (!haptic) {
+            haptic = document.createElement('label');
+            haptic.setAttribute('aria-hidden', 'true');
+            haptic.style.cssText = 'position:fixed;left:-9999px;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none';
+            const input = document.createElement('input');
+            input.type = 'checkbox';
+            input.setAttribute('switch', '');
+            input.tabIndex = -1;
+            haptic.append(input);
+            document.body.append(haptic);
+          }
+          haptic.click();
+        } catch { /* sin vibración */ }
+      };
+
+      let ready = false; // no vibrar al cargar la página
       const setActive = (index: number) => {
         if (index === active) return;
         marks[active]?.classList.remove('activa');
         marks[index]?.classList.add('activa');
         active = index;
+        if (ready) tick();
       };
 
       const paint = () => {
@@ -184,6 +226,7 @@ const loop = [
         if (!motion.matches) {
           const distance = Math.max(1, track.offsetWidth - width);
           setActive(Math.round(clamp(viewport.scrollLeft / distance, 0, 1) * (total - 1)));
+          ready = true;
           return;
         }
 
@@ -191,8 +234,11 @@ const loop = [
         const range = Math.max(1, this.offsetHeight - scene.offsetHeight);
         const progress = clamp(-this.getBoundingClientRect().top / range, 0, 1);
         const step = frames.length > 1 ? frames[1].offsetLeft - frames[0].offsetLeft : 1;
-        // Empieza en la primera foto, recorre las 23 y vuelve a la primera
-        const offset = (copies + progress * total) * step;
+        // Empieza en la primera foto, recorre las 23 y vuelve a la primera.
+        // Ruedita: cada foto se frena un poco al pasar por el centro (muescas)
+        const raw = progress * total;
+        const notch = raw - Math.sin(raw * Math.PI * 2) / (Math.PI * 2) * .55;
+        const offset = (copies + notch) * step;
 
         // Inercia: las fotos se inclinan un poco según la velocidad y vuelven solas
         const velocity = lastOffset < 0 || width !== lastWidth ? 0 : offset - lastOffset;
@@ -215,6 +261,7 @@ const loop = [
         });
         setActive(((Math.round(position) - copies) % total + total) % total);
         if (skew !== 0) schedule();
+        ready = true;
       };
       const schedule = () => {
         if (!this.scheduled) this.scheduled = requestAnimationFrame(paint);
