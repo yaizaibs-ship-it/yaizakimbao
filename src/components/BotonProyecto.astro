@@ -2,6 +2,9 @@
 /**
  * Botón «Cuéntame tu proyecto»: se repite por la web y lleva al formulario.
  * perfil (opcional): deja marcada la primera respuesta del formulario.
+ * Si está en pantalla un rato y nadie le hace caso, da un saltito con
+ * vibración suave para llamar la atención («toc, toc»). Se calla en cuanto
+ * pasas el ratón, lo tocas o lo enfocas, y no hace nada con movimiento reducido.
  */
 import { t, url, type Idioma } from '../i18n';
 
@@ -38,8 +41,97 @@ const href = url(lang, 'contacto') + (perfil ? `?perfil=${perfil}` : '') + '#for
   }
   .boton-proyecto:active { transform: scale(0.97); }
   .boton-proyecto:focus-visible { outline: 2px solid var(--color-tinta); outline-offset: 3px; }
+
+  /* Toc, toc: saltito + vibración suave cuando nadie le hace caso */
+  .boton-proyecto.toc { animation: bp-toc 1.1s var(--ease) both; }
+  .boton-proyecto.toc .bp-flecha { animation: bp-flecha 1.1s var(--ease) both; }
+  @keyframes bp-toc {
+    0%   { transform: translateY(0) rotate(0); }
+    14%  { transform: translateY(-6px) scale(1.03) rotate(0); }
+    26%  { transform: translateY(0) scale(1) rotate(0); }
+    34%  { transform: translateY(-2px) rotate(-2deg); }
+    42%  { transform: translateY(0) rotate(1.8deg); }
+    50%  { transform: rotate(-1.4deg); }
+    58%  { transform: rotate(1deg); }
+    66%  { transform: rotate(-0.5deg); }
+    76%, 100% { transform: none; }
+  }
+  @keyframes bp-flecha {
+    0%, 20% { transform: translateX(0); }
+    32% { transform: translateX(0.35em); }
+    46% { transform: translateX(0); }
+    58% { transform: translateX(0.2em); }
+    72%, 100% { transform: translateX(0); }
+  }
   @media (prefers-reduced-motion: reduce) {
+    .boton-proyecto.toc, .boton-proyecto.toc .bp-flecha { animation: none; }
     .boton-proyecto, .bp-flecha { transition: none; }
     .boton-proyecto { translate: none !important; }
   }
 </style>
+
+<script>
+  /* Toc, toc: el botón «llama» si lleva unos segundos a la vista sin que nadie lo toque */
+  const ESPERA_PRIMERA = 3500; // ms en pantalla antes del primer saltito
+  const ESPERA_SIGUIENTE = 6500; // ms entre saltitos mientras siga ignorado
+
+  let limpiar: (() => void) | null = null;
+
+  function preparar() {
+    limpiar?.();
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const botones = Array.from(document.querySelectorAll<HTMLElement>('.boton-proyecto'));
+    if (!botones.length || !('IntersectionObserver' in window)) return;
+
+    const relojes = new Map<HTMLElement, number>();
+    const ocupado = new Set<HTMLElement>();
+    const ctrl = new AbortController();
+
+    const parar = (b: HTMLElement) => {
+      clearTimeout(relojes.get(b));
+      relojes.delete(b);
+    };
+    const programar = (b: HTMLElement, ms: number) => {
+      parar(b);
+      relojes.set(b, window.setTimeout(() => {
+        if (ocupado.has(b) || document.hidden) return programar(b, ESPERA_SIGUIENTE);
+        b.classList.remove('toc');
+        void b.offsetWidth; // reinicia la animación
+        b.classList.add('toc');
+        programar(b, ESPERA_SIGUIENTE);
+      }, ms));
+    };
+
+    const io = new IntersectionObserver((entradas) => {
+      for (const e of entradas) {
+        const b = e.target as HTMLElement;
+        if (e.isIntersecting) programar(b, ESPERA_PRIMERA);
+        else { parar(b); b.classList.remove('toc'); }
+      }
+    }, { threshold: 0.9 });
+
+    for (const b of botones) {
+      io.observe(b);
+      const atender = () => { ocupado.add(b); b.classList.remove('toc'); };
+      const soltar = () => { ocupado.delete(b); if (relojes.has(b)) programar(b, ESPERA_SIGUIENTE); };
+      b.addEventListener('pointerenter', atender, { signal: ctrl.signal });
+      b.addEventListener('focus', atender, { signal: ctrl.signal });
+      b.addEventListener('pointerleave', soltar, { signal: ctrl.signal });
+      b.addEventListener('blur', soltar, { signal: ctrl.signal });
+      b.addEventListener('animationend', (ev) => {
+        if (ev.target === b) b.classList.remove('toc');
+      }, { signal: ctrl.signal });
+    }
+
+    limpiar = () => {
+      io.disconnect();
+      ctrl.abort();
+      relojes.forEach((t) => clearTimeout(t));
+      relojes.clear();
+      limpiar = null;
+    };
+  }
+
+  document.addEventListener('astro:page-load', preparar);
+  document.addEventListener('astro:before-swap', () => limpiar?.());
+</script>
