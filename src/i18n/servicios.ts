@@ -131,16 +131,16 @@ export const SERVICIOS: Record<Idioma, Servicio[]> = {
       slug: 'formacion',
       nombre: 'Formación',
       titulo: 'Formación en IA, redes y marca para equipos',
-      descripcion: 'Talleres prácticos de IA, redes sociales, identidad de marca y comunicación de eventos para equipos de turismo, moda, eventos y comercio.',
+      descripcion: 'Formación práctica en IA, redes sociales, identidad de marca y comunicación de eventos para equipos de turismo, moda, eventos y comercio.',
       h1: 'Formación.',
-      entradilla: 'Talleres prácticos para que equipos y marcas trabajen mejor su comunicación. Los adapto a cada sector: turismo, moda, eventos, comercio…',
+      entradilla: 'Formación práctica para que equipos y marcas trabajen mejor su comunicación. La adapto a cada sector: turismo, moda, eventos, comercio…',
       puerta: true,
       cuando: 'Cuando tu equipo quiere aprender a hacerlo solo.',
-      intro: 'Talleres prácticos para que equipos y marcas trabajen mejor su comunicación, adaptados a cada sector.',
+      intro: 'Formación práctica para que equipos y marcas trabajen mejor su comunicación, adaptada a cada sector.',
       lista: ['IA para comunicar mejor', 'Redes sociales', 'Identidad de marca', 'Comunicación de eventos', 'Creatividad + tecnología'],
       secciones: [
         {
-          titulo: 'Talleres',
+          titulo: 'Formaciones',
           lista: [
             '<strong>IA para comunicar mejor:</strong> cómo usar la inteligencia artificial en contenidos, campañas y atención al cliente sin perder la voz de la marca.',
             '<strong>Redes sociales:</strong> estrategia, contenido con el móvil, reels y métricas que de verdad importan.',
@@ -249,16 +249,16 @@ export const SERVICIOS: Record<Idioma, Servicio[]> = {
       slug: 'training',
       nombre: 'Training',
       titulo: 'AI, social media and brand training for teams',
-      descripcion: 'Hands-on workshops on AI, social media, brand identity and event communication for tourism, fashion, events and retail teams.',
+      descripcion: 'Hands-on training in AI, social media, brand identity and event communication for tourism, fashion, events and retail teams.',
       h1: 'Training.',
-      entradilla: 'Hands-on workshops so teams and brands communicate better. I tailor them to each sector: tourism, fashion, events, retail…',
+      entradilla: 'Hands-on training so teams and brands communicate better. I tailor it to each sector: tourism, fashion, events, retail…',
       puerta: true,
       cuando: 'When your team wants to learn to do it themselves.',
-      intro: 'Hands-on workshops so teams and brands communicate better, tailored to each sector.',
+      intro: 'Hands-on training so teams and brands communicate better, tailored to each sector.',
       lista: ['AI to communicate better', 'Social media', 'Brand identity', 'Event communication', 'Creativity + technology'],
       secciones: [
         {
-          titulo: 'Workshops',
+          titulo: 'Training courses',
           lista: [
             '<strong>AI to communicate better:</strong> using AI for content, campaigns and customer service without losing the brand voice.',
             '<strong>Social media:</strong> strategy, phone-shot content, reels and the metrics that really matter.',
