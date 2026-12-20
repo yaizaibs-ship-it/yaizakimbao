@@ -8,7 +8,7 @@ const images = Object.entries(import.meta.glob<{ default: ImageMetadata }>(
   ['../assets/[0-9][0-9].png', '../assets/tira-*.webp'], { eager: true },
 )).sort(([first], [second]) => first.localeCompare(second));
 const descriptions = [
-  ['Gorra personalizada en el stand de KIMBAO 999', 'Custom cap at the KIMBAO 999 stand'],
+  ['Bolso upcycling hecho con un envase de Doritos', 'Upcycled bag made with Doritos packaging'],
   ['Identidad gráfica de Tinaja Roja', 'Tinaja Roja visual identity'],
   ['Identidad gráfica de HEAD BUTT Barcelona', 'HEAD BUTT Barcelona visual identity'],
   ['Interior de la tienda HEAD BUTT Barcelona', 'Inside the HEAD BUTT Barcelona shop'],
@@ -30,7 +30,7 @@ const descriptions = [
   ['Cartel de Noxeviegagaga 2025', 'Noxeviegagaga 2025 poster'],
   ['Workshop 999 del 29 de noviembre', 'Workshop 999 on 29 November'],
   ['Collage para stories de Nude Project', 'Nude Project story collage'],
-  ['Bolso upcycling hecho con un envase de Doritos', 'Upcycled bag made with Doritos packaging'],
+  ['Gorra personalizada en el stand de KIMBAO 999', 'Custom cap at the KIMBAO 999 stand'],
 ];
 // Ruleta: copias de las últimas fotos delante y de las primeras detrás,
 // para que la tira nunca se vea vacía y al final vuelva a la primera foto
