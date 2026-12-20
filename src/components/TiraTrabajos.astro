@@ -44,7 +44,7 @@ const loop = [
 
 {images.length > 0 && (
   <yk-work-reel aria-label={lang === 'es' ? 'Un vistazo a mi trabajo' : 'A glimpse of my work'} role="region"
-    style={`--n: ${images.length}`} data-copias={copies}>
+    style={`--n: ${images.length}`} data-copias={copies} data-oscuro-arriba>
     <div class="tira-escena">
       <div class="tira-aura" aria-hidden="true"><span class="tira-rosa"></span><img alt="" /><img alt="" /></div>
       <slot />
