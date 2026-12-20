@@ -32,18 +32,26 @@ const descriptions = [
   ['Collage para stories de Nude Project', 'Nude Project story collage'],
   ['Bolso upcycling hecho con un envase de Doritos', 'Upcycled bag made with Doritos packaging'],
 ];
+// Ruleta: copias de las últimas fotos delante y de las primeras detrás,
+// para que la tira nunca se vea vacía y al final vuelva a la primera foto
+const copies = Math.min(8, images.length);
+const loop = [
+  ...images.slice(-copies).map((_, i) => ({ index: images.length - copies + i, copy: true })),
+  ...images.map((_, index) => ({ index, copy: false })),
+  ...images.slice(0, copies + 1).map((_, index) => ({ index, copy: true })),
+];
 ---
 
 {images.length > 0 && (
   <yk-work-reel aria-label={lang === 'es' ? 'Un vistazo a mi trabajo' : 'A glimpse of my work'} role="region"
-    style={`--n: ${images.length}`}>
+    style={`--n: ${images.length}`} data-copias={copies}>
     <div class="tira-escena">
       <slot />
       <div class="tira-ventana" tabindex="0">
         <ul class="tira-fotogramas" role="list">
-          {images.map(([, { default: image }], index) => (
-            <li class="tira-fotograma">
-              <Image src={image} alt={descriptions[index]?.[lang === 'es' ? 0 : 1] ?? ''}
+          {loop.map(({ index, copy }) => (
+            <li class="tira-fotograma" data-copia={copy ? '' : undefined} aria-hidden={copy ? 'true' : undefined}>
+              <Image src={images[index][1].default} alt={copy ? '' : descriptions[index]?.[lang === 'es' ? 0 : 1] ?? ''}
                 width={486} height={864} widths={[324, 486, 648]} sizes="(max-width: 600px) 60vw, 34vh"
                 format="webp" loading="eager" decoding="async" />
             </li>
@@ -72,7 +80,7 @@ const descriptions = [
     --hueco: clamp(12px, 1.4vw, 22px);
     --velocidad: .8;
     --paso: calc(var(--ancho-fotograma) + var(--hueco));
-    --recorrido: calc((var(--n) - 1) * var(--paso) * var(--velocidad));
+    --recorrido: calc(var(--n) * var(--paso) * var(--velocidad));
     display: block;
     margin-bottom: clamp(1.75rem, 4vh, 3rem);
   }
@@ -90,6 +98,7 @@ const descriptions = [
     list-style: none;
   }
   .tira-fotograma { flex: none; width: var(--ancho-fotograma); aspect-ratio: 9 / 16; }
+  yk-work-reel:not([data-active]) .tira-fotograma[data-copia] { display: none; }
   .tira-fotograma img {
     display: block;
     width: 100%;
@@ -147,6 +156,8 @@ const descriptions = [
       const viewport = this.querySelector<HTMLElement>('.tira-ventana');
       const track = this.querySelector<HTMLElement>('.tira-fotogramas');
       const frames = [...this.querySelectorAll<HTMLElement>('.tira-fotograma')];
+      const copies = Number(this.dataset.copias) || 0;
+      const total = frames.length - copies * 2 - 1; // fotos reales
       const marks = [...this.querySelectorAll<HTMLElement>('.tira-marca')];
               if (!scene || !viewport || !track || !frames.length) return;
 
@@ -172,7 +183,7 @@ const descriptions = [
 
         if (!motion.matches) {
           const distance = Math.max(1, track.offsetWidth - width);
-          setActive(Math.round(clamp(viewport.scrollLeft / distance, 0, 1) * (frames.length - 1)));
+          setActive(Math.round(clamp(viewport.scrollLeft / distance, 0, 1) * (total - 1)));
           return;
         }
 
@@ -180,7 +191,8 @@ const descriptions = [
         const range = Math.max(1, this.offsetHeight - scene.offsetHeight);
         const progress = clamp(-this.getBoundingClientRect().top / range, 0, 1);
         const step = frames.length > 1 ? frames[1].offsetLeft - frames[0].offsetLeft : 1;
-        const offset = progress * step * (frames.length - 1);
+        // Empieza en la primera foto, recorre las 23 y vuelve a la primera
+        const offset = (copies + progress * total) * step;
 
         // Inercia: las fotos se inclinan un poco según la velocidad y vuelven solas
         const velocity = lastOffset < 0 || width !== lastWidth ? 0 : offset - lastOffset;
@@ -201,7 +213,7 @@ const descriptions = [
           frame.style.setProperty('--luz', (.5 + .5 * focus).toFixed(3));
           frame.style.setProperty('--inercia', skew.toFixed(3) + 'deg');
         });
-        setActive(clamp(Math.round(position), 0, frames.length - 1));
+        setActive(((Math.round(position) - copies) % total + total) % total);
         if (skew !== 0) schedule();
       };
       const schedule = () => {
