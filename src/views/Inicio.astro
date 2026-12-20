@@ -161,7 +161,7 @@ const consultoria = SERVICIOS[lang].find((s) => s.clave === 'consultoria')!;
   /* ---------- 2 · Servicios desplegables ---------- */
   /* Cuadrícula de 3 × 2 (2 columnas en tableta, 1 en móvil). Cada tarjeta se abre sola sin mover las demás */
   .puertas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: var(--hueco); padding-bottom: calc(var(--seccion) * 1.2); }
-  .puerta { border-radius: 1.25rem; background: #fff; color: var(--color-tinta); transition: box-shadow 0.5s var(--ease-ios), background 0.3s; }
+  .puerta { border-radius: var(--radio); background: #fff; color: var(--color-tinta); transition: box-shadow 0.5s var(--ease-ios), background 0.3s; }
   .puerta-sum {
     display: grid;
     grid-template-columns: 1fr auto;
@@ -251,7 +251,7 @@ const consultoria = SERVICIOS[lang].find((s) => s.clave === 'consultoria')!;
   /* ---------- 5 · Formas de trabajar ---------- */
   .formas { display: grid; gap: clamp(2rem, 5vh, 3.5rem); justify-items: start; padding-block: calc(var(--seccion) * 1.4) var(--seccion); }
   .formas-lista { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--hueco); width: 100%; }
-  .forma { display: grid; align-content: start; gap: 0.8rem; padding: clamp(1.4rem, 2vw, 2rem); border-radius: 1.5rem; background: rgb(255 255 255 / 0.06); }
+  .forma { display: grid; align-content: start; gap: 0.8rem; padding: clamp(1.4rem, 2vw, 2rem); border-radius: var(--radio); background: rgb(255 255 255 / 0.06); }
   :global(body:not(.oscuro)) .forma { background: #fff; }
   .forma-num { font-size: var(--t-peque); color: var(--color-firma); }
   .forma-h { font-size: var(--t-medio); font-weight: 500; letter-spacing: -0.03em; line-height: 1.08; }
@@ -282,7 +282,7 @@ const consultoria = SERVICIOS[lang].find((s) => s.clave === 'consultoria')!;
     min-height: min(19vw, 48vh);
     padding: 1.2rem;
     border: 1px solid currentColor;
-    border-radius: 0.4rem;
+    border-radius: var(--radio);
     transition: background 0.4s var(--ease-ios), color 0.4s var(--ease-ios);
   }
   @media (hover: hover) {

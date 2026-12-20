@@ -67,7 +67,7 @@ const iso = (f: Date) => f.toISOString().slice(0, 10);
   .cab-h { font-size: var(--t-grande); font-weight: 500; line-height: 0.98; letter-spacing: -0.045em; max-width: 18ch; }
   .entradilla { font-size: var(--t-medio); font-weight: 500; line-height: 1.12; letter-spacing: -0.025em; max-width: 34ch; }
   .portada { padding-bottom: 3rem; }
-  .portada :global(img) { width: 100%; height: auto; border-radius: 4px; }
+  .portada :global(img) { width: 100%; height: auto; border-radius: var(--radio); }
   .cuerpo { display: grid; gap: 1.2rem; padding-bottom: var(--seccion); max-width: calc(62ch + 2 * var(--margen, 1.5rem)); }
   .cuerpo :global(h2) { font-size: var(--t-medio); font-weight: 500; letter-spacing: -0.03em; line-height: 1.05; margin-top: 2.2rem; padding-top: 1.6rem; border-top: 1px solid var(--color-linea); }
   .cuerpo :global(h3) { font-size: var(--t-cuerpo); font-weight: 600; margin-top: 1rem; }
@@ -79,7 +79,7 @@ const iso = (f: Date) => f.toISOString().slice(0, 10);
   .cuerpo :global(a) { text-decoration: underline; text-underline-offset: 0.15em; }
   .cuerpo :global(a:hover) { color: var(--color-firma); }
   .cuerpo :global(blockquote) { font-size: var(--t-medio); font-weight: 500; letter-spacing: -0.03em; line-height: 1.1; color: var(--color-firma); }
-  .cuerpo :global(img) { width: 100%; height: auto; border-radius: 4px; }
+  .cuerpo :global(img) { width: 100%; height: auto; border-radius: var(--radio); }
   .fin { display: grid; gap: 1.2rem; justify-items: start; padding-block: var(--seccion); border-top: 1px solid var(--color-linea); }
   .fin ul { display: grid; gap: 0.5rem; font-size: var(--t-medio); font-weight: 500; letter-spacing: -0.03em; line-height: 1.15; }
   .fin ul a:hover { color: var(--color-firma); }

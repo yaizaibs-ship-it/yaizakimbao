@@ -206,6 +206,7 @@ html.lenis, html.lenis body { height: auto; }
 .foto {
   position: relative;
   overflow: hidden;
+  border-radius: var(--radio);
   background: var(--ph, var(--accent));
   width: 100%;
 }

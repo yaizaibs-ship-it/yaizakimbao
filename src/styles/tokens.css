@@ -16,6 +16,11 @@
   --accent: var(--color-firma);
   --accent-texto: #ffffff;
 
+  /* ---- Bordes redondeados ---- */
+  /* Un único radio para fotos, vídeos, tarjetas y cajas. Cámbialo aquí y cambia en toda la web.
+     (Los botones en forma de píldora y los puntos redondos no lo usan.) */
+  --radio: 6px;
+
   /* ---- Tipografías ---- */
   /* Una sola familia, como en Fuego. Geist es gratuita y muy parecida a Roobert.
      Si compras la licencia de Roobert, pon aquí su nombre y cárgala en Base.astro. */
