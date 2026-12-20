@@ -8,7 +8,7 @@
  */
 import type { Idioma } from './rutas';
 
-export type ClaveServicio = 'marcas' | 'contenido' | 'video' | 'objetos' | 'consultoria' | 'talleres';
+export type ClaveServicio = 'marcas' | 'contenido' | 'video' | 'objetos' | 'consultoria' | 'formacion';
 
 export interface Servicio {
   clave: ClaveServicio;
@@ -19,8 +19,10 @@ export interface Servicio {
   descripcion: string;
   h1: string;
   entradilla: string;
-  /** Puerta de la home */
+  /** Puerta de la home y del menú */
   puerta?: boolean;
+  /** Cuándo conviene este servicio (una frase) */
+  cuando?: string;
   intro?: string;
   lista?: string[];
   secciones: { titulo: string; parrafos?: string[]; lista?: string[] }[];
@@ -31,6 +33,7 @@ export const SERVICIOS: Record<Idioma, Servicio[]> = {
     {
       clave: 'marcas',
       slug: 'marcas',
+      cuando: 'Cuando tu negocio funciona pero tu imagen no lo cuenta.',
       nombre: 'Marcas',
       titulo: 'Diseño de marcas e identidad visual en Valencia',
       descripcion: 'Identidad visual, rebranding, dirección de arte, cartelería y webs para turismo, eventos y moda. Marcas que se reconocen a la primera.',
@@ -49,6 +52,7 @@ export const SERVICIOS: Record<Idioma, Servicio[]> = {
     {
       clave: 'contenido',
       slug: 'contenido',
+      cuando: 'Cuando necesitas que alguien piense, grabe y publique tus redes.',
       nombre: 'Contenido',
       titulo: 'Creación de contenido para Instagram y TikTok',
       descripcion: 'Estrategia, guiones, grabación y cobertura de eventos en Instagram y TikTok para turismo, eventos y moda. Reels que ve gente que aún no te sigue.',
@@ -72,6 +76,10 @@ export const SERVICIOS: Record<Idioma, Servicio[]> = {
       descripcion: 'Edición de vídeo corto para turismo, eventos y moda: reels, TikToks, subtítulos, motion graphics y aftermovies. Tú grabas y yo monto, o lo hago todo.',
       h1: 'Edición de vídeo y reels.',
       entradilla: 'Para marcas y negocios que graban pero no tienen tiempo de montar. Tú me pasas el material o lo grabo yo.',
+      puerta: true,
+      cuando: 'Cuando ya tienes el material grabado y solo te falta montarlo bien.',
+      intro: 'Tú grabas, yo monto. Reels, TikToks, eventos y aftermovies listos para publicar.',
+      lista: ['Edición de reels y TikToks', 'Subtítulos y tipografía cinética', 'Motion graphics', 'Aftermovies de eventos', 'Adaptación a 9:16, 1:1 y 16:9'],
       secciones: [
         { titulo: 'Qué hago', lista: ['Edición de reels y TikToks.', 'Subtítulos y tipografía cinética.', 'Motion graphics.', 'Vídeos de eventos y lanzamientos.', 'Adaptación de formatos: 9:16, 1:1 y 16:9.'] },
         { titulo: 'Cómo va', lista: ['Me mandas el material.', 'Monto, rotulo y subtitulo.', 'Lo revisas y lo publicas.'] },
@@ -81,6 +89,7 @@ export const SERVICIOS: Record<Idioma, Servicio[]> = {
     {
       clave: 'objetos',
       slug: 'objetos',
+      cuando: 'Cuando quieres algo físico o digital que la gente recuerde y comparta.',
       nombre: 'Objetos',
       titulo: 'Objetos tech personalizados y electrónica creativa',
       descripcion: 'Diseño y fabrico objetos que se encienden: accesorios con pantalla, merch interactivo, prototipos y micro apps con inteligencia artificial.',
@@ -101,8 +110,12 @@ export const SERVICIOS: Record<Idioma, Servicio[]> = {
       nombre: 'Consultoría',
       titulo: 'Consultoría de marca y redes para turismo y eventos',
       descripcion: 'Auditorías, acompañamiento mensual y packs de marca, contenido y web para bodegas, turismo rural, eventos y negocios de Utiel-Requena.',
-      h1: 'Cuatro maneras de contratarme.',
+      h1: 'Consultoría.',
       entradilla: 'Para negocios que no tienen equipo propio y quieren que alguien con criterio les ordene la marca y las redes.',
+      puerta: true,
+      cuando: 'Cuando no sabes por dónde empezar o necesitas a alguien cada mes.',
+      intro: 'Te ordeno la marca y las redes, y te digo qué hacer primero.',
+      lista: ['Auditoría de marca y redes', 'Plan de acción por escrito', 'Acompañamiento mensual', 'Packs de marca, contenido y web'],
       secciones: [
         { titulo: 'Auditoría de marca y redes', parrafos: ['Reviso lo que tienes, te digo qué sobra y te dejo un plan de acción por escrito.'] },
         { titulo: 'Proyecto cerrado', parrafos: ['Una identidad, una web o una campaña. Tiene principio, final y fecha de entrega.'] },
@@ -112,15 +125,21 @@ export const SERVICIOS: Record<Idioma, Servicio[]> = {
       ],
     },
     {
-      clave: 'talleres',
-      slug: 'talleres',
-      nombre: 'Talleres',
-      titulo: 'Talleres de upcycling y creatividad',
-      descripcion: 'Talleres de costura, upcycling y creatividad para ayuntamientos, centros y eventos de la Comunitat Valenciana. Formación en redes e IA.',
-      h1: 'Talleres.',
-      entradilla: 'Costura, upcycling y creatividad para ayuntamientos, centros y eventos. También formo a equipos en redes, vídeo e IA aplicada al trabajo creativo.',
+      clave: 'formacion',
+      slug: 'formacion',
+      nombre: 'Formación',
+      titulo: 'Formación en diseño, IA y contenido para equipos',
+      descripcion: 'Talleres y cursos de diseño, inteligencia artificial aplicada al trabajo creativo, redes sociales y edición de vídeo para equipos, centros y ayuntamientos.',
+      h1: 'Formación.',
+      entradilla: 'Enseño lo que hago cada día: diseño, IA con criterio, contenido y vídeo. Para equipos que quieren hacerlo mejor por su cuenta.',
+      puerta: true,
+      cuando: 'Cuando tu equipo quiere aprender a hacerlo solo.',
+      intro: 'Diseño, IA, contenido y vídeo explicados por alguien que los usa cada día.',
+      lista: ['Diseño e identidad visual para no diseñadores', 'IA aplicada al trabajo creativo', 'Estrategia y contenido para redes', 'Edición de vídeo corto', 'Talleres creativos para centros y eventos'],
       secciones: [
-        { titulo: 'Qué hago', lista: ['Talleres de costura y upcycling con KIMBAO 999.', 'Talleres de creatividad para ayuntamientos, centros y eventos.', 'Formación a equipos en redes, vídeo e IA aplicada al trabajo creativo.'] },
+        { titulo: 'Qué enseño', lista: ['Diseño gráfico e identidad visual para no diseñadores.', 'Inteligencia artificial aplicada al trabajo creativo: como herramienta, no como creadora.', 'Estrategia, guiones y contenido para Instagram y TikTok.', 'Edición de vídeo corto, también desde el móvil.', 'Herramientas de diseño (Figma, Adobe) y diseño guiado por datos.', 'Talleres creativos para ayuntamientos, centros y eventos.'] },
+        { titulo: 'Para quién', parrafos: ['Equipos de turismo, eventos y moda, ayuntamientos, centros educativos y empresas que quieren ganar autonomía con su comunicación.'] },
+        { titulo: 'Formatos', lista: ['Taller práctico de una sesión.', 'Curso de varias sesiones para equipos.', 'Presencial en la Comunitat Valenciana u online.'] },
         { titulo: 'Último taller', parrafos: ['Workshop en la Feria Urbana de La Ex, en el centro comercial Gran Turia (2025), con 25 personas.'] },
       ],
     },
@@ -129,6 +148,7 @@ export const SERVICIOS: Record<Idioma, Servicio[]> = {
     {
       clave: 'marcas',
       slug: 'brands',
+      cuando: "When your business works but your image doesn't show it.",
       nombre: 'Brands',
       titulo: 'Brand identity and art direction',
       descripcion: 'Visual identity, rebranding, art direction, editorial design and websites for businesses that want to be recognised at first sight.',
@@ -144,6 +164,7 @@ export const SERVICIOS: Record<Idioma, Servicio[]> = {
     {
       clave: 'contenido',
       slug: 'content',
+      cuando: 'When you need someone to plan, film and post your social media.',
       nombre: 'Content',
       titulo: 'Content creation for Instagram and TikTok',
       descripcion: 'Strategy, scripts and hooks, filming, motion graphics and UGC content for brands. Reels watched by people who do not follow you yet.',
@@ -164,6 +185,10 @@ export const SERVICIOS: Record<Idioma, Servicio[]> = {
       descripcion: 'Short video editing for brands and businesses: reels, TikToks, subtitles, motion graphics and events. You film and I edit, or I do it all.',
       h1: 'Video editing.',
       entradilla: 'For brands and businesses that film but have no time to edit. Send me your footage or I film it.',
+      puerta: true,
+      cuando: 'When the footage is shot and you just need it edited well.',
+      intro: 'You film, I edit. Reels, TikToks, events and aftermovies ready to post.',
+      lista: ['Reel and TikTok editing', 'Subtitles and kinetic type', 'Motion graphics', 'Event aftermovies', '9:16, 1:1 and 16:9 versions'],
       secciones: [
         { titulo: 'What I do', lista: ['Reel and TikTok editing.', 'Subtitles and kinetic type.', 'Motion graphics.', 'Event and launch videos.', 'Format adaptation: 9:16, 1:1 and 16:9.'] },
         { titulo: 'How it works', lista: ['You send me the footage.', 'I edit, add titles and subtitles.', 'You review it and post it.'] },
@@ -172,6 +197,7 @@ export const SERVICIOS: Record<Idioma, Servicio[]> = {
     {
       clave: 'objetos',
       slug: 'objects',
+      cuando: 'When you want something physical or digital people remember and share.',
       nombre: 'Objects',
       titulo: 'Custom tech objects and creative electronics',
       descripcion: 'I design and make objects that light up: accessories with screens, interactive merch, prototypes and micro apps built with AI.',
@@ -190,8 +216,12 @@ export const SERVICIOS: Record<Idioma, Servicio[]> = {
       nombre: 'Consulting',
       titulo: 'Brand and social media consulting',
       descripcion: 'Audits, monthly support and brand, content and web packages for wineries, rural tourism and local businesses.',
-      h1: 'Four ways to hire me.',
+      h1: 'Consulting.',
       entradilla: 'For businesses with no in-house team that want someone with judgement to sort out their brand and social media.',
+      puerta: true,
+      cuando: "When you don't know where to start or need someone every month.",
+      intro: 'I sort out your brand and social media and tell you what to do first.',
+      lista: ['Brand and social media audit', 'Written action plan', 'Monthly support', 'Brand, content and web packages'],
       secciones: [
         { titulo: 'Brand and social media audit', parrafos: ['I review what you have, tell you what to drop and leave you a written action plan.'] },
         { titulo: 'One-off project', parrafos: ['An identity, a website or a campaign. It has a start, an end and a delivery date.'] },
@@ -200,27 +230,32 @@ export const SERVICIOS: Record<Idioma, Servicio[]> = {
       ],
     },
     {
-      clave: 'talleres',
-      slug: 'workshops',
-      nombre: 'Workshops',
-      titulo: 'Upcycling and creativity workshops',
-      descripcion: 'Sewing, upcycling and creativity workshops for councils, schools and events. Social media and AI training for teams.',
-      h1: 'Workshops.',
-      entradilla: 'Sewing, upcycling and creativity for councils, schools and events. I also train teams in social media, video and AI for creative work.',
+      clave: 'formacion',
+      slug: 'training',
+      nombre: 'Training',
+      titulo: 'Design, AI and content training for teams',
+      descripcion: 'Workshops and courses on design, AI for creative work, social media and video editing for teams, schools and councils.',
+      h1: 'Training.',
+      entradilla: 'I teach what I do every day: design, AI with judgement, content and video. For teams that want to do it better themselves.',
+      puerta: true,
+      cuando: 'When your team wants to learn to do it themselves.',
+      intro: 'Design, AI, content and video taught by someone who uses them every day.',
+      lista: ['Design and identity for non-designers', 'AI for creative work', 'Social media strategy and content', 'Short video editing', 'Creative workshops for schools and events'],
       secciones: [
-        { titulo: 'What I do', lista: ['Sewing and upcycling workshops with KIMBAO 999.', 'Creativity workshops for councils, schools and events.', 'Team training in social media, video and AI for creative work.'] },
+        { titulo: 'What I teach', lista: ['Graphic design and visual identity for non-designers.', 'AI for creative work: as a tool, not as the creator.', 'Strategy, scripts and content for Instagram and TikTok.', 'Short video editing, including on your phone.', 'Design tools (Figma, Adobe) and data-driven design.', 'Creative workshops for councils, schools and events.'] },
+        { titulo: 'Formats', lista: ['One-session hands-on workshop.', 'Multi-session course for teams.', 'In person in the Valencia region or online.'] },
       ],
     },
   ],
 };
 
-/** Las tres puertas de la home */
+/** Los servicios de la home y del menú */
 export const puertas = (lang: Idioma) => SERVICIOS[lang].filter((s) => s.puerta);
 
 /** Direcciones antiguas de servicios → nueva (para no romper enlaces ni Google) */
 export const ANTIGUOS: Record<Idioma, Record<string, string>> = {
-  es: { 'branding-etiquetas-bodegas': 'marcas', 'redes-sociales-bodegas-enoturismo': 'contenido', 'publicidad-seo-visibilidad-ia': 'consultoria' },
-  en: { 'winery-branding-wine-labels': 'brands', 'social-media-wineries-wine-tourism': 'content', 'advertising-seo-ai-visibility': 'consulting' },
+  es: { talleres: 'formacion', 'branding-etiquetas-bodegas': 'marcas', 'redes-sociales-bodegas-enoturismo': 'contenido', 'publicidad-seo-visibilidad-ia': 'consultoria' },
+  en: { workshops: 'training', 'winery-branding-wine-labels': 'brands', 'social-media-wineries-wine-tourism': 'content', 'advertising-seo-ai-visibility': 'consulting' },
 };
 
 export const TEXTOS_SERVICIO = {

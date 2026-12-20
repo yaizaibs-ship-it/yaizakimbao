@@ -37,6 +37,7 @@ const consultoria = SERVICIOS[lang].find((s) => s.clave === 'consultoria')!;
         <a class="puerta" href={url(lang, 'servicio', s.slug)} data-reveal data-cursor={tx.ui.ver}>
           <h2 class="puerta-h">{s.h1}</h2>
           <p class="puerta-intro">{s.intro}</p>
+          {s.cuando && <p class="puerta-cuando">{s.cuando}</p>}
           <ul class="puerta-lista">{s.lista?.map((x) => <li>{x}</li>)}</ul>
           <span class="enlace-color puerta-ver">{tx.ui.ver} {s.nombre} ›</span>
         </a>
@@ -154,9 +155,10 @@ const consultoria = SERVICIOS[lang].find((s) => s.clave === 'consultoria')!;
   @media (hover: hover) {
     .puerta:hover { transform: translateY(-4px) scale(1.005); box-shadow: 0 24px 60px -30px rgb(14 13 12 / 0.25); }
   }
-  .puerta-h { font-size: clamp(2.4rem, 1.4rem + 2.6vw, 4.2rem); font-weight: 500; letter-spacing: -0.05em; line-height: 0.95; }
+  .puerta-h { font-size: clamp(2rem, 1.2rem + 1.8vw, 3.2rem); font-weight: 500; letter-spacing: -0.05em; line-height: 0.95; }
   .puerta-intro { font-size: var(--t-base); line-height: 1.35; letter-spacing: -0.01em; }
-  .puerta-lista { display: grid; gap: 0.35rem; font-size: 0.9375rem; color: var(--color-gris); flex: 1; }
+  .puerta-cuando { font-size: var(--t-peque); color: var(--color-firma); }
+  .puerta-lista { display: grid; align-content: start; gap: 0.35rem; font-size: 0.9375rem; color: var(--color-gris); flex: 1; }
   .puerta-ver { font-size: var(--t-base); margin-top: 0.4rem; }
 
   /* ---------- 2b · Sectores (franja discreta) ---------- */
