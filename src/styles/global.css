@@ -104,6 +104,8 @@ html.pre-anim [data-reveal],
 html.pre-anim [data-split]:not([data-split-hecho]) { visibility: hidden; }
 
 /* ---------- Cursor propio ---------- */
+/* La posición la pone movimiento.ts. Al moverse rápido el punto se estira
+   (--estira / --aplana en la dirección --giro); quieto, respira despacio. */
 .cursor {
   position: fixed; left: 0; top: 0; z-index: 350;
   width: 96px; height: 96px; margin: -48px 0 0 -48px;
@@ -117,14 +119,26 @@ html.pre-anim [data-split]:not([data-split-hecho]) { visibility: hidden; }
   content: ''; position: absolute; inset: 0;
   border-radius: 50%;
   background: var(--color-firma);
+  rotate: var(--giro, 0deg);
+  scale: var(--estira, 1) var(--aplana, 1);
   transform: scale(0.125);
   transition: transform 0.35s var(--ease), background-color 0.3s var(--ease-ios);
 }
 .cursor.visible { opacity: 1; }
 .cursor.sobre-enlace::before { transform: scale(0.4167); background-color: rgb(229 0 126 / 0.25); }
 .cursor.grande::before { transform: scale(1); }
-.cursor span { position: relative; color: #fff; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; opacity: 0; transition: opacity 0.3s var(--ease-ios); }
+.cursor.quieto:not(.grande)::before { animation: cursor-respira 1.6s ease-in-out infinite; }
+@keyframes cursor-respira { 0%, 100% { scale: 1; } 50% { scale: 1.35; } }
+/* «Ver»: la palabra sube con efecto rodillo, como la frase del pie */
+.cursor span {
+  position: relative; display: block; overflow: hidden;
+  height: 1.2em; line-height: 1.2;
+  color: #fff; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em;
+  opacity: 0; transition: opacity 0.3s var(--ease-ios);
+}
+.cursor span b { display: block; font-weight: inherit; transform: translateY(110%); transition: transform 0.45s var(--ease) 0.05s; }
 .cursor.grande span { opacity: 1; }
+.cursor.grande span b { transform: none; }
 html.cursor-propio, html.cursor-propio * { cursor: none !important; }
 
 /* ---------- Texto dividido (revelado letra a letra) ---------- */

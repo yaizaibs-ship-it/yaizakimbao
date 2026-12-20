@@ -17,6 +17,7 @@
  *   data-desliza="-1|1"      → texto que se desplaza en horizontal con el scroll
  *   data-split="letras|palabras" → el texto se revela letra a letra / palabra a palabra
  *   data-cursor="Ver"        → el cursor se convierte en un círculo con ese texto
+ *   data-iman                → el botón se acerca al ratón y el cursor se pega a él
  *
  * Además: el fondo pasa de blanco a negro al hacer scroll (temaOscuro),
  * hay un cursor propio y una intro con contador en la primera visita.
@@ -325,10 +326,39 @@ function cursor(signal: AbortSignal) {
   if (!c || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   const etiqueta = c.querySelector<HTMLElement>('[data-cursor-texto]')!;
   document.documentElement.classList.add('cursor-propio');
-  const x = gsap.quickTo(c, 'x', { duration: 0.12, ease: 'power3' });
-  const y = gsap.quickTo(c, 'y', { duration: 0.12, ease: 'power3' });
-  window.addEventListener('pointermove', (e) => { x(e.clientX); y(e.clientY); c.classList.add('visible'); }, { signal });
-  document.addEventListener('pointerleave', () => c.classList.remove('visible'), { signal });
+
+  // Posición: el punto sigue al ratón casi pegado (igual de rápido que antes).
+  let tx = 0, ty = 0, x = 0, y = 0, estira = 1, angulo = 0, primera = true;
+  let iman: HTMLElement | null = null;
+  let quieto: ReturnType<typeof setTimeout> | undefined;
+
+  // Imán: los botones con data-iman se acercan un poco al ratón
+  // y el círculo se queda pegado a su centro.
+  const soltarIman = () => {
+    if (iman) iman.style.translate = '';
+    iman = null;
+  };
+
+  window.addEventListener(
+    'pointermove',
+    (e) => {
+      tx = e.clientX; ty = e.clientY;
+      if (primera) { x = tx; y = ty; primera = false; }
+      c.classList.add('visible');
+      // Respira: si el ratón se queda quieto un rato, el punto late despacio
+      c.classList.remove('quieto');
+      clearTimeout(quieto);
+      quieto = setTimeout(() => c.classList.add('quieto'), 1200);
+      if (iman) {
+        const r = iman.getBoundingClientRect();
+        const dx = tx - (r.left + r.width / 2);
+        const dy = ty - (r.top + r.height / 2);
+        iman.style.translate = `${(dx * 0.3).toFixed(1)}px ${(dy * 0.4).toFixed(1)}px`;
+      }
+    },
+    { signal },
+  );
+  document.addEventListener('pointerleave', () => { c.classList.remove('visible'); soltarIman(); }, { signal });
   document.addEventListener(
     'pointerover',
     (e) => {
@@ -337,10 +367,36 @@ function cursor(signal: AbortSignal) {
       const enlace = t.closest('a, button, [role="button"]');
       c.classList.toggle('grande', Boolean(ver));
       c.classList.toggle('sobre-enlace', !ver && Boolean(enlace));
-      etiqueta.textContent = ver ? ver.dataset.cursor || '' : '';
+      if (ver) etiqueta.textContent = ver.dataset.cursor || '';
+      const nuevoIman = ver ? null : t.closest<HTMLElement>('[data-iman]');
+      if (nuevoIman !== iman) { soltarIman(); iman = nuevoIman; }
     },
     { signal },
   );
+
+  const mueve = (_t: number, dt: number) => {
+    // Con imán, el círculo va al centro del botón (sin perder del todo el ratón)
+    let gx = tx, gy = ty;
+    if (iman) {
+      const r = iman.getBoundingClientRect();
+      gx = (r.left + r.width / 2) * 0.6 + tx * 0.4;
+      gy = (r.top + r.height / 2) * 0.6 + ty * 0.4;
+    }
+    const k = 1 - Math.pow(0.55, dt / 16.7);
+    const vx = (gx - x) * k, vy = (gy - y) * k;
+    x += vx; y += vy;
+    // Se estira: al moverse rápido se alarga en la dirección del movimiento
+    const velocidad = Math.hypot(vx, vy) / Math.max(dt / 16.7, 0.5);
+    const objetivo = c.classList.contains('grande') ? 1 : 1 + Math.min(velocidad / 30, 0.6);
+    estira += (objetivo - estira) * 0.25;
+    if (velocidad > 0.5) angulo = (Math.atan2(vy, vx) * 180) / Math.PI;
+    c.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+    c.style.setProperty('--giro', angulo.toFixed(1) + 'deg');
+    c.style.setProperty('--estira', estira.toFixed(3));
+    c.style.setProperty('--aplana', (1 / Math.sqrt(estira)).toFixed(3));
+  };
+  gsap.ticker.add(mueve);
+  signal.addEventListener('abort', () => { gsap.ticker.remove(mueve); clearTimeout(quieto); soltarIman(); });
 }
 
 /* ------------------------------------------------------------------ */
