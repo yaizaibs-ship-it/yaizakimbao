@@ -16,8 +16,8 @@ const es = {
         descripcion: 'Proyectos de Yaiza Kimbao: identidades de marca, brandbooks, campañas, redes y motion para marcas de moda, turismo y cultura.',
       },
       sobre: {
-        titulo: 'Sobre mí — Diseñadora visual y estratega',
-        descripcion: 'Soy Yaiza Ibáñez (Yaiza Kimbao): diseñadora visual con rigor de agencia y marcas propias. Trayectoria, herramientas, idiomas.',
+        titulo: 'Sobre mí — Creativa: de la idea a la pieza terminada',
+        descripcion: 'Soy Yaiza Ibáñez (Yaiza Kimbao), creativa: concepto, dirección de arte y producción en marca, contenido, vídeo, web y objetos. Trayectoria, herramientas, idiomas.',
       },
       contacto: {
         titulo: 'Contacto — Cuéntame tu proyecto',
@@ -177,10 +177,13 @@ const es = {
   sobre: {
     titulo: 'Sobre mí',
     entradilla:
-      'Soy Yaiza Ibáñez, aunque firmo como Yaiza Kimbao. Visual designer y estratega de comunicación: hago marcas y las hago moverse.',
+      'Pienso ideas y las acompaño hasta que existen.',
     bio: [
-      'Me muevo entre el diseño gráfico, el vídeo, la fotografía, la IA, el producto digital y el marketing: herramientas de una misma idea, que cada marca tenga una identidad sólida y una estrategia que la haga funcionar.',
-      'Aprendo rápido y pruebo todo lo nuevo: si mejora el impacto visual o la experiencia de quien está al otro lado, acaba en mi forma de trabajar.',
+      'Soy Yaiza Ibáñez, aunque firmo como Yaiza Kimbao. Soy creativa, y no de una sola cosa: una marca, un reel, un cartel, una web o un objeto que se enciende.',
+      'Mi trabajo empieza en el concepto y no se queda en el moodboard. Lo llevo al formato que toque y lo sigo en producción hasta que sale como se pensó.',
+      'He trabajado en agencia codo con codo con cuentas y producción, y he montado marcas propias desde cero. Por eso cuido que una idea se vea igual de bien en una etiqueta que en un reel o en un escaparate.',
+      'Pruebo lo nuevo pronto. Lo que mejora el resultado se queda y lo que solo hace ruido, no.',
+      'Y tengo manía con el detalle: la dirección de arte se nota en lo que no se ve (y en las costuras).',
     ],
     trayectoriaTitulo: 'Trayectoria',
     trayectoria: [

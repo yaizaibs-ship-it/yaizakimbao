@@ -16,8 +16,8 @@ const en: Textos = {
         descripcion: 'Work by Yaiza Kimbao: brand identities, brandbooks, campaigns, social media and motion for fashion, tourism and culture brands.',
       },
       sobre: {
-        titulo: 'About — Visual designer and strategist',
-        descripcion: 'I’m Yaiza Ibáñez (Yaiza Kimbao): a visual designer with agency rigour and brands of my own. Background, tools, languages.',
+        titulo: 'About — Creative: from idea to finished piece',
+        descripcion: 'I’m Yaiza Ibáñez (Yaiza Kimbao), a creative: concept, art direction and production across brand, content, video, web and objects. Background, tools, languages.',
       },
       contacto: {
         titulo: 'Contact — Tell me about your project',
@@ -171,10 +171,13 @@ const en: Textos = {
   sobre: {
     titulo: 'About',
     entradilla:
-      'I’m Yaiza Ibáñez, though I sign my work as Yaiza Kimbao. Visual designer and communication strategist: I make brands, and I make them move.',
+      'I come up with ideas and see them through until they exist.',
     bio: [
-      'I move between graphic design, video, photography, AI, digital product and marketing: tools for one idea, giving every brand a solid identity and a strategy that makes it work.',
-      'I learn fast and try everything new: if it sharpens the visual impact or the experience of whoever is on the other side, it ends up in how I work.',
+      'I’m Yaiza Ibáñez, though I sign my work as Yaiza Kimbao. I’m a creative, and not for just one thing: a brand, a reel, a poster, a website or an object that lights up.',
+      'My work starts with the concept and doesn’t stop at the moodboard. I take it into whatever format it needs and follow it through production until it comes out as intended.',
+      'I’ve worked in agencies side by side with accounts and production, and I’ve built my own brands from scratch. So I make sure an idea looks just as good on a label as in a reel or a shop window.',
+      'I try new things early. What improves the result stays; what just makes noise doesn’t.',
+      'And I’m picky about detail: art direction shows in what you don’t see (and in the seams).',
     ],
     trayectoriaTitulo: 'Experience',
     trayectoria: [
