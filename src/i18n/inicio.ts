@@ -12,7 +12,7 @@ export const INICIO = {
       'Estudio creativo en Valencia para turismo, eventos y moda: identidad visual, edición de vídeo y reels, contenido para Instagram y TikTok y objetos tech.',
     hero: {
       titular: 'Diseño, contenido y objetos tech.',
-      sub: 'Estudio creativo de Yaiza Kimbao para turismo, eventos y moda. Diseño identidades, edito vídeos que se ven hasta el final y fabrico cosas que se encienden. La IA produce; el criterio lo pongo yo.',
+      sub: 'Estudio creativo de Yaiza Kimbao.',
       verTrabajos: 'Ver trabajos',
     },
     sectores: {
@@ -50,7 +50,7 @@ export const INICIO = {
       'Creative studio in Valencia, Spain, for tourism, events and fashion: visual identity, video and reel editing, Instagram and TikTok content and tech objects.',
     hero: {
       titular: 'Design, content and tech objects.',
-      sub: 'Creative studio by Yaiza Kimbao for tourism, events and fashion. I design identities, edit videos people watch to the end and build things that light up. AI does the production; the judgement is mine.',
+      sub: 'Creative studio by Yaiza Kimbao.',
       verTrabajos: 'See work',
     },
     sectores: {
