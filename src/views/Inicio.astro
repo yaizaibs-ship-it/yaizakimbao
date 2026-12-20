@@ -4,6 +4,7 @@ import Tarjeta from '../components/Tarjeta.astro';
 import Marcas from '../components/Marcas.astro';
 import Reel from '../components/Reel.astro';
 import BotonProyecto from '../components/BotonProyecto.astro';
+import TiraTrabajos from '../components/TiraTrabajos.astro';
 import { t, url, otroIdioma, type Idioma } from '../i18n';
 import { INICIO } from '../i18n/inicio';
 import { REELS } from '../i18n/reels';
@@ -29,6 +30,8 @@ const consultoria = SERVICIOS[lang].find((s) => s.clave === 'consultoria')!;
       <a class="enlace-color hero-link" href="#trabajos">{h.hero.verTrabajos} ›</a>
     </div>
   </section>
+
+  <TiraTrabajos lang={lang} />
 
   <!-- 2 · Servicios: lista desplegable (pulsa para abrir) -->
   <section class="puertas margen" aria-label={tx.ui.nav.trabajo}>
