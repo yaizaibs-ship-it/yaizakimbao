@@ -29,8 +29,8 @@ export const INICIO = {
       sub: 'Los que tienen proceso que contar. El resto vive en Instagram, que para eso existe.',
     },
     circula: {
-      titulo: 'Lo que ya circula.',
-      sub: 'Reels con números de verdad. Datos de Instagram, diciembre de 2026.',
+      titulo: 'Contenido publicado.',
+      sub: 'Reels con buenos resultados. Datos de Instagram y TikTok.',
       ver: 'Ver en Instagram',
     },
     formas: {
@@ -67,8 +67,8 @@ export const INICIO = {
       sub: 'The projects with a process worth telling. The rest lives on Instagram.',
     },
     circula: {
-      titulo: 'Already out there.',
-      sub: 'Reels with real numbers. Instagram data, December 2026.',
+      titulo: 'Published content.',
+      sub: 'Reels that performed well. Instagram and TikTok data.',
       ver: 'See on Instagram',
     },
     formas: {
