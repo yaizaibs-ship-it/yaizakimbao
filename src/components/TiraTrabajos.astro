@@ -120,13 +120,13 @@ const loop = [
     yk-work-reel {
       --alto-fotograma: min(40svh, 90vw);
       --velocidad: .7;
-      --aire-abajo: calc(clamp(4.5rem, 12svh, 7rem) + env(safe-area-inset-bottom, 0px));
+      --aire-abajo: calc(clamp(3.75rem, 9.5svh, 6rem) + env(safe-area-inset-bottom, 0px));
     }
   }
   @media (max-width: 600px) and (prefers-reduced-motion: no-preference) {
     /* En móvil la tira va pegada a la portada y deja aire abajo */
     yk-work-reel[data-active] .tira-escena { justify-content: flex-start; }
-    yk-work-reel[data-active] .tira-ventana { padding-block: 0 .6rem; margin-top: -.6rem; }
+    yk-work-reel[data-active] .tira-ventana { padding-block: 1.4rem .6rem; }
     yk-work-reel[data-active] :global(.hero) { padding-bottom: 0; }
     yk-work-reel[data-active] .tira-fotogramas { padding-block: 8px; }
   }
