@@ -1,7 +1,7 @@
 ---
 import { t, url, type Idioma, type ClaveRuta } from '../i18n';
 import { CONTACTO } from '../i18n/comun';
-import { SERVICIOS } from '../i18n/servicios';
+import { SERVICIOS, TEXTOS_SERVICIO } from '../i18n/servicios';
 
 interface Props {
   lang: Idioma;
@@ -12,13 +12,16 @@ interface Props {
 const { lang, actual, urlOtroIdioma } = Astro.props;
 const tx = t(lang);
 const servicios = SERVICIOS[lang].filter((s) => s.puerta);
-const nav: { clave: ClaveRuta; texto: string; href: string; slug?: string }[] = [
-  ...servicios.map((s) => ({ clave: 'servicio' as ClaveRuta, texto: s.nombre, href: url(lang, 'servicio', s.slug), slug: s.slug })),
+const textoServicios = TEXTOS_SERVICIO[lang].etiqueta;
+const enServicio = actual === 'servicio';
+// Los seis servicios van juntos en el desplegable «Servicios»; el resto, directos
+const nav: { clave: ClaveRuta; texto: string; href: string }[] = [
   { clave: 'trabajo', texto: tx.ui.nav.trabajo, href: url(lang, 'trabajo') },
   { clave: 'sobre', texto: tx.ui.nav.sobre, href: url(lang, 'sobre') },
   { clave: 'contacto', texto: tx.ui.nav.contacto, href: url(lang, 'contacto') },
 ];
-const esActualN = (n: { clave: ClaveRuta; href: string }) => (n.clave === 'servicio' ? Astro.url.pathname === n.href : n.clave === actual || (actual === 'proyecto' && n.clave === 'trabajo'));
+const esActualN = (n: { clave: ClaveRuta; href: string }) => n.clave === actual || (actual === 'proyecto' && n.clave === 'trabajo');
+const esServicioActual = (slug: string) => Astro.url.pathname === url(lang, 'servicio', slug);
 const urlEs = lang === 'es' ? Astro.url.pathname : urlOtroIdioma;
 const urlEn = lang === 'en' ? Astro.url.pathname : urlOtroIdioma;
 // Texto del logo circular (como el sello de Fuego)
@@ -36,6 +39,11 @@ const sello = `${CONTACTO.firma} · ${tx.inicio.etiquetas[0]} · `.toUpperCase()
 
   <nav class="nav mini" aria-label="Principal">
     <ul>
+      <li class="nav-servicios" data-servicios>
+        <button type="button" class="enlace nav-boton" aria-expanded="false" aria-controls="panel-servicios" aria-current={enServicio ? 'page' : undefined} data-servicios-boton>
+          {textoServicios}<span class="flechita" aria-hidden="true"></span>
+        </button>
+      </li>
       {
         nav.map((n) => (
           <li>
@@ -60,9 +68,41 @@ const sello = `${CONTACTO.firma} · ${tx.inicio.etiquetas[0]} · `.toUpperCase()
   </button>
 </header>
 
+<!-- Desplegable de servicios (ordenador). Se abre al pasar el ratón o al pulsar «Servicios» -->
+<div class="panel-servicios" id="panel-servicios" data-panel-servicios aria-label={textoServicios} inert>
+  <ul class="panel-lista margen">
+    {
+      servicios.map((s, i) => (
+        <li style={`--i:${i}`}>
+          <a href={url(lang, 'servicio', s.slug)} aria-current={esServicioActual(s.slug) ? 'page' : undefined}>
+            <span class="mini gris">({String(i + 1).padStart(2, '0')})</span>
+            <span class="panel-nombre">{s.nombre}</span>
+            {s.cuando && <span class="panel-cuando">{s.cuando}</span>}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</div>
+<div class="velo-servicios" data-velo-servicios aria-hidden="true"></div>
+
 <div class="menu-movil" id="menu-movil" data-menu-movil hidden>
   <nav aria-label="Principal (móvil)">
     <ul>
+      <li class="movil-servicios" data-movil-servicios>
+        <button type="button" class="movil-boton" aria-expanded={enServicio ? 'true' : 'false'} aria-controls="movil-lista-servicios" data-movil-servicios-boton>
+          {textoServicios}.<span class="flechita" aria-hidden="true"></span>
+        </button>
+        <div class="movil-plegable" id="movil-lista-servicios">
+          <div>
+            <ul class="movil-sub">
+              {servicios.map((s) => (
+                <li><a href={url(lang, 'servicio', s.slug)} aria-current={esServicioActual(s.slug) ? 'page' : undefined}>{s.nombre}</a></li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </li>
       {
         nav.map((n) => (
           <li>
@@ -83,6 +123,54 @@ const sello = `${CONTACTO.firma} · ${tx.inicio.etiquetas[0]} · `.toUpperCase()
     <a class="enlace-color" href={`mailto:${CONTACTO.email}`}>{CONTACTO.email} →</a>
   </div>
 </div>
+
+<script>
+  // Desplegable «Servicios»: abre al pasar el ratón (con una pequeña espera al salir) o al pulsar.
+  let controlador: AbortController | undefined;
+  function iniciarServicios() {
+    controlador?.abort();
+    controlador = new AbortController();
+    const { signal } = controlador;
+    const zona = document.querySelector<HTMLElement>('[data-servicios]');
+    const boton = document.querySelector<HTMLButtonElement>('[data-servicios-boton]');
+    const panel = document.querySelector<HTMLElement>('[data-panel-servicios]');
+    const velo = document.querySelector<HTMLElement>('[data-velo-servicios]');
+    if (zona && boton && panel && velo) {
+      let espera: number | undefined;
+      const abrir = (si: boolean) => {
+        window.clearTimeout(espera);
+        panel.classList.toggle('abierto', si);
+        velo.classList.toggle('abierto', si);
+        boton.setAttribute('aria-expanded', String(si));
+        panel.inert = !si;
+      };
+      const cerrarLuego = () => { window.clearTimeout(espera); espera = window.setTimeout(() => abrir(false), 220); };
+      const conRaton = matchMedia('(hover: hover)').matches;
+      if (conRaton) {
+        [zona, panel].forEach((el) => {
+          el.addEventListener('pointerenter', () => abrir(true), { signal });
+          el.addEventListener('pointerleave', cerrarLuego, { signal });
+        });
+      }
+      boton.addEventListener('click', () => abrir(boton.getAttribute('aria-expanded') !== 'true'), { signal });
+      velo.addEventListener('click', () => abrir(false), { signal });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && boton.getAttribute('aria-expanded') === 'true') { abrir(false); boton.focus(); }
+      }, { signal });
+      panel.addEventListener('focusout', (e) => {
+        const destino = e.relatedTarget as Node | null;
+        if (!destino || (!panel.contains(destino) && destino !== boton)) abrir(false);
+      }, { signal });
+      document.addEventListener('astro:before-swap', () => abrir(false), { signal });
+    }
+    // Menú del móvil: «Servicios» se despliega dentro
+    const botonMovil = document.querySelector<HTMLButtonElement>('[data-movil-servicios-boton]');
+    botonMovil?.addEventListener('click', () => {
+      botonMovil.setAttribute('aria-expanded', String(botonMovil.getAttribute('aria-expanded') !== 'true'));
+    }, { signal });
+  }
+  document.addEventListener('astro:page-load', iniciarServicios);
+</script>
 
 <style>
   .cabecera {
@@ -126,7 +214,58 @@ const sello = `${CONTACTO.firma} · ${tx.inicio.etiquetas[0]} · `.toUpperCase()
     gap: 1.5rem;
     padding-top: 0.6rem;
   }
-  .nav a { display: inline-block; }
+  .nav a, .nav-boton { display: inline-block; }
+  .nav-boton { font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 0.45em; }
+  .flechita {
+    width: 0.42em; height: 0.42em;
+    border-right: 1px solid currentColor; border-bottom: 1px solid currentColor;
+    transform: translateY(-0.15em) rotate(45deg);
+    transition: transform 0.5s var(--ease-ios);
+  }
+  [aria-expanded='true'] > .flechita { transform: translateY(0.1em) rotate(-135deg); }
+
+  /* ---- Desplegable de servicios (ordenador): baja como una hoja, sin golpes ---- */
+  .panel-servicios {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 98;
+    padding: calc(var(--cabecera) + 1.5rem + var(--seguro-arriba)) 0 2.5rem;
+    background: var(--color-fondo);
+    color: var(--color-tinta);
+    border-bottom: 1px solid var(--color-linea);
+    clip-path: inset(0 0 100% 0);
+    visibility: hidden;
+    transition: clip-path 0.6s var(--ease-ios), visibility 0s linear 0.6s, background-color 0.6s;
+  }
+  .panel-servicios.abierto {
+    clip-path: inset(0 0 0 0);
+    visibility: visible;
+    transition: clip-path 0.6s var(--ease-ios), visibility 0s, background-color 0.6s;
+  }
+  .panel-lista { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem var(--hueco); }
+  .panel-lista li {
+    opacity: 0;
+    transform: translateY(0.8rem);
+    transition: opacity 0.35s var(--ease-ios), transform 0.5s var(--ease-ios);
+  }
+  .abierto .panel-lista li {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.6s var(--ease-ios) calc(0.12s + var(--i) * 0.04s), transform 0.8s var(--ease-ios) calc(0.12s + var(--i) * 0.04s);
+  }
+  .panel-lista a { display: grid; gap: 0.45rem; padding-top: 1rem; border-top: 1px solid var(--color-linea); }
+  .panel-nombre { font-size: var(--t-medio); font-weight: 500; letter-spacing: -0.035em; line-height: 1; transition: color 0.3s; }
+  .panel-cuando { font-size: var(--t-peque); color: var(--color-gris); line-height: 1.35; max-width: 30ch; }
+  .panel-lista a:hover .panel-nombre, .panel-lista a:focus-visible .panel-nombre, .panel-lista a[aria-current='page'] .panel-nombre { color: var(--color-firma); }
+  /* Velo suave sobre la página mientras el desplegable está abierto */
+  .velo-servicios {
+    position: fixed; inset: 0; z-index: 97;
+    background: rgb(14 13 12 / 0.18);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.5s var(--ease-ios);
+  }
+  .velo-servicios.abierto { opacity: 1; pointer-events: auto; }
   .idiomas {
     display: flex;
     gap: 0.4rem;
@@ -161,12 +300,25 @@ const sello = `${CONTACTO.firma} · ${tx.inicio.etiquetas[0]} · `.toUpperCase()
     letter-spacing: -0.055em;
   }
   .menu-movil li a[aria-current='page'] { color: var(--color-firma); }
+  .movil-boton {
+    display: flex; align-items: center; gap: 0.25em;
+    font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left;
+    font-size: clamp(3rem, 15vw, 5.5rem); font-weight: 500; line-height: 0.95; letter-spacing: -0.055em;
+  }
+  .movil-boton .flechita { width: 0.18em; height: 0.18em; border-width: 0 2px 2px 0; }
+  /* Plegable: se abre deslizando (sin saltos) */
+  .movil-plegable { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.55s var(--ease-ios); }
+  .movil-plegable > div { overflow: hidden; }
+  [aria-expanded='true'] + .movil-plegable { grid-template-rows: 1fr; }
+  .menu-movil .movil-sub { gap: 0.35rem; padding: 0.9rem 0 1.1rem 0.15rem; }
+  .menu-movil .movil-sub a { font-size: clamp(1.5rem, 7vw, 2.2rem); letter-spacing: -0.04em; line-height: 1.05; opacity: 0.85; }
   .menu-pie { display: flex; justify-content: space-between; align-items: center; }
   .idiomas--grande { font-size: 1rem; }
 
   @media (max-width: 860px) {
     .cabecera { grid-template-columns: auto 1fr auto; gap: 1rem; }
     .nav { display: none; }
+    .panel-servicios, .velo-servicios { display: none; }
     .sello { width: 3.8rem; }
     .idiomas { justify-self: end; }
     .boton-menu {
@@ -176,5 +328,6 @@ const sello = `${CONTACTO.firma} · ${tx.inicio.etiquetas[0]} · `.toUpperCase()
   }
   @media (prefers-reduced-motion: reduce) {
     .sello svg { animation: none; }
+    .panel-servicios, .panel-servicios.abierto, .panel-lista li, .abierto .panel-lista li, .movil-plegable { transition-duration: 0.01s; transition-delay: 0s; }
   }
 </style>

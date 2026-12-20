@@ -3,9 +3,13 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 
 export type Articulo = CollectionEntry<'blog'>;
 
-export async function getArticulos(): Promise<Articulo[]> {
-  const todos = await getCollection('blog', (a) => !a.data.borrador);
-  return todos.sort((a, b) => b.data.fecha.getTime() - a.data.fecha.getTime());
+let cache: Promise<Articulo[]> | undefined;
+export function getArticulos(): Promise<Articulo[]> {
+  // Se calcula una vez por publicación (el pie lo pide en cada página)
+  cache ??= getCollection('blog', (a) => !a.data.borrador).then((todos) =>
+    todos.sort((a, b) => b.data.fecha.getTime() - a.data.fecha.getTime()),
+  );
+  return cache;
 }
 
 /** Minutos de lectura aproximados (200 palabras por minuto) */
