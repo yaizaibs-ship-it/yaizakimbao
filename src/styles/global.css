@@ -137,6 +137,8 @@ html.pre-anim [data-split]:not([data-split-hecho]) { visibility: hidden; }
   opacity: 0; transition: opacity 0.3s var(--ease-ios);
 }
 .cursor span b { display: block; font-weight: inherit; transform: translateY(110%); transition: transform 0.45s var(--ease) 0.05s; }
+/* Sobre las tarjetas de servicios (que se tiñen de magenta), el cursor pasa a blanco */
+.cursor.sobre-color::before { background-color: #fff; }
 .cursor.grande span { opacity: 1; }
 .cursor.grande span b { transform: none; }
 html.cursor-propio, html.cursor-propio * { cursor: none !important; }

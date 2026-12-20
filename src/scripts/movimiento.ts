@@ -370,6 +370,7 @@ function cursor(signal: AbortSignal) {
       if (ver) etiqueta.textContent = ver.dataset.cursor || '';
       const nuevoIman = ver ? null : t.closest<HTMLElement>('[data-iman]');
       if (nuevoIman !== iman) { soltarIman(); iman = nuevoIman; }
+      c.classList.toggle('sobre-color', Boolean(t.closest('.puerta-sum')));
     },
     { signal },
   );

@@ -135,6 +135,17 @@ const consultoria = SERVICIOS[lang].find((s) => s.clave === 'consultoria')!;
   for (const d of document.querySelectorAll<HTMLDetailsElement>('[data-puerta]')) {
     d.addEventListener('toggle', () => setTimeout(() => window.dispatchEvent(new Event('resize')), 600));
   }
+
+  // La tarjeta se tiñe de magenta desde el punto por donde entra el ratón
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    for (const sum of document.querySelectorAll<HTMLElement>('.puerta-sum')) {
+      sum.addEventListener('pointerenter', (e) => {
+        const r = sum.getBoundingClientRect();
+        sum.style.setProperty('--luz-x', `${e.clientX - r.left}px`);
+        sum.style.setProperty('--luz-y', `${e.clientY - r.top}px`);
+      }, { passive: true });
+    }
+  }
 </script>
 
 <style>
@@ -175,12 +186,45 @@ const consultoria = SERVICIOS[lang].find((s) => s.clave === 'consultoria')!;
     border-radius: inherit;
     transition: background 0.3s var(--ease-ios), transform 0.3s var(--ease-ios);
     user-select: none;
+    position: relative;
+    isolation: isolate;
+  }
+  /*
+    Al pasar el ratón, la tarjeta se tiñe de magenta como una mancha de tinta:
+    nace en el punto por donde entra el cursor (--luz-x / --luz-y, lo pone el
+    script), con el borde difuminado, y se extiende despacio y sin tirones.
+    · Velocidad: --tinta-dura · Curva: --tinta-curva
+  */
+  .puerta { --tinta-dura: 1.3s; --tinta-curva: cubic-bezier(0.4, 0, 0.15, 1); transition: box-shadow 0.8s var(--tinta-curva), transform 0.8s var(--tinta-curva), background 0.3s; }
+  .puerta-sum { overflow: hidden; }
+  .puerta-sum::before {
+    content: "";
+    position: absolute;
+    left: var(--luz-x, 50%);
+    top: var(--luz-y, 50%);
+    z-index: -1;
+    width: 440%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle closest-side, var(--color-firma) 62%, rgb(229 0 126 / 0.5) 80%, rgb(229 0 126 / 0) 100%);
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+    transition: transform var(--tinta-dura) var(--tinta-curva), opacity calc(var(--tinta-dura) * 0.6) var(--tinta-curva);
+    pointer-events: none;
+  }
+  .puerta-sum .puerta-h, .puerta-sum .puerta-cuando { transition: color 0.7s var(--tinta-curva); }
+  .puerta-sum .puerta-mas { transition: background 0.7s var(--tinta-curva), color 0.7s var(--tinta-curva), transform 0.5s var(--ease-ios), border-color 0.7s var(--tinta-curva); }
+  @media (hover: hover) and (pointer: fine) {
+    .puerta:has(> .puerta-sum:hover) { transform: translateY(-3px); box-shadow: 0 24px 50px -30px rgb(229 0 126 / 0.45); }
+    .puerta-sum:hover::before { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    .puerta-sum:hover .puerta-h, .puerta-sum:hover .puerta-cuando { color: #fff; transition-delay: 0.08s; }
+    .puerta-sum:hover .puerta-mas, .puerta[open] .puerta-sum:hover .puerta-mas { background: #fff; border-color: #fff; color: var(--color-firma); transition-delay: 0.08s; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .puerta-sum::before { transition: opacity 0.3s; transform: translate(-50%, -50%) scale(1); }
+    .puerta:has(> .puerta-sum:hover) { transform: none; }
   }
   .puerta-sum::-webkit-details-marker { display: none; }
-  @media (hover: hover) {
-    .puerta-sum:hover { background: rgb(229 0 126 / 0.06); }
-    .puerta-sum:hover .puerta-mas { background: var(--color-firma); color: #fff; }
-  }
   .puerta-sum:active { transform: scale(0.995); background: rgb(229 0 126 / 0.1); }
   .puerta-sum:focus-visible { outline: 2px solid var(--color-firma); outline-offset: 2px; }
   .puerta[open] { box-shadow: 0 20px 60px -34px rgb(14 13 12 / 0.3); }
@@ -203,15 +247,15 @@ const consultoria = SERVICIOS[lang].find((s) => s.clave === 'consultoria')!;
   .puerta-mas::after { rotate: 90deg; }
   .puerta[open] .puerta-mas { transform: rotate(45deg); background: var(--color-firma); border-color: var(--color-firma); color: #fff; }
   /* Apertura suave */
-  .puerta-cuerpo { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.55s var(--ease-ios); }
+  .puerta-cuerpo { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.8s var(--tinta-curva); }
   .puerta[open] .puerta-cuerpo { grid-template-rows: 1fr; }
   .puerta-dentro {
     overflow: hidden; min-height: 0;
     display: grid; grid-template-columns: 1fr; gap: 1rem;
     padding-inline: clamp(1.3rem, 2vw, 1.9rem);
   }
-  .puerta[open] .puerta-dentro { padding-bottom: clamp(1.2rem, 2vw, 1.8rem); animation: puerta-abre 0.55s var(--ease-ios) both; }
-  @keyframes puerta-abre { from { opacity: 0; transform: translateY(-0.6rem); } to { opacity: 1; transform: none; } }
+  .puerta[open] .puerta-dentro { padding-bottom: clamp(1.2rem, 2vw, 1.8rem); animation: puerta-abre 0.9s var(--tinta-curva) 0.1s both; }
+  @keyframes puerta-abre { from { opacity: 0; transform: translateY(-0.4rem); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
   .puerta-intro { font-size: var(--t-base); line-height: 1.4; }
   .puerta-lista { display: grid; align-content: start; gap: 0.35rem; font-size: 0.9375rem; color: var(--color-gris); }
   .puerta-ver { align-self: end; font-size: var(--t-base); color: var(--color-firma); white-space: nowrap; }
