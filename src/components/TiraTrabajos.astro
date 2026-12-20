@@ -46,6 +46,7 @@ const loop = [
   <yk-work-reel aria-label={lang === 'es' ? 'Un vistazo a mi trabajo' : 'A glimpse of my work'} role="region"
     style={`--n: ${images.length}`} data-copias={copies}>
     <div class="tira-escena">
+      <div class="tira-aura" aria-hidden="true"><span class="tira-rosa"></span><img alt="" /><img alt="" /></div>
       <slot />
       <div class="tira-ventana" tabindex="0">
         <ul class="tira-fotogramas" role="list">
@@ -111,7 +112,64 @@ const loop = [
     background: var(--color-linea);
   }
   /* La portada (título, subtítulo y botones) va dentro, en la misma pantalla */
-  .tira-escena { display: flex; flex-direction: column; }
+  .tira-escena { display: flex; flex-direction: column; position: relative; isolation: isolate; }
+  .tira-escena > :global(:not(.tira-aura)) { position: relative; z-index: 1; }
+
+  /*
+    DIFUMINADO ROSA + HALO DE COLOR
+    · .tira-rosa: nube de magenta arriba, respira despacio y sigue un poco al ratón.
+    · img: copia muy desenfocada de la foto central; tiñe el fondo y cambia con un fundido.
+    · Intensidad: opacity de .tira-rosa y de .tira-aura img.visible
+  */
+  .tira-aura { display: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    yk-work-reel[data-active] .tira-aura {
+      display: block;
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .tira-rosa {
+      position: absolute;
+      left: 50%;
+      top: -24%;
+      width: min(110vw, 1300px);
+      height: 42%;
+      translate: -50% 0;
+      border-radius: 50%;
+      background:
+        radial-gradient(closest-side at 32% 55%, rgb(229 0 126 / .22), transparent),
+        radial-gradient(closest-side at 70% 45%, rgb(255 120 190 / .28), transparent);
+      filter: blur(40px);
+      transform: translate3d(var(--rosa-x, 0px), var(--rosa-y, 0px), 0);
+      animation: respira 9s var(--ease-in-out) infinite alternate;
+    }
+    @keyframes respira {
+      from { scale: 1; opacity: .85; }
+      to { scale: 1.12 1.18; opacity: 1; }
+    }
+    .tira-aura img {
+      position: absolute;
+      left: 50%;
+      top: 64%;
+      width: min(80vw, 1000px);
+      height: 70%;
+      object-fit: cover;
+      translate: -50% -50%;
+      filter: blur(90px) saturate(1.5);
+      opacity: 0;
+      transition: opacity 1.2s var(--ease-in-out);
+      transform: translate3d(var(--aura-x, 0px), var(--aura-y, 0px), 0);
+    }
+    .tira-aura img.visible { opacity: .22; }
+    body.oscuro .tira-aura img.visible { opacity: .5; }
+  }
+  @media (prefers-reduced-motion: no-preference) and (max-width: 600px) {
+    .tira-aura img { width: 140vw; height: 70%; filter: blur(60px) saturate(1.5); }
+    .tira-rosa { width: 160vw; top: -18%; height: 34%; filter: blur(30px); }
+  }
   .tira-marcas { display: flex; justify-content: center; gap: 4px; margin: 3px var(--margen) 0; }
   .tira-marca { width: 12px; min-width: 0; height: 2px; border-radius: 1px; background: var(--color-linea); transition: background .3s; }
   .tira-marca.activa { background: var(--color-firma); }
@@ -150,8 +208,12 @@ const loop = [
       transform: translate3d(var(--desplazamiento, 0px), 0, 0);
       will-change: transform;
     }
+    /* Profundidad con el ratón: el título se mueve un poco al revés que las fotos */
+    yk-work-reel[data-active] .tira-aura + :global(*) {
+      transform: translate3d(var(--titulo-x, 0px), var(--titulo-y, 0px), 0);
+    }
     yk-work-reel[data-active] .tira-fotograma {
-      transform: translate3d(0, var(--arco, 0px), 0) rotate(var(--giro, 0deg)) skewX(var(--inercia, 0deg)) scale(var(--escala, 1));
+      transform: translate3d(var(--raton-x, 0px), calc(var(--arco, 0px) + var(--raton-y, 0px)), 0) rotate(var(--giro, 0deg)) skewX(var(--inercia, 0deg)) scale(var(--escala, 1));
       opacity: var(--luz, 1);
       will-change: transform, opacity;
     }
@@ -173,7 +235,9 @@ const loop = [
       const copies = Number(this.dataset.copias) || 0;
       const total = frames.length - copies * 2 - 1; // fotos reales
       const marks = [...this.querySelectorAll<HTMLElement>('.tira-marca')];
-              if (!scene || !viewport || !track || !frames.length) return;
+      const auras = [...this.querySelectorAll<HTMLImageElement>('.tira-aura img')];
+      const hero = this.querySelector<HTMLElement>('.tira-aura + *');
+      if (!scene || !viewport || !track || !frames.length) return;
 
       this.controller = new AbortController();
       const { signal } = this.controller;
@@ -212,13 +276,72 @@ const loop = [
       };
 
       let ready = false; // no vibrar al cargar la página
+
+      // Halo de color: la foto central, muy desenfocada, cambia con un fundido
+      let auraIndex = -1;
+      let auraTimer = 0;
+      const updateAura = (index: number) => {
+        if (!auras.length || index === auraIndex) return;
+        auraIndex = index;
+        clearTimeout(auraTimer);
+        // Espera a que la foto se quede un momento en el centro (sin parpadeos al pasar rápido)
+        auraTimer = window.setTimeout(() => {
+          const img = frames[copies + index]?.querySelector('img');
+          const src = img?.currentSrc || img?.src;
+          if (!src) return;
+          const [front, back] = auras[0].classList.contains('visible') ? auras : [auras[1], auras[0]];
+          if (front.src === src) return;
+          back.src = src;
+          back.classList.add('visible');
+          front.classList.remove('visible');
+        }, 120);
+      };
+
       const setActive = (index: number) => {
+        updateAura(index);
         if (index === active) return;
         marks[active]?.classList.remove('activa');
         marks[index]?.classList.add('activa');
         active = index;
         if (ready) tick();
       };
+
+      // Profundidad con el ratón: cada foto está a una «distancia» distinta
+      // y se mueve más o menos; el título y el halo se mueven al revés.
+      // Solo con ratón (en el móvil no hay nada que seguir).
+      const depths = frames.map((_, i) => [.35, 1, .6, .85, .45, .75][i % 6]);
+      const pointer = { x: 0, y: 0, tx: 0, ty: 0, raf: 0 };
+      const fine = matchMedia('(hover: hover) and (pointer: fine)');
+      const drift = () => {
+        pointer.x += (pointer.tx - pointer.x) * .07;
+        pointer.y += (pointer.ty - pointer.y) * .07;
+        const near = Math.abs(pointer.tx - pointer.x) < .001 && Math.abs(pointer.ty - pointer.y) < .001;
+        if (near) { pointer.x = pointer.tx; pointer.y = pointer.ty; }
+        const range = Math.min(40, window.innerWidth * .028);
+        frames.forEach((frame, i) => {
+          frame.style.setProperty('--raton-x', (pointer.x * range * depths[i]).toFixed(2) + 'px');
+          frame.style.setProperty('--raton-y', (pointer.y * range * .6 * depths[i]).toFixed(2) + 'px');
+        });
+        hero?.style.setProperty('--titulo-x', (-pointer.x * range * .25).toFixed(2) + 'px');
+        hero?.style.setProperty('--titulo-y', (-pointer.y * range * .2).toFixed(2) + 'px');
+        scene.style.setProperty('--aura-x', (-pointer.x * range * 1.5).toFixed(2) + 'px');
+        scene.style.setProperty('--aura-y', (-pointer.y * range * 1).toFixed(2) + 'px');
+        scene.style.setProperty('--rosa-x', (pointer.x * range * 2.5).toFixed(2) + 'px');
+        scene.style.setProperty('--rosa-y', (pointer.y * range * 1.2).toFixed(2) + 'px');
+        pointer.raf = near ? 0 : requestAnimationFrame(drift);
+      };
+      const onPointer = (e: PointerEvent) => {
+        if (!fine.matches || !motion.matches || e.pointerType !== 'mouse') return;
+        pointer.tx = clamp(e.clientX / window.innerWidth * 2 - 1, -1, 1);
+        pointer.ty = clamp(e.clientY / window.innerHeight * 2 - 1, -1, 1);
+        if (!pointer.raf) pointer.raf = requestAnimationFrame(drift);
+      };
+      window.addEventListener('pointermove', onPointer, { passive: true, signal });
+      document.documentElement.addEventListener('pointerleave', () => {
+        pointer.tx = 0; pointer.ty = 0;
+        if (!pointer.raf) pointer.raf = requestAnimationFrame(drift);
+      }, { signal });
+      signal.addEventListener('abort', () => { cancelAnimationFrame(pointer.raf); clearTimeout(auraTimer); });
 
       const paint = () => {
         this.scheduled = 0;
@@ -257,7 +380,7 @@ const loop = [
           frame.style.setProperty('--escala', (.86 + .14 * focus).toFixed(4));
           frame.style.setProperty('--arco', (a * a * 1.2).toFixed(2) + 'px');
           frame.style.setProperty('--giro', (clamp(d, -4, 4) * .3).toFixed(3) + 'deg');
-          frame.style.setProperty('--luz', (.5 + .5 * focus).toFixed(3));
+          frame.style.setProperty('--luz', (.72 + .28 * focus).toFixed(3));
           frame.style.setProperty('--inercia', skew.toFixed(3) + 'deg');
         });
         setActive(((Math.round(position) - copies) % total + total) % total);
@@ -276,7 +399,7 @@ const loop = [
           return;
         }
         const others = [...scene.children].reduce((sum, child) =>
-          child === viewport ? sum : sum + (child as HTMLElement).offsetHeight, 0);
+          child === viewport || child.classList.contains('tira-aura') ? sum : sum + (child as HTMLElement).offsetHeight, 0);
         const sceneStyle = getComputedStyle(scene);
         const viewportStyle = getComputedStyle(viewport);
         const trackStyle = getComputedStyle(track);
@@ -302,7 +425,6 @@ const loop = [
       viewport.addEventListener('scroll', schedule, { passive: true, signal });
       window.addEventListener('resize', fit, { passive: true, signal });
       document.fonts?.addEventListener('loadingdone', fit, { signal });
-      const hero = scene.firstElementChild;
       if (hero && hero !== viewport) new ResizeObserver(fit).observe(hero);
       this.observer = new ResizeObserver(schedule);
       this.observer.observe(this);

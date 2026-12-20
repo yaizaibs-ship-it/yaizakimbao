@@ -250,14 +250,30 @@ function temaOscuro() {
   // Al bajar algo más de media pantalla, la web pasa a negro (y vuelve a blanco arriba del todo)
   // Si la página marca dónde empieza lo oscuro (data-oscuro-desde), cambia ahí;
   // si no, al bajar algo más de media pantalla.
+  // Si además marca una entrada oscura (data-oscuro-arriba), la página empieza en
+  // negro, pasa a blanco al salir de esa sección y vuelve a negro en data-oscuro-desde.
   const desde = document.querySelector<HTMLElement>('[data-oscuro-desde]');
+  const arriba = document.querySelector<HTMLElement>('[data-oscuro-arriba]');
+  let enArriba = Boolean(arriba);
+  let enDesde = false;
+  const aplica = () => cambia(enArriba || enDesde);
+  if (arriba) {
+    ScrollTrigger.create({
+      trigger: arriba,
+      start: 'top top',
+      end: 'bottom 55%',
+      invalidateOnRefresh: true,
+      onToggle: (st) => { enArriba = st.isActive || st.progress === 0; aplica(); },
+    });
+  }
   ScrollTrigger.create({
     trigger: desde ?? document.body,
     start: () => (desde ? 'top 60%' : `top+=${window.innerHeight * 0.6} top`),
     invalidateOnRefresh: true,
-    onEnter: () => cambia(true),
-    onLeaveBack: () => cambia(false),
+    onEnter: () => { enDesde = true; aplica(); },
+    onLeaveBack: () => { enDesde = false; aplica(); },
   });
+  aplica();
 }
 
 function reseteaTema() {
