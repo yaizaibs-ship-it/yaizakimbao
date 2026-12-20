@@ -42,7 +42,7 @@ const descriptions = [
           {images.map(([, { default: image }], index) => (
             <li class="tira-fotograma">
               <Image src={image} alt={descriptions[index]?.[lang === 'es' ? 0 : 1] ?? ''}
-                width={324} height={576} format="webp" loading={index < 10 ? 'eager' : 'lazy'} decoding="async" />
+                width={324} height={576} format="webp" loading="eager" decoding="async" />
             </li>
           ))}
         </ul>
