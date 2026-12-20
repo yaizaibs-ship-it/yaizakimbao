@@ -35,18 +35,24 @@ const descriptions = [
 ---
 
 {images.length > 0 && (
-  <yk-work-reel aria-label={lang === 'es' ? 'Un vistazo a mi trabajo' : 'A glimpse of my work'} role="region">
+  <yk-work-reel aria-label={lang === 'es' ? 'Un vistazo a mi trabajo' : 'A glimpse of my work'} role="region"
+    style={`--n: ${images.length}`}>
     <div class="tira-escena">
       <div class="tira-ventana" tabindex="0">
         <ul class="tira-fotogramas" role="list">
           {images.map(([, { default: image }], index) => (
-            <li class="tira-fotograma">
+            <li class="tira-fotograma" data-pie={descriptions[index]?.[lang === 'es' ? 0 : 1] ?? ''}>
               <Image src={image} alt={descriptions[index]?.[lang === 'es' ? 0 : 1] ?? ''}
-                width={324} height={576} format="webp" loading="eager" decoding="async" />
+                width={486} height={864} widths={[324, 486, 648]} sizes="(max-width: 600px) 60vw, 34vh"
+                format="webp" loading="eager" decoding="async" />
             </li>
           ))}
         </ul>
       </div>
+      <p class="tira-pie" aria-hidden="true">
+        <span class="tira-contador"><b>01</b> / {String(images.length).padStart(2, '0')}</span>
+        <span class="tira-texto">{descriptions[0]?.[lang === 'es' ? 0 : 1]}</span>
+      </p>
       <div class="tira-marcas" aria-hidden="true">
         {images.map((_, index) => <span class:list={['tira-marca', { activa: index === 0 }]} />)}
       </div>
@@ -55,9 +61,21 @@ const descriptions = [
 )}
 
 <style>
+  /*
+    TIRA DE TRABAJOS
+    Al bajar, la tira se queda fija y las fotos pasan en horizontal; cuando
+    llega la última, la página sigue bajando con normalidad.
+    · --alto-fotograma: tamaño de las fotos.
+    · --velocidad: cuánto hay que bajar por cada foto (más alto = más lento).
+    Con «reducir movimiento» la tira se queda quieta y se desliza a mano.
+  */
   yk-work-reel {
-    --ancho-fotograma: clamp(88px, 9.65vw, 124px);
-    --recorrido: clamp(120px, 20svh, 180px);
+    --alto-fotograma: clamp(300px, 58svh, 620px);
+    --ancho-fotograma: calc(var(--alto-fotograma) * 9 / 16);
+    --hueco: clamp(12px, 1.4vw, 22px);
+    --velocidad: .55;
+    --paso: calc(var(--ancho-fotograma) + var(--hueco));
+    --recorrido: calc((var(--n) - 1) * var(--paso) * var(--velocidad));
     display: block;
     margin-bottom: clamp(1.75rem, 4vh, 3rem);
   }
@@ -67,7 +85,8 @@ const descriptions = [
   .tira-fotogramas {
     position: relative;
     display: flex;
-    gap: 12px;
+    align-items: center;
+    gap: var(--hueco);
     width: max-content;
     padding: 13px var(--margen);
     margin: 0;
@@ -79,21 +98,56 @@ const descriptions = [
     width: 100%;
     height: 100%;
     object-fit: cover;
-    border-radius: 4px;
+    border-radius: 6px;
     background: var(--color-linea);
   }
+  .tira-pie { display: none; }
   .tira-marcas { display: flex; justify-content: center; gap: 4px; margin: 3px var(--margen) 0; }
-  .tira-marca { width: 12px; min-width: 0; height: 2px; border-radius: 1px; background: var(--color-linea); }
+  .tira-marca { width: 12px; min-width: 0; height: 2px; border-radius: 1px; background: var(--color-linea); transition: background .3s; }
   .tira-marca.activa { background: var(--color-firma); }
+
+  @media (max-width: 600px) {
+    yk-work-reel { --alto-fotograma: min(54svh, 112vw); --velocidad: .45; }
+  }
+
   @media (prefers-reduced-motion: no-preference) {
+    /* Espacio extra que hay que bajar mientras la tira está fijada */
     yk-work-reel[data-active]::after { content: ""; display: block; height: var(--recorrido); }
     yk-work-reel[data-active] .tira-escena {
       position: sticky;
-      top: max(var(--cabecera), calc((100svh - var(--ancho-fotograma) * 16 / 9 - 34px) / 2));
+      top: 0;
+      height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-top: calc(var(--cabecera) * .6);
     }
-    yk-work-reel[data-active] .tira-ventana { overflow: clip; }
-    yk-work-reel[data-active] .tira-fotogramas { transform: translateX(var(--desplazamiento, 0px)); }
-    yk-work-reel[data-active] .tira-fotograma img { transform: scale(var(--escala, 1)); }
+    yk-work-reel[data-active] .tira-ventana { overflow: clip; padding-block: 3vh 1vh; }
+    /* La primera y la última foto quedan centradas en la pantalla */
+    yk-work-reel[data-active] .tira-fotogramas {
+      padding-inline: calc(50vw - var(--ancho-fotograma) / 2);
+      transform: translate3d(var(--desplazamiento, 0px), 0, 0);
+      will-change: transform;
+    }
+    yk-work-reel[data-active] .tira-fotograma {
+      transform: translate3d(0, var(--arco, 0px), 0) rotate(var(--giro, 0deg)) skewX(var(--inercia, 0deg)) scale(var(--escala, 1));
+      opacity: var(--luz, 1);
+      will-change: transform, opacity;
+    }
+    yk-work-reel[data-active] .tira-pie {
+      display: flex;
+      justify-content: center;
+      gap: .9em;
+      min-height: 1.4em;
+      margin: clamp(.6rem, 2.2vh, 1.4rem) var(--margen) .5rem;
+      font-size: var(--t-cuerpo, 1rem);
+      line-height: 1.3;
+      text-align: center;
+    }
+    .tira-contador { font-variant-numeric: tabular-nums; opacity: .55; white-space: nowrap; }
+    .tira-contador b { font-weight: inherit; color: var(--color-firma-texto, var(--color-firma)); opacity: 1; }
+    .tira-texto { transition: opacity .25s, transform .25s; }
+    .tira-texto.cambia { opacity: 0; transform: translateY(.35em); }
   }
 </style>
 
@@ -110,44 +164,73 @@ const descriptions = [
       const track = this.querySelector<HTMLElement>('.tira-fotogramas');
       const frames = [...this.querySelectorAll<HTMLElement>('.tira-fotograma')];
       const marks = [...this.querySelectorAll<HTMLElement>('.tira-marca')];
+      const counter = this.querySelector<HTMLElement>('.tira-contador b');
+      const caption = this.querySelector<HTMLElement>('.tira-texto');
       if (!scene || !viewport || !track || !frames.length) return;
 
       this.controller = new AbortController();
       const { signal } = this.controller;
       const motion = matchMedia('(prefers-reduced-motion: no-preference)');
-      let activeMark = 0;
-      let previousOffset = -1;
-      let previousWidth = 0;
+      const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
+      let active = 0;
+      let lastOffset = -1;
+      let lastWidth = 0;
+      let skew = 0;
+      let captionTimer = 0;
+
+      const setActive = (index: number) => {
+        if (index === active) return;
+        marks[active]?.classList.remove('activa');
+        marks[index]?.classList.add('activa');
+        active = index;
+        if (counter) counter.textContent = String(index + 1).padStart(2, '0');
+        if (caption) {
+          caption.classList.add('cambia');
+          clearTimeout(captionTimer);
+          captionTimer = window.setTimeout(() => {
+            caption.textContent = frames[active].dataset.pie ?? '';
+            caption.classList.remove('cambia');
+          }, 180);
+        }
+      };
 
       const paint = () => {
         this.scheduled = 0;
         const width = viewport.clientWidth;
-        const distance = Math.max(0, track.offsetWidth - width);
+
+        if (!motion.matches) {
+          const distance = Math.max(1, track.offsetWidth - width);
+          setActive(Math.round(clamp(viewport.scrollLeft / distance, 0, 1) * (frames.length - 1)));
+          return;
+        }
+
+        // Cuánto hemos bajado dentro de la tira fijada (0 → 1)
         const range = Math.max(1, this.offsetHeight - scene.offsetHeight);
-        const stickyTop = Number.parseFloat(getComputedStyle(scene).top) || 0;
-        const translated = Math.min(1, Math.max(0, (stickyTop - this.getBoundingClientRect().top) / range));
-        const progress = motion.matches ? translated : viewport.scrollLeft / Math.max(1, distance);
-        const offset = progress * distance;
-        if (offset === previousOffset && width === previousWidth) return;
-        previousOffset = offset;
-        previousWidth = width;
-        if (motion.matches) {
-          const center = offset + width / 2;
-          const frameWidth = frames[0].offsetWidth;
-          const sizes = frames.map((frame) => {
-            const delta = Math.abs(frame.offsetLeft + frameWidth / 2 - center);
-            const proximity = Math.max(0, 1 - delta / (frameWidth * 1.45));
-            return 1 + .10 * proximity ** 2 * (3 - 2 * proximity);
-          });
-          track.style.setProperty('--desplazamiento', -offset + 'px');
-          frames.forEach((frame, index) => frame.style.setProperty('--escala', sizes[index].toFixed(4)));
-        }
-        const index = Math.min(marks.length - 1, Math.max(0, Math.round(progress * (marks.length - 1))));
-        if (index !== activeMark) {
-          marks[activeMark]?.classList.remove('activa');
-          marks[index]?.classList.add('activa');
-          activeMark = index;
-        }
+        const progress = clamp(-this.getBoundingClientRect().top / range, 0, 1);
+        const step = frames.length > 1 ? frames[1].offsetLeft - frames[0].offsetLeft : 1;
+        const offset = progress * step * (frames.length - 1);
+
+        // Inercia: las fotos se inclinan un poco según la velocidad y vuelven solas
+        const velocity = lastOffset < 0 || width !== lastWidth ? 0 : offset - lastOffset;
+        skew += (clamp(-velocity * .06, -7, 7) - skew) * .18;
+        if (Math.abs(skew) < .01) skew = 0;
+        lastOffset = offset;
+        lastWidth = width;
+
+        track.style.setProperty('--desplazamiento', -offset + 'px');
+        const position = offset / step; // qué foto está en el centro (con decimales)
+        frames.forEach((frame, index) => {
+          const d = index - position;           // distancia al centro, en fotos
+          const a = Math.min(Math.abs(d), 4);
+          const focus = Math.exp(-d * d * 1.1);  // 1 en el centro, 0 lejos
+          frame.style.setProperty('--escala', (.86 + .14 * focus).toFixed(4));
+          frame.style.setProperty('--arco', (a * a * 4).toFixed(2) + 'px');
+          frame.style.setProperty('--giro', (clamp(d, -4, 4) * 1.1).toFixed(3) + 'deg');
+          frame.style.setProperty('--luz', (.5 + .5 * focus).toFixed(3));
+          frame.style.setProperty('--inercia', skew.toFixed(3) + 'deg');
+        });
+        setActive(clamp(Math.round(position), 0, frames.length - 1));
+        if (skew !== 0) schedule();
       };
       const schedule = () => {
         if (!this.scheduled) this.scheduled = requestAnimationFrame(paint);
@@ -155,7 +238,7 @@ const descriptions = [
       const configure = () => {
         this.toggleAttribute('data-active', motion.matches);
         if (motion.matches) viewport.scrollLeft = 0;
-        previousOffset = -1;
+        lastOffset = -1;
         schedule();
       };
       motion.addEventListener('change', configure, { signal });
