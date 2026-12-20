@@ -22,16 +22,17 @@ const consultoria = SERVICIOS[lang].find((s) => s.clave === 'consultoria')!;
 
 <Base lang={lang} actual="inicio" urlOtroIdioma={url(otroIdioma(lang), 'inicio')} titulo={h.titulo} descripcion={h.descripcion}>
   <!-- 1 · Hero: qué hago, en cinco segundos -->
-  <section class="hero margen">
-    <h1 class="hero-h" data-split="palabras">{h.hero.titular}</h1>
-    <p class="hero-sub" data-reveal>{h.hero.sub}</p>
-    <div class="hero-botones" data-reveal>
-      <BotonProyecto lang={lang} />
-      <a class="enlace-color hero-link" href="#trabajos">{h.hero.verTrabajos} ›</a>
-    </div>
-  </section>
-
-  <TiraTrabajos lang={lang} />
+  <!-- Portada y tira de fotos comparten pantalla: al bajar, solo corren las fotos -->
+  <TiraTrabajos lang={lang}>
+    <section class="hero margen">
+      <h1 class="hero-h" data-split="palabras">{h.hero.titular}</h1>
+      <p class="hero-sub" data-reveal>{h.hero.sub}</p>
+      <div class="hero-botones" data-reveal>
+        <BotonProyecto lang={lang} />
+        <a class="enlace-color hero-link" href="#trabajos">{h.hero.verTrabajos} ›</a>
+      </div>
+    </section>
+  </TiraTrabajos>
 
   <!-- 2 · Servicios: lista desplegable (pulsa para abrir) -->
   <section class="puertas margen" aria-label={tx.ui.nav.trabajo}>
@@ -142,18 +143,18 @@ const consultoria = SERVICIOS[lang].find((s) => s.clave === 'consultoria')!;
     display: grid;
     justify-items: center;
     text-align: center;
-    gap: clamp(1.4rem, 3.5vh, 2.4rem);
-    padding-top: calc(var(--cabecera) + clamp(3rem, 12vh, 9rem));
-    padding-bottom: clamp(3rem, 9vh, 6rem);
+    gap: clamp(0.7rem, 2vh, 1.3rem);
+    padding-top: calc(var(--cabecera) + clamp(0.5rem, 2.5vh, 2rem));
+    padding-bottom: clamp(0.5rem, 2vh, 1.5rem);
   }
   .hero-h {
-    max-width: 13ch;
-    font-size: clamp(3rem, 1.2rem + 7.2vw, 9rem);
+    max-width: 17ch;
+    font-size: clamp(2.3rem, 0.9rem + 4.6vw, 6rem);
     font-weight: 500;
     line-height: 0.94;
     letter-spacing: -0.05em;
   }
-  .hero-sub { max-width: 42ch; font-size: var(--t-cuerpo); line-height: 1.4; letter-spacing: -0.015em; color: var(--color-gris); }
+  .hero-sub { max-width: 60ch; font-size: clamp(0.92rem, 0.85rem + 0.3vw, 1.15rem); line-height: 1.4; letter-spacing: -0.015em; color: var(--color-gris); }
   .hero-botones { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1.4rem; }
   .hero-link { font-size: var(--t-base); }
 

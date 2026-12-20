@@ -38,6 +38,7 @@ const descriptions = [
   <yk-work-reel aria-label={lang === 'es' ? 'Un vistazo a mi trabajo' : 'A glimpse of my work'} role="region"
     style={`--n: ${images.length}`}>
     <div class="tira-escena">
+      <slot />
       <div class="tira-ventana" tabindex="0">
         <ul class="tira-fotogramas" role="list">
           {images.map(([, { default: image }], index) => (
@@ -70,10 +71,10 @@ const descriptions = [
     Con «reducir movimiento» la tira se queda quieta y se desliza a mano.
   */
   yk-work-reel {
-    --alto-fotograma: clamp(300px, 58svh, 620px);
+    --alto-fotograma: clamp(190px, 38svh, 440px);
     --ancho-fotograma: calc(var(--alto-fotograma) * 9 / 16);
     --hueco: clamp(12px, 1.4vw, 22px);
-    --velocidad: .55;
+    --velocidad: 1;
     --paso: calc(var(--ancho-fotograma) + var(--hueco));
     --recorrido: calc((var(--n) - 1) * var(--paso) * var(--velocidad));
     display: block;
@@ -102,12 +103,14 @@ const descriptions = [
     background: var(--color-linea);
   }
   .tira-pie { display: none; }
+  /* La portada (título, subtítulo y botones) va dentro, en la misma pantalla */
+  .tira-escena { display: flex; flex-direction: column; }
   .tira-marcas { display: flex; justify-content: center; gap: 4px; margin: 3px var(--margen) 0; }
   .tira-marca { width: 12px; min-width: 0; height: 2px; border-radius: 1px; background: var(--color-linea); transition: background .3s; }
   .tira-marca.activa { background: var(--color-firma); }
 
   @media (max-width: 600px) {
-    yk-work-reel { --alto-fotograma: min(54svh, 112vw); --velocidad: .45; }
+    yk-work-reel { --alto-fotograma: min(40svh, 90vw); --velocidad: .85; }
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -119,10 +122,10 @@ const descriptions = [
       height: 100svh;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      padding-top: calc(var(--cabecera) * .6);
+      justify-content: space-between;
+      padding-bottom: clamp(.5rem, 3vh, 2rem);
     }
-    yk-work-reel[data-active] .tira-ventana { overflow: clip; padding-block: 3vh 1vh; }
+    yk-work-reel[data-active] .tira-ventana { overflow: clip; padding-block: 2vh 0; }
     /* La primera y la última foto quedan centradas en la pantalla */
     yk-work-reel[data-active] .tira-fotogramas {
       padding-inline: calc(50vw - var(--ancho-fotograma) / 2);
@@ -235,8 +238,32 @@ const descriptions = [
       const schedule = () => {
         if (!this.scheduled) this.scheduled = requestAnimationFrame(paint);
       };
+      // Las fotos ocupan el hueco que deja la portada, para que todo quepa en una pantalla
+      let lastHeight = 0;
+      const fit = () => {
+        if (!motion.matches) {
+          this.style.removeProperty('--alto-fotograma');
+          lastHeight = 0;
+          return;
+        }
+        const others = [...scene.children].reduce((sum, child) =>
+          child === viewport ? sum : sum + (child as HTMLElement).offsetHeight, 0);
+        const sceneStyle = getComputedStyle(scene);
+        const viewportStyle = getComputedStyle(viewport);
+        const trackStyle = getComputedStyle(track);
+        const extras = Number.parseFloat(sceneStyle.paddingBottom) + Number.parseFloat(viewportStyle.paddingTop)
+          + Number.parseFloat(trackStyle.paddingTop) + Number.parseFloat(trackStyle.paddingBottom)
+          + Number.parseFloat(getComputedStyle(this.querySelector('.tira-pie')!).marginTop || '0') + 24;
+        const max = Math.min(440, window.innerHeight * .5, window.innerWidth * .9 * 16 / 9);
+        const height = Math.round(clamp(scene.clientHeight - others - extras, 140, max));
+        if (Math.abs(height - lastHeight) < 2) return;
+        lastHeight = height;
+        this.style.setProperty('--alto-fotograma', height + 'px');
+        document.dispatchEvent(new CustomEvent('contenido:cambia'));
+      };
       const configure = () => {
         this.toggleAttribute('data-active', motion.matches);
+        fit();
         if (motion.matches) viewport.scrollLeft = 0;
         lastOffset = -1;
         schedule();
@@ -244,6 +271,10 @@ const descriptions = [
       motion.addEventListener('change', configure, { signal });
       window.addEventListener('scroll', schedule, { passive: true, signal });
       viewport.addEventListener('scroll', schedule, { passive: true, signal });
+      window.addEventListener('resize', fit, { passive: true, signal });
+      document.fonts?.addEventListener('loadingdone', fit, { signal });
+      const hero = scene.firstElementChild;
+      if (hero && hero !== viewport) new ResizeObserver(fit).observe(hero);
       this.observer = new ResizeObserver(schedule);
       this.observer.observe(this);
       this.observer.observe(track);
