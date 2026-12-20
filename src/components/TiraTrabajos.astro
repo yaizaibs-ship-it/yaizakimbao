@@ -42,7 +42,7 @@ const descriptions = [
       <div class="tira-ventana" tabindex="0">
         <ul class="tira-fotogramas" role="list">
           {images.map(([, { default: image }], index) => (
-            <li class="tira-fotograma" data-pie={descriptions[index]?.[lang === 'es' ? 0 : 1] ?? ''}>
+            <li class="tira-fotograma">
               <Image src={image} alt={descriptions[index]?.[lang === 'es' ? 0 : 1] ?? ''}
                 width={486} height={864} widths={[324, 486, 648]} sizes="(max-width: 600px) 60vw, 34vh"
                 format="webp" loading="eager" decoding="async" />
@@ -52,7 +52,6 @@ const descriptions = [
       </div>
       <p class="tira-pie" aria-hidden="true">
         <span class="tira-contador"><b>01</b> / {String(images.length).padStart(2, '0')}</span>
-        <span class="tira-texto">{descriptions[0]?.[lang === 'es' ? 0 : 1]}</span>
       </p>
       <div class="tira-marcas" aria-hidden="true">
         {images.map((_, index) => <span class:list={['tira-marca', { activa: index === 0 }]} />)}
@@ -149,8 +148,6 @@ const descriptions = [
     }
     .tira-contador { font-variant-numeric: tabular-nums; opacity: .55; white-space: nowrap; }
     .tira-contador b { font-weight: inherit; color: var(--color-firma-texto, var(--color-firma)); opacity: 1; }
-    .tira-texto { transition: opacity .25s, transform .25s; }
-    .tira-texto.cambia { opacity: 0; transform: translateY(.35em); }
   }
 </style>
 
@@ -168,8 +165,7 @@ const descriptions = [
       const frames = [...this.querySelectorAll<HTMLElement>('.tira-fotograma')];
       const marks = [...this.querySelectorAll<HTMLElement>('.tira-marca')];
       const counter = this.querySelector<HTMLElement>('.tira-contador b');
-      const caption = this.querySelector<HTMLElement>('.tira-texto');
-      if (!scene || !viewport || !track || !frames.length) return;
+          if (!scene || !viewport || !track || !frames.length) return;
 
       this.controller = new AbortController();
       const { signal } = this.controller;
@@ -179,7 +175,6 @@ const descriptions = [
       let lastOffset = -1;
       let lastWidth = 0;
       let skew = 0;
-      let captionTimer = 0;
 
       const setActive = (index: number) => {
         if (index === active) return;
@@ -187,14 +182,6 @@ const descriptions = [
         marks[index]?.classList.add('activa');
         active = index;
         if (counter) counter.textContent = String(index + 1).padStart(2, '0');
-        if (caption) {
-          caption.classList.add('cambia');
-          clearTimeout(captionTimer);
-          captionTimer = window.setTimeout(() => {
-            caption.textContent = frames[active].dataset.pie ?? '';
-            caption.classList.remove('cambia');
-          }, 180);
-        }
       };
 
       const paint = () => {
