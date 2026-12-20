@@ -260,6 +260,8 @@ export const SERVICIOS: Record<Idioma, Servicio[]> = {
             '<strong>Creativity + technology:</strong> digital tools, micro apps and AI applied to creative projects.',
           ],
         },
+        { titulo: 'Formats', lista: ['One-session hands-on workshop.', 'Multi-session course for teams.', 'In person in the Valencia region or online.'] },
+      ],
     },
   ],
 };
